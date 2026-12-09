@@ -68,6 +68,7 @@ class CRAGPipeline:
         retries_count = 0
 
         current_query = query
+        sub_queries_pending: List[str] = []
         all_retrieved_chunks: List[DocumentChunk] = []
         all_grading_results: List[GradingResult] = []
         relevant_chunks: List[DocumentChunk] = []
@@ -90,16 +91,22 @@ class CRAGPipeline:
                 }
             ))
 
-            # Step 1: Retrieval (Stage 3c: optional Hybrid BM25+Dense RRF + Cross-Encoder Rerank)
+            # Step 1: Retrieval (supports parallel 2-hop sub-query retrieval on retries when enabled)
             t_ret0 = time.perf_counter()
-            if settings.ENABLE_HYBRID_RRF_RERANK:
-                candidate_chunks = vector_store.retrieve_hybrid_rrf_rerank(
-                    query=current_query, domain=domain, top_k=k
-                )
-            else:
-                candidate_chunks = vector_store.retrieve(
-                    query=current_query, domain=domain, top_k=k
-                )
+            active_queries = sub_queries_pending if sub_queries_pending else [current_query]
+            sub_queries_pending = []
+            merged_by_id: Dict[str, DocumentChunk] = {}
+            per_q_k = max(2, k // len(active_queries)) if len(active_queries) > 1 else k
+            for aq in active_queries:
+                if settings.ENABLE_HYBRID_RRF_RERANK:
+                    hits = vector_store.retrieve_hybrid_rrf_rerank(query=aq, domain=domain, top_k=per_q_k)
+                else:
+                    hits = vector_store.retrieve(query=aq, domain=domain, top_k=per_q_k)
+                for h in hits:
+                    prev_h = merged_by_id.get(h.chunk_id)
+                    if prev_h is None or (h.similarity_score or 0.0) > (prev_h.similarity_score or 0.0):
+                        merged_by_id[h.chunk_id] = h
+            candidate_chunks = list(merged_by_id.values())[:k]
             ret_ms = (time.perf_counter() - t_ret0) * 1000.0
             total_retrieval_latency += ret_ms
             all_retrieved_chunks = candidate_chunks
@@ -161,13 +168,24 @@ class CRAGPipeline:
             # If insufficient evidence and retries remain, trigger correction loop
             if attempt < self.max_retries:
                 retries_count += 1
-                new_query, reform_llm_calls = await generator.reformulate_query(
-                    original_query=query,
-                    attempt=retries_count,
-                    domain=domain,
-                    found_chunks=relevant_chunks if settings.ENABLE_CHUNK_POOLING else None
-                )
-                total_llm_calls += reform_llm_calls
+                if settings.ENABLE_SUBQUERY_DECOMPOSITION:
+                    subs, decomp_calls = await generator.decompose_subqueries(
+                        original_query=query,
+                        domain=domain,
+                        found_chunks=relevant_chunks if settings.ENABLE_CHUNK_POOLING else None,
+                        use_llm=settings.ENABLE_LLM_QUERY_REWRITE,
+                    )
+                    total_llm_calls += decomp_calls
+                    sub_queries_pending = subs
+                    new_query = " | ".join(subs)
+                else:
+                    new_query, reform_llm_calls = await generator.reformulate_query(
+                        original_query=query,
+                        attempt=retries_count,
+                        domain=domain,
+                        found_chunks=relevant_chunks if settings.ENABLE_CHUNK_POOLING else None
+                    )
+                    total_llm_calls += reform_llm_calls
                 reformulated_queries.append(new_query)
                 current_query = new_query
 

@@ -38,8 +38,9 @@ def save_llm_cache():
         logger.warning("Failed to persist LLM grader cache to %s: %s", _CACHE_PATH, exc)
 
 
-def _cache_key(model: str, query: str, passage: str) -> str:
-    raw = f"{model}||{query.strip().lower()}||{passage.strip()}"
+def _cache_key(model: str, query: str, passage: str, few_shot: bool = False) -> str:
+    tag = "fs2" if few_shot else "zs"
+    raw = f"{model}||{tag}||{query.strip().lower()}||{passage.strip()}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
 
 
@@ -55,7 +56,24 @@ class LLMGrader(BaseGrader):
         self.ollama_url = f"{settings.OLLAMA_BASE_URL}/api/generate"
         self.model = settings.OLLAMA_LLM_MODEL
 
-    def _build_prompt(self, query: str, passage: str) -> str:
+    def _build_prompt(self, query: str, passage: str, few_shot: bool = False) -> str:
+        if few_shot:
+            return (
+                "You are judging whether a retrieved passage contains relevant evidence that helps "
+                "answer a user question (including partial evidence for one hop of a multi-hop question).\n\n"
+                "Example 1:\n"
+                "Question: Where was the director of Titanic born, and when did the ship sink?\n"
+                "Passage: James Cameron is a Canadian filmmaker born in Kapuskasing, Ontario, who directed Titanic (1997).\n"
+                "Relevant: yes\n\n"
+                "Example 2:\n"
+                "Question: What is the hourly overtime surcharge under Section 21.4?\n"
+                "Passage: Section 3.2: Invoices are payable within 30 days (Net 30) in U.S. Dollars.\n"
+                "Relevant: no\n\n"
+                f"Question: {query}\n\n"
+                f"Passage: {passage}\n\n"
+                "Does this passage contain relevant evidence (full or partial) to help answer the question? "
+                "Answer with ONLY one word: yes or no."
+            )
         return (
             "You are judging whether a retrieved document passage contains information "
             "that helps answer a user question.\n\n"
@@ -93,8 +111,10 @@ class LLMGrader(BaseGrader):
         }
 
     async def grade(self, query: str, chunk: DocumentChunk) -> GradingResult:
+        active_model = settings.OLLAMA_LLM_MODEL or self.model
+        few_shot = settings.LLM_GRADER_FEW_SHOT
         cache = _load_llm_cache()
-        key = _cache_key(self.model, query, chunk.text)
+        key = _cache_key(active_model, query, chunk.text, few_shot=few_shot)
         if key in cache:
             entry = cache[key]
             is_rel = bool(entry["is_relevant"])
@@ -107,11 +127,11 @@ class LLMGrader(BaseGrader):
                 latency_ms=round(float(entry["latency_ms"]), 2),
                 llm_calls_made=1,
                 used_fallback=False,
-                reasoning=entry.get("reasoning", f"Ollama ({self.model}) judged relevance={'yes' if is_rel else 'no'}.")
+                reasoning=entry.get("reasoning", f"Ollama ({active_model}) judged relevance={'yes' if is_rel else 'no'}.")
             )
 
         start_time = time.perf_counter()
-        prompt = self._build_prompt(query, chunk.text)
+        prompt = self._build_prompt(query, chunk.text, few_shot=few_shot)
         ollama_reply: Optional[str] = None
 
         try:
@@ -125,7 +145,7 @@ class LLMGrader(BaseGrader):
                 resp = await client.post(
                     self.ollama_url,
                     json={
-                        "model": self.model,
+                        "model": active_model,
                         "prompt": prompt,
                         "stream": False,
                         "keep_alive": "15m",
@@ -151,7 +171,7 @@ class LLMGrader(BaseGrader):
             first_token = re.sub(r"[^\w]", "", ollama_reply.lower().split()[0]) if ollama_reply.split() else ""
             is_relevant = first_token.startswith("yes")
             score = 0.90 if is_relevant else 0.10
-            reasoning = f"Ollama ({self.model}) judged '{ollama_reply}' ({elapsed_ms:.0f} ms)."
+            reasoning = f"Ollama ({active_model}) judged '{ollama_reply}' ({elapsed_ms:.0f} ms)."
             cache[key] = {
                 "is_relevant": is_relevant,
                 "score": score,

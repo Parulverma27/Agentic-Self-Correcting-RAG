@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 
 # Domain type definition
 DomainType = Literal["hotpotqa", "legal"]
-StrategyType = Literal["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade"]
+StrategyType = Literal["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade", "plain_rag", "crag_nli"]
 
 
 class DocumentChunk(BaseModel):

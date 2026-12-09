@@ -35,7 +35,10 @@ class Settings(BaseModel):
     ENABLE_CHUNK_POOLING: bool = _env_bool("ENABLE_CHUNK_POOLING", True)
     ENABLE_HYBRID_RRF_RERANK: bool = _env_bool("ENABLE_HYBRID_RRF_RERANK", False)  # 3c: inconclusive (no significant accuracy gain, significant latency cost)
     ENABLE_SMART_RETRY_TRIGGER: bool = _env_bool("ENABLE_SMART_RETRY_TRIGGER", False)
+    ENABLE_SUBQUERY_DECOMPOSITION: bool = _env_bool("ENABLE_SUBQUERY_DECOMPOSITION", False)
     ENABLE_FAITHFULNESS_CHECK: bool = _env_bool("ENABLE_FAITHFULNESS_CHECK", True)  # EXPERIMENTAL, UNVALIDATED (lexical overlap; kappa=-0.036 vs LLM judge)
+    CRAG_NLI_THRESHOLD: float = float(os.getenv("CRAG_NLI_THRESHOLD", "0.50"))
+    LLM_GRADER_FEW_SHOT: bool = _env_bool("LLM_GRADER_FEW_SHOT", False)
     FAITHFULNESS_MIN_SCORE: float = float(os.getenv("FAITHFULNESS_MIN_SCORE", "0.70"))
     RETRY_SCORE_MARGIN: float = float(os.getenv("RETRY_SCORE_MARGIN", "0.15"))
 

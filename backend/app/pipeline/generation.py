@@ -269,6 +269,79 @@ class ResponseGenerator:
         reformulated = (" ".join(key_terms) + " " + suffix).strip()
         return reformulated, 0
 
+    async def decompose_subqueries(
+        self,
+        original_query: str,
+        domain: str,
+        found_chunks: Optional[List[DocumentChunk]] = None,
+        use_llm: bool = False,
+    ) -> Tuple[List[str], int]:
+        """
+        Phase 3: Decomposes a multi-hop or compound question into 2 atomic sub-queries
+        for parallel retrieval on retries.
+        - If use_llm=True, asks Ollama (settings.OLLAMA_LLM_MODEL) to emit 2 short sub-queries.
+        - Otherwise uses deterministic syntactic splitting on conjunctions / clause boundaries (0 LLM calls).
+        """
+        if use_llm:
+            active_model = settings.OLLAMA_LLM_MODEL or self.model
+            found_ids = ",".join(c.chunk_id for c in (found_chunks or []))
+            d_key = hashlib.sha256(f"decomp||{active_model}||{domain}||{original_query}||{found_ids}".encode("utf-8")).hexdigest()[:24]
+            rcache = _load_rewrite_cache()
+            if d_key in rcache:
+                parts = [p.strip() for p in rcache[d_key].split("|||") if p.strip()]
+                if len(parts) >= 2:
+                    return parts[:2], 1
+
+            prompt = (
+                "Split the following multi-hop question into exactly 2 short, independent search queries "
+                "(one per line, no numbering, max 12 words each) to retrieve both required evidence passages.\n"
+                f"Question: {original_query}\n"
+                "Sub-queries:\n"
+            )
+            try:
+                timeout = httpx.Timeout(
+                    connect=settings.OLLAMA_CONNECT_TIMEOUT,
+                    read=settings.OLLAMA_READ_TIMEOUT,
+                    write=5.0,
+                    pool=settings.OLLAMA_CONNECT_TIMEOUT,
+                )
+                async with httpx.AsyncClient(timeout=timeout) as client:
+                    resp = await client.post(
+                        self.ollama_url,
+                        json={
+                            "model": active_model,
+                            "prompt": prompt,
+                            "stream": False,
+                            "keep_alive": "15m",
+                            "options": {"temperature": 0.0, "num_predict": 48, "num_ctx": settings.OLLAMA_NUM_CTX},
+                        },
+                    )
+                    if resp.status_code == 200:
+                        lines = [
+                            re.sub(r"^[\-\*\d\.\)\s]+", "", ln).strip()
+                            for ln in resp.json().get("response", "").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(lines) >= 2:
+                            rcache[d_key] = "|||".join(lines[:2])
+                            save_rewrite_cache()
+                            return lines[:2], 1
+            except httpx.HTTPError as exc:
+                logger.warning("Ollama sub-query decomposition failed (%s); falling back to rule split", exc)
+
+        # Deterministic syntactic decomposition (0 LLM calls)
+        for sep in (r",\s+and\s+", r"\s+and\s+(?:what|who|where|when|how|which)\s+", r"\s+versus\s+", r"\s+vs\.?\s+", r"\s+both\s+"):
+            m = re.split(sep, original_query, maxsplit=1, flags=re.IGNORECASE)
+            if len(m) == 2 and len(m[0].strip()) >= 8 and len(m[1].strip()) >= 8:
+                return [m[0].strip(" ?"), m[1].strip(" ?")], 0
+
+        # Fallback: split informative tokens into two overlapping halves (entity-focused vs predicate-focused)
+        tokens = [w for w in re.findall(r"\b[a-zA-Z0-9_-]{3,}\b", original_query)]
+        mid = max(2, len(tokens) // 2)
+        if len(tokens) >= 4:
+            return [" ".join(tokens[:mid]), " ".join(tokens[mid:])], 0
+        return [original_query], 0
+
     def _extractive_synthesis(self, query: str, relevant_chunks: List[DocumentChunk]) -> str:
         """
         Deterministic grounded multi-chunk extractive synthesis across all chunks accepted by the grader.
