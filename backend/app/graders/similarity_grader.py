@@ -12,8 +12,11 @@ class SimilarityThresholdGrader(BaseGrader):
     from the dense vector retriever ('all-MiniLM-L6-v2') is thresholded directly.
     Cheapest possible baseline to test whether dedicated grading is worth the added cost.
     """
-    def __init__(self, threshold: float = settings.SIMILARITY_THRESHOLD):
-        super().__init__(name="similarity_threshold", threshold=threshold)
+    def __init__(self, threshold: float | None = None):
+        super().__init__(
+            name="similarity_threshold",
+            threshold=settings.SIMILARITY_THRESHOLD if threshold is None else threshold
+        )
 
     async def grade(self, query: str, chunk: DocumentChunk) -> GradingResult:
         start_time = time.perf_counter()

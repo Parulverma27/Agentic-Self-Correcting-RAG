@@ -180,7 +180,7 @@ class CRAGPipeline:
                 ))
 
         # -----------------------------------------------------------------
-        # Step 4: Downstream Generation (+ Stage 3e Faithfulness Check)
+        # Step 4: Downstream Generation (+ Stage 3e Faithfulness Gate — EXPERIMENTAL, UNVALIDATED)
         # -----------------------------------------------------------------
         final_answer, gen_llm_calls, gen_latency_ms = await generator.generate_answer_timed(
             query=query,
@@ -189,6 +189,7 @@ class CRAGPipeline:
         )
         total_llm_calls += gen_llm_calls
 
+        # EXPERIMENTAL, UNVALIDATED: lexical token-overlap gate (54% raw agreement, kappa=-0.036 vs LLM judge)
         if settings.ENABLE_FAITHFULNESS_CHECK and relevant_chunks:
             from app.evaluation.hard_eval import compute_faithfulness, is_abstention
             faith = compute_faithfulness(final_answer, [c.text for c in relevant_chunks])
@@ -211,8 +212,8 @@ class CRAGPipeline:
                         f"(score={faith:.2f} < {settings.FAITHFULNESS_MIN_SCORE:.2f}); withheld to avoid hallucination."
                     )
                 trace.append(PipelineTraceStep(
-                    step="Post-Generation Faithfulness Check",
-                    details={"initial_faithfulness": faith, "regen_faithfulness": regen_faith}
+                    step="Post-Generation Faithfulness Check (experimental, unvalidated)",
+                    details={"status": "experimental, unvalidated", "initial_faithfulness": faith, "regen_faithfulness": regen_faith}
                 ))
 
         wall_ms = (time.perf_counter() - start_time) * 1000.0

@@ -27,15 +27,15 @@ class Settings(BaseModel):
     CASCADE_CE_LOW: float = float(os.getenv("CASCADE_CE_LOW", "0.35"))
     CASCADE_CE_HIGH: float = float(os.getenv("CASCADE_CE_HIGH", "0.65"))
     MIN_RELEVANT_CHUNKS: int = int(os.getenv("MIN_RELEVANT_CHUNKS", "1"))
-    MAX_REFORMULATION_RETRIES: int = int(os.getenv("MAX_REFORMULATION_RETRIES", "2"))
+    MAX_REFORMULATION_RETRIES: int = int(os.getenv("MAX_REFORMULATION_RETRIES", "0"))  # Default 0: static reformulation rescued 0/16 failures
     BOOTSTRAP_ITERATIONS: int = int(os.getenv("BOOTSTRAP_ITERATIONS", "2000"))
 
-    # Stage 3 Correction-Loop Feature Flags (winners enabled by default; non-helpers disabled)
+    # Stage 3 Correction-Loop Feature Flags (env-driven)
     ENABLE_LLM_QUERY_REWRITE: bool = _env_bool("ENABLE_LLM_QUERY_REWRITE", False)
     ENABLE_CHUNK_POOLING: bool = _env_bool("ENABLE_CHUNK_POOLING", True)
-    ENABLE_HYBRID_RRF_RERANK: bool = _env_bool("ENABLE_HYBRID_RRF_RERANK", True)
+    ENABLE_HYBRID_RRF_RERANK: bool = _env_bool("ENABLE_HYBRID_RRF_RERANK", False)  # 3c: inconclusive (no significant accuracy gain, significant latency cost)
     ENABLE_SMART_RETRY_TRIGGER: bool = _env_bool("ENABLE_SMART_RETRY_TRIGGER", False)
-    ENABLE_FAITHFULNESS_CHECK: bool = _env_bool("ENABLE_FAITHFULNESS_CHECK", True)
+    ENABLE_FAITHFULNESS_CHECK: bool = _env_bool("ENABLE_FAITHFULNESS_CHECK", True)  # EXPERIMENTAL, UNVALIDATED (lexical overlap; kappa=-0.036 vs LLM judge)
     FAITHFULNESS_MIN_SCORE: float = float(os.getenv("FAITHFULNESS_MIN_SCORE", "0.70"))
     RETRY_SCORE_MARGIN: float = float(os.getenv("RETRY_SCORE_MARGIN", "0.15"))
 
