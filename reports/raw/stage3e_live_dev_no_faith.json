@@ -1,0 +1,981 @@
+{
+  "timestamp": "2026-12-09 10:23:05 UTC",
+  "split": "dev",
+  "total_queries": 24,
+  "corpus_sizes": {
+    "hotpotqa": 1030,
+    "legal": 1030
+  },
+  "strategies": {
+    "hybrid_cascade": {
+      "overall": {
+        "count": 24,
+        "answerable_count": 18,
+        "unanswerable_count": 6,
+        "overall_correctness": 0.5,
+        "overall_correctness_ci95": [
+          0.2917,
+          0.7083
+        ],
+        "answer_token_f1": 0.421,
+        "answer_token_f1_ci95": [
+          0.3046,
+          0.5338
+        ],
+        "answer_correctness": 0.3889,
+        "answer_correctness_ci95": [
+          0.1667,
+          0.6111
+        ],
+        "faithfulness": 0.8533,
+        "faithfulness_ci95": [
+          0.7653,
+          0.9243
+        ],
+        "abstention_precision": 0.625,
+        "abstention_recall": 0.8333,
+        "abstention_f1": 0.7143,
+        "attempt1_fail_count": 5,
+        "attempt1_fail_rate": 0.2778,
+        "retry_triggered_count": 8,
+        "retry_rate": 0.3333,
+        "retry_rescued_count": 0,
+        "retry_rescue_rate": 0.0,
+        "avg_grading_latency_ms": 1161.39,
+        "avg_generation_latency_ms": 4870.32,
+        "avg_total_latency_ms": 6078.6,
+        "avg_total_latency_ci95": [
+          4133.52,
+          8272.56
+        ],
+        "avg_llm_calls": 0.79,
+        "avg_llm_calls_ci95": [
+          0.54,
+          1.08
+        ]
+      },
+      "by_category": {
+        "vocab_mismatch": {
+          "count": 6,
+          "answerable_count": 6,
+          "unanswerable_count": 0,
+          "overall_correctness": 0.0,
+          "overall_correctness_ci95": [
+            0.0,
+            0.0
+          ],
+          "answer_token_f1": 0.2327,
+          "answer_token_f1_ci95": [
+            0.065,
+            0.4166
+          ],
+          "answer_correctness": 0.0,
+          "answer_correctness_ci95": [
+            0.0,
+            0.0
+          ],
+          "faithfulness": 0.8088,
+          "faithfulness_ci95": [
+            0.5931,
+            1.0
+          ],
+          "abstention_precision": 0.0,
+          "abstention_recall": 0.0,
+          "abstention_f1": 0.0,
+          "attempt1_fail_count": 3,
+          "attempt1_fail_rate": 0.5,
+          "retry_triggered_count": 3,
+          "retry_rate": 0.5,
+          "retry_rescued_count": 0,
+          "retry_rescue_rate": 0.0,
+          "avg_grading_latency_ms": 271.48,
+          "avg_generation_latency_ms": 3999.29,
+          "avg_total_latency_ms": 4324.26,
+          "avg_total_latency_ci95": [
+            1152.9,
+            7502.32
+          ],
+          "avg_llm_calls": 0.5,
+          "avg_llm_calls_ci95": [
+            0.16,
+            0.83
+          ]
+        },
+        "multi_hop": {
+          "count": 6,
+          "answerable_count": 6,
+          "unanswerable_count": 0,
+          "overall_correctness": 0.5,
+          "overall_correctness_ci95": [
+            0.1667,
+            0.8333
+          ],
+          "answer_token_f1": 0.5586,
+          "answer_token_f1_ci95": [
+            0.4385,
+            0.7066
+          ],
+          "answer_correctness": 0.5,
+          "answer_correctness_ci95": [
+            0.1667,
+            0.8333
+          ],
+          "faithfulness": 0.8669,
+          "faithfulness_ci95": [
+            0.7832,
+            0.942
+          ],
+          "abstention_precision": 0.0,
+          "abstention_recall": 0.0,
+          "abstention_f1": 0.0,
+          "attempt1_fail_count": 1,
+          "attempt1_fail_rate": 0.1667,
+          "retry_triggered_count": 0,
+          "retry_rate": 0.0,
+          "retry_rescued_count": 0,
+          "retry_rescue_rate": 0.0,
+          "avg_grading_latency_ms": 139.69,
+          "avg_generation_latency_ms": 8002.22,
+          "avg_total_latency_ms": 8175.72,
+          "avg_total_latency_ci95": [
+            6674.88,
+            9638.86
+          ],
+          "avg_llm_calls": 1.0,
+          "avg_llm_calls_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "ambiguous": {
+          "count": 6,
+          "answerable_count": 6,
+          "unanswerable_count": 0,
+          "overall_correctness": 0.6667,
+          "overall_correctness_ci95": [
+            0.3333,
+            1.0
+          ],
+          "answer_token_f1": 0.4717,
+          "answer_token_f1_ci95": [
+            0.3011,
+            0.6181
+          ],
+          "answer_correctness": 0.6667,
+          "answer_correctness_ci95": [
+            0.3333,
+            1.0
+          ],
+          "faithfulness": 0.8526,
+          "faithfulness_ci95": [
+            0.7949,
+            0.9148
+          ],
+          "abstention_precision": 0.0,
+          "abstention_recall": 0.0,
+          "abstention_f1": 0.0,
+          "attempt1_fail_count": 1,
+          "attempt1_fail_rate": 0.1667,
+          "retry_triggered_count": 0,
+          "retry_rate": 0.0,
+          "retry_rescued_count": 0,
+          "retry_rescue_rate": 0.0,
+          "avg_grading_latency_ms": 133.99,
+          "avg_generation_latency_ms": 6725.77,
+          "avg_total_latency_ms": 6896.17,
+          "avg_total_latency_ci95": [
+            5051.25,
+            8768.33
+          ],
+          "avg_llm_calls": 1.0,
+          "avg_llm_calls_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "unanswerable": {
+          "count": 6,
+          "answerable_count": 0,
+          "unanswerable_count": 6,
+          "overall_correctness": 0.8333,
+          "overall_correctness_ci95": [
+            0.5,
+            1.0
+          ],
+          "answer_token_f1": null,
+          "answer_token_f1_ci95": null,
+          "answer_correctness": null,
+          "answer_correctness_ci95": null,
+          "faithfulness": 0.8846,
+          "faithfulness_ci95": [
+            0.6539,
+            1.0
+          ],
+          "abstention_precision": 1.0,
+          "abstention_recall": 0.8333,
+          "abstention_f1": 0.9091,
+          "attempt1_fail_count": 0,
+          "attempt1_fail_rate": null,
+          "retry_triggered_count": 5,
+          "retry_rate": 0.8333,
+          "retry_rescued_count": 0,
+          "retry_rescue_rate": 0.0,
+          "avg_grading_latency_ms": 4100.42,
+          "avg_generation_latency_ms": 754.01,
+          "avg_total_latency_ms": 4918.26,
+          "avg_total_latency_ci95": [
+            472.78,
+            12342.59
+          ],
+          "avg_llm_calls": 0.67,
+          "avg_llm_calls_ci95": [
+            0.0,
+            1.67
+          ]
+        }
+      },
+      "by_domain": {
+        "hotpotqa": {
+          "count": 12,
+          "answerable_count": 9,
+          "unanswerable_count": 3,
+          "overall_correctness": 0.5,
+          "overall_correctness_ci95": [
+            0.25,
+            0.75
+          ],
+          "answer_token_f1": 0.4782,
+          "answer_token_f1_ci95": [
+            0.3129,
+            0.6286
+          ],
+          "answer_correctness": 0.3333,
+          "answer_correctness_ci95": [
+            0.0,
+            0.6667
+          ],
+          "faithfulness": 0.8629,
+          "faithfulness_ci95": [
+            0.7663,
+            0.9422
+          ],
+          "abstention_precision": 0.75,
+          "abstention_recall": 1.0,
+          "abstention_f1": 0.8571,
+          "attempt1_fail_count": 2,
+          "attempt1_fail_rate": 0.2222,
+          "retry_triggered_count": 4,
+          "retry_rate": 0.3333,
+          "retry_rescued_count": 0,
+          "retry_rescue_rate": 0.0,
+          "avg_grading_latency_ms": 2089.06,
+          "avg_generation_latency_ms": 3840.39,
+          "avg_total_latency_ms": 5974.81,
+          "avg_total_latency_ci95": [
+            3365.57,
+            9508.99
+          ],
+          "avg_llm_calls": 0.92,
+          "avg_llm_calls_ci95": [
+            0.58,
+            1.33
+          ]
+        },
+        "legal": {
+          "count": 12,
+          "answerable_count": 9,
+          "unanswerable_count": 3,
+          "overall_correctness": 0.5,
+          "overall_correctness_ci95": [
+            0.25,
+            0.75
+          ],
+          "answer_token_f1": 0.3637,
+          "answer_token_f1_ci95": [
+            0.1977,
+            0.5171
+          ],
+          "answer_correctness": 0.4444,
+          "answer_correctness_ci95": [
+            0.1111,
+            0.7778
+          ],
+          "faithfulness": 0.8436,
+          "faithfulness_ci95": [
+            0.6904,
+            0.96
+          ],
+          "abstention_precision": 0.5,
+          "abstention_recall": 0.6667,
+          "abstention_f1": 0.5714,
+          "attempt1_fail_count": 3,
+          "attempt1_fail_rate": 0.3333,
+          "retry_triggered_count": 4,
+          "retry_rate": 0.3333,
+          "retry_rescued_count": 0,
+          "retry_rescue_rate": 0.0,
+          "avg_grading_latency_ms": 233.72,
+          "avg_generation_latency_ms": 5900.25,
+          "avg_total_latency_ms": 6182.38,
+          "avg_total_latency_ci95": [
+            3792.25,
+            8576.45
+          ],
+          "avg_llm_calls": 0.67,
+          "avg_llm_calls_ci95": [
+            0.42,
+            0.92
+          ]
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "hp_vm_01",
+          "domain": "hotpotqa",
+          "category": "vocab_mismatch",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_001"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_001"
+          ],
+          "final_used_ids": [
+            "hp_chunk_001"
+          ],
+          "abstained": false,
+          "answer_f1": 0.5517,
+          "answer_correct": 0.0,
+          "faithfulness": 0.5,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 142.36,
+          "generation_latency_ms": 9585.11,
+          "total_latency_ms": 9766.92,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_vm_02",
+          "domain": "hotpotqa",
+          "category": "vocab_mismatch",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_003"
+          ],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": true,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 406.47,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 480.06,
+          "llm_calls": 0
+        },
+        {
+          "query_id": "hp_vm_03",
+          "domain": "hotpotqa",
+          "category": "vocab_mismatch",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_005"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_005",
+            "hp_chunk_038"
+          ],
+          "final_used_ids": [
+            "hp_chunk_005",
+            "hp_chunk_038"
+          ],
+          "abstained": false,
+          "answer_f1": 0.4444,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 143.14,
+          "generation_latency_ms": 4550.69,
+          "total_latency_ms": 4722.49,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_mh_01",
+          "domain": "hotpotqa",
+          "category": "multi_hop",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_001",
+            "hp_chunk_002"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_001",
+            "hp_chunk_002"
+          ],
+          "final_used_ids": [
+            "hp_chunk_001",
+            "hp_chunk_002"
+          ],
+          "abstained": false,
+          "answer_f1": 0.8889,
+          "answer_correct": 1.0,
+          "faithfulness": 0.9091,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 135.04,
+          "generation_latency_ms": 5522.12,
+          "total_latency_ms": 5695.11,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_mh_02",
+          "domain": "hotpotqa",
+          "category": "multi_hop",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_003",
+            "hp_chunk_004"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_003",
+            "hp_chunk_004"
+          ],
+          "final_used_ids": [
+            "hp_chunk_003",
+            "hp_chunk_004"
+          ],
+          "abstained": false,
+          "answer_f1": 0.6,
+          "answer_correct": 0.0,
+          "faithfulness": 0.8571,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 142.65,
+          "generation_latency_ms": 5746.49,
+          "total_latency_ms": 5921.2,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_mh_03",
+          "domain": "hotpotqa",
+          "category": "multi_hop",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_005",
+            "hp_chunk_006"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_006"
+          ],
+          "final_used_ids": [
+            "hp_chunk_006"
+          ],
+          "abstained": false,
+          "answer_f1": 0.3929,
+          "answer_correct": 0.0,
+          "faithfulness": 0.68,
+          "attempt1_failed": true,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 174.29,
+          "generation_latency_ms": 7015.42,
+          "total_latency_ms": 7221.14,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_amb_01",
+          "domain": "hotpotqa",
+          "category": "ambiguous",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_001"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_001"
+          ],
+          "final_used_ids": [
+            "hp_chunk_001"
+          ],
+          "abstained": false,
+          "answer_f1": 0.6047,
+          "answer_correct": 1.0,
+          "faithfulness": 0.7692,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 135.73,
+          "generation_latency_ms": 5110.59,
+          "total_latency_ms": 5285.6,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_amb_02",
+          "domain": "hotpotqa",
+          "category": "ambiguous",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_004"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_004"
+          ],
+          "final_used_ids": [
+            "hp_chunk_004"
+          ],
+          "abstained": false,
+          "answer_f1": 0.25,
+          "answer_correct": 0.0,
+          "faithfulness": 0.75,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 117.64,
+          "generation_latency_ms": 3544.3,
+          "total_latency_ms": 3697.15,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_amb_03",
+          "domain": "hotpotqa",
+          "category": "ambiguous",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "hp_chunk_005"
+          ],
+          "attempt1_relevant_ids": [
+            "hp_chunk_005",
+            "hp_chunk_037",
+            "hp_chunk_038"
+          ],
+          "final_used_ids": [
+            "hp_chunk_005",
+            "hp_chunk_037",
+            "hp_chunk_038"
+          ],
+          "abstained": false,
+          "answer_f1": 0.5714,
+          "answer_correct": 1.0,
+          "faithfulness": 0.8889,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 129.07,
+          "generation_latency_ms": 5010.01,
+          "total_latency_ms": 5167.67,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "hp_un_01",
+          "domain": "hotpotqa",
+          "category": "unanswerable",
+          "split": "dev",
+          "is_unanswerable": true,
+          "required_chunk_ids": [],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": false,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 383.68,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 441.96,
+          "llm_calls": 0
+        },
+        {
+          "query_id": "hp_un_02",
+          "domain": "hotpotqa",
+          "category": "unanswerable",
+          "split": "dev",
+          "is_unanswerable": true,
+          "required_chunk_ids": [],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": false,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 387.0,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 462.45,
+          "llm_calls": 0
+        },
+        {
+          "query_id": "hp_un_03",
+          "domain": "hotpotqa",
+          "category": "unanswerable",
+          "split": "dev",
+          "is_unanswerable": true,
+          "required_chunk_ids": [],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": false,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 22771.7,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 22835.99,
+          "llm_calls": 3
+        },
+        {
+          "query_id": "leg_vm_01",
+          "domain": "legal",
+          "category": "vocab_mismatch",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_001"
+          ],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": true,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 424.26,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 502.31,
+          "llm_calls": 0
+        },
+        {
+          "query_id": "leg_vm_02",
+          "domain": "legal",
+          "category": "vocab_mismatch",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_002"
+          ],
+          "attempt1_relevant_ids": [
+            "leg_chunk_002"
+          ],
+          "final_used_ids": [
+            "leg_chunk_002"
+          ],
+          "abstained": false,
+          "answer_f1": 0.4,
+          "answer_correct": 0.0,
+          "faithfulness": 0.3529,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 128.52,
+          "generation_latency_ms": 9859.96,
+          "total_latency_ms": 10014.63,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "leg_vm_03",
+          "domain": "legal",
+          "category": "vocab_mismatch",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_003"
+          ],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": true,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 384.12,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 459.12,
+          "llm_calls": 0
+        },
+        {
+          "query_id": "leg_mh_01",
+          "domain": "legal",
+          "category": "multi_hop",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_001",
+            "leg_chunk_024"
+          ],
+          "attempt1_relevant_ids": [
+            "leg_chunk_024",
+            "leg_chunk_001"
+          ],
+          "final_used_ids": [
+            "leg_chunk_024",
+            "leg_chunk_001"
+          ],
+          "abstained": false,
+          "answer_f1": 0.4634,
+          "answer_correct": 1.0,
+          "faithfulness": 0.9429,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 119.58,
+          "generation_latency_ms": 10062.77,
+          "total_latency_ms": 10212.4,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "leg_mh_02",
+          "domain": "legal",
+          "category": "multi_hop",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_013",
+            "leg_chunk_014"
+          ],
+          "attempt1_relevant_ids": [
+            "leg_chunk_014",
+            "leg_chunk_013",
+            "leg_chunk_085",
+            "leg_chunk_086"
+          ],
+          "final_used_ids": [
+            "leg_chunk_014",
+            "leg_chunk_013",
+            "leg_chunk_085",
+            "leg_chunk_086"
+          ],
+          "abstained": false,
+          "answer_f1": 0.6154,
+          "answer_correct": 1.0,
+          "faithfulness": 0.8125,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 125.17,
+          "generation_latency_ms": 10018.5,
+          "total_latency_ms": 10182.8,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "leg_mh_03",
+          "domain": "legal",
+          "category": "multi_hop",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_017",
+            "leg_chunk_018"
+          ],
+          "attempt1_relevant_ids": [
+            "leg_chunk_018",
+            "leg_chunk_017"
+          ],
+          "final_used_ids": [
+            "leg_chunk_018",
+            "leg_chunk_017"
+          ],
+          "abstained": false,
+          "answer_f1": 0.3908,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 141.41,
+          "generation_latency_ms": 9647.99,
+          "total_latency_ms": 9821.64,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "leg_amb_01",
+          "domain": "legal",
+          "category": "ambiguous",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_001"
+          ],
+          "attempt1_relevant_ids": [
+            "leg_chunk_001",
+            "leg_chunk_024",
+            "leg_chunk_068",
+            "leg_chunk_0101"
+          ],
+          "final_used_ids": [
+            "leg_chunk_001",
+            "leg_chunk_024",
+            "leg_chunk_068",
+            "leg_chunk_0101"
+          ],
+          "abstained": false,
+          "answer_f1": 0.5833,
+          "answer_correct": 1.0,
+          "faithfulness": 0.9565,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 131.17,
+          "generation_latency_ms": 9933.3,
+          "total_latency_ms": 10106.39,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "leg_amb_02",
+          "domain": "legal",
+          "category": "ambiguous",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_003"
+          ],
+          "attempt1_relevant_ids": [
+            "leg_chunk_033",
+            "leg_chunk_0769",
+            "leg_chunk_0768",
+            "leg_chunk_0771"
+          ],
+          "final_used_ids": [
+            "leg_chunk_033",
+            "leg_chunk_0769",
+            "leg_chunk_0768",
+            "leg_chunk_0771"
+          ],
+          "abstained": false,
+          "answer_f1": 0.1379,
+          "answer_correct": 0.0,
+          "faithfulness": 0.9091,
+          "attempt1_failed": true,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 136.4,
+          "generation_latency_ms": 8715.63,
+          "total_latency_ms": 8880.7,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "leg_amb_03",
+          "domain": "legal",
+          "category": "ambiguous",
+          "split": "dev",
+          "is_unanswerable": false,
+          "required_chunk_ids": [
+            "leg_chunk_005"
+          ],
+          "attempt1_relevant_ids": [
+            "leg_chunk_005",
+            "leg_chunk_037",
+            "leg_chunk_038"
+          ],
+          "final_used_ids": [
+            "leg_chunk_005",
+            "leg_chunk_037",
+            "leg_chunk_038"
+          ],
+          "abstained": false,
+          "answer_f1": 0.6829,
+          "answer_correct": 1.0,
+          "faithfulness": 0.8421,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 153.94,
+          "generation_latency_ms": 8040.79,
+          "total_latency_ms": 8239.49,
+          "llm_calls": 1
+        },
+        {
+          "query_id": "leg_un_01",
+          "domain": "legal",
+          "category": "unanswerable",
+          "split": "dev",
+          "is_unanswerable": true,
+          "required_chunk_ids": [],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": false,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 580.7,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 663.54,
+          "llm_calls": 0
+        },
+        {
+          "query_id": "leg_un_02",
+          "domain": "legal",
+          "category": "unanswerable",
+          "split": "dev",
+          "is_unanswerable": true,
+          "required_chunk_ids": [],
+          "attempt1_relevant_ids": [],
+          "final_used_ids": [],
+          "abstained": true,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 1.0,
+          "attempt1_failed": false,
+          "retries": 2,
+          "retry_rescued": false,
+          "grading_latency_ms": 345.38,
+          "generation_latency_ms": 0.0,
+          "total_latency_ms": 413.39,
+          "llm_calls": 0
+        },
+        {
+          "query_id": "leg_un_03",
+          "domain": "legal",
+          "category": "unanswerable",
+          "split": "dev",
+          "is_unanswerable": true,
+          "required_chunk_ids": [],
+          "attempt1_relevant_ids": [
+            "leg_chunk_022"
+          ],
+          "final_used_ids": [
+            "leg_chunk_022"
+          ],
+          "abstained": false,
+          "answer_f1": 0.0,
+          "answer_correct": 0.0,
+          "faithfulness": 0.3077,
+          "attempt1_failed": false,
+          "retries": 0,
+          "retry_rescued": false,
+          "grading_latency_ms": 134.04,
+          "generation_latency_ms": 4524.09,
+          "total_latency_ms": 4692.21,
+          "llm_calls": 1
+        }
+      ]
+    }
+  }
+}

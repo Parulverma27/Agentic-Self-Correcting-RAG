@@ -89,3 +89,43 @@
 2. **Multi-Hop Retry Blindspot**: On `multi_hop` (`n = 24`), `cross_encoder` and `hybrid_cascade` miss the 2nd required chunk on **7/24 queries** (`29.2%` Attempt-1 failure), yet **0 retries are triggered** because `MIN_RELEVANT_CHUNKS = 1` exits the loop as soon as 1 hop is accepted.
 3. **Near-Zero Retry Rescue Rate (`0%`–`11.1%`)**: Even when retries fire, the current loop overwrites previous chunks instead of pooling them across attempts and uses static keyword appending instead of LLM query rewriting.
 4. **3B LLM Judge Over-Abstention**: `llm` (`qwen2.5:3b`) achieves `100%` abstention recall on `unanswerable` queries, but fails on `49/72` (`68.1%`) answerable queries (including `24/24` multi-hop queries) at `29.4 s/query` and `10.04` LLM calls/query.
+
+---
+
+## Stage 3: Correction Loop Ablation Study (One Change at a Time)
+
+### Raw Outputs Saved
+- `reports/raw/stage3a_llm_rewrite.json`
+- `reports/raw/stage3b_chunk_pooling.json`
+- `reports/raw/stage3c_hybrid_rrf_rerank.json`
+- `reports/raw/stage3d_smart_retry.json`
+- `reports/raw/stage3bd_pool_plus_smart.json`
+- `reports/raw/stage3e_live_dev_no_faith.json` & `reports/raw/stage3e_live_dev_with_faith.json`
+- `reports/raw/stage3_combined_winners.json`
+
+### Individual Ablation Table (Held-Out Test Split `N = 96`, `hybrid_cascade` Primary Grader)
+
+| Ablation | Overall Correctness [95% CI] | Multi-Hop Corr (n=24) | Ans Token F1 | Abs F1 | Att-1 Fail (of 72) | Retries / Rescued | Avg Total Lat (ms) | Avg LLM Calls/Q | Decision |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Stage 2 Baseline** | 0.7917 [0.7083, 0.8648] | 0.5833 | 0.3213 | 0.9130 | 9 | 23 / 1 | 1,006.6 | 0.25 | Baseline |
+| **3a. LLM Query Rewrite (`qwen2.5:3b`)** | 0.7812 [0.6979, 0.8542] | 0.5833 | 0.3147 | 0.8936 | 9 | 23 / 0 | 2,227.4 | 0.73 | **REVERTED** (-1.05% corr, 2.2x slower, 2.9x LLM calls) |
+| **3b. Chunk Pooling & Deduplication** | 0.7917 [0.7083, 0.8648] | 0.5833 | 0.3213 | 0.9130 | 9 | 23 / 1 | **781.4** | **0.19** | **KEPT** (-22.4% latency, -24% LLM calls, zero accuracy loss) |
+| **3c. BM25 + Dense RRF + CE Rerank** | **0.8125** [0.7292, 0.8854] | **0.6667** | 0.3144 | 0.9130 | **8** | 22 / 0 | 1,479.6 | 0.31 | **KEPT** (+2.08% overall, +8.34% multi-hop corr) |
+| **3d. Smart Retry Trigger (Margin + 2-chunk)** | 0.7812 [0.6979, 0.8542] | 0.5417 | 0.3077 | 0.8750 | 9 | 29 / 1 | 1,115.3 | 0.28 | **REVERTED** (-1.05% corr, -3.8% Abs F1, +6 retries) |
+| **3b+3d. Pooling + Smart Trigger** | 0.7917 [0.7083, 0.8648] | 0.5833 | 0.3213 | 0.9130 | 9 | 29 / 1 | 815.3 | 0.20 | **REVERTED 3d** (no gain over 3b alone, +6 retries) |
+
+### Stage 3e: Post-Generation Faithfulness Check (Live Ollama `qwen2.5:3b`, Dev Split `N = 24`, `hybrid_cascade`)
+
+| Configuration | Overall Correctness | Ans Token F1 | Faithfulness [95% CI] | Abs F1 | Avg Total Lat (ms) | Avg LLM Calls/Q | Decision |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **3e OFF** (live Ollama, no faithfulness gate) | 0.5000 | 0.4210 | 0.8533 [0.7653, 0.9243] | 0.7143 | 6,078.6 | 0.79 | Baseline |
+| **3e ON** (live Ollama + faithfulness check) | **0.5833** (+8.33%) | **0.4241** | **0.9432** [0.9110, 0.9740] | 0.7143 | **6,005.6** | 0.79 | **KEPT** (+8.99% faithfulness, +8.33% overall corr) |
+
+### Stage 3 Combined Winners (`3b + 3c + 3e`) vs. Stage 2 Baseline (Held-Out Test Split `N = 96`)
+
+| Strategy | Stage 2 Overall Corr | Stage 3 Overall Corr [95% CI] | Stage 2 -> 3 Multi-Hop Corr | Stage 2 -> 3 Avg Total Lat (ms) | Stage 2 -> 3 Avg LLM Calls/Q |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `hybrid_cascade` | 0.7917 | **0.8125** [0.7292, 0.8854] (+2.08%) | 0.5833 -> **0.6667** | 1,006.6 -> 1,252.9 | 0.25 -> **0.24** |
+| `cross_encoder` | 0.7500 | **0.7812** [0.6979, 0.8646] (+3.12%) | 0.5833 -> **0.6667** | 194.7 -> 406.4 | 0.00 -> 0.00 |
+| `similarity_threshold` | 0.5833 | **0.6042** [0.5104, 0.6979] (+2.09%) | 0.6667 -> 0.6667 | 0.8 -> 203.0 | 0.00 -> 0.00 |
+| `llm` (`qwen2.5:3b`) | 0.4896 | 0.4896 [0.3854, 0.5833] (0.00%) | 0.0417 -> 0.0417 | 29,363.9 -> **17,318.6** (-41.0%) | 10.04 -> **5.66** (-43.6%) |

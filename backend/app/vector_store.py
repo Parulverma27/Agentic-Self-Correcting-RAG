@@ -54,6 +54,12 @@ class VectorStore:
         self.vocab: Dict[str, Dict[str, int]] = {}
         self.idf: Dict[str, np.ndarray] = {}
 
+        # BM25 lexical index structures for Hybrid RRF retrieval
+        self.bm25_doc_freqs: Dict[str, Dict[str, int]] = {}
+        self.bm25_doc_tokens: Dict[str, List[Dict[str, int]]] = {}
+        self.bm25_doc_lens: Dict[str, List[int]] = {}
+        self.bm25_avgdl: Dict[str, float] = {}
+
     def _encode_texts_dense(self, texts: List[str]) -> Optional[np.ndarray]:
         """Encodes a list of texts into L2-normalized float32 embeddings using SentenceTransformer."""
         model = get_embedding_model()
@@ -121,6 +127,9 @@ class VectorStore:
             return
 
         texts = [c.text for c in doc_chunks]
+        # Build BM25 index for hybrid RRF retrieval
+        self._build_bm25_index(domain, texts)
+
         dense_mat = self._encode_texts_dense(texts)
         if dense_mat is not None:
             self.chunk_vectors[domain] = dense_mat
@@ -263,6 +272,132 @@ class VectorStore:
                 similarity_score=float(sim_scores[idx])
             )
             for idx in top_indices
+        ]
+
+    def _build_bm25_index(self, domain: str, texts: List[str]):
+        """Builds an Okapi BM25 inverted statistics index for the domain."""
+        doc_freqs: Dict[str, int] = {}
+        doc_tokens: List[Dict[str, int]] = []
+        doc_lens: List[int] = []
+        for text in texts:
+            toks = self._tokenize(text)
+            doc_lens.append(len(toks))
+            tf: Dict[str, int] = {}
+            for t in toks:
+                tf[t] = tf.get(t, 0) + 1
+            doc_tokens.append(tf)
+            for t in tf:
+                doc_freqs[t] = doc_freqs.get(t, 0) + 1
+        self.bm25_doc_freqs[domain] = doc_freqs
+        self.bm25_doc_tokens[domain] = doc_tokens
+        self.bm25_doc_lens[domain] = doc_lens
+        self.bm25_avgdl[domain] = (sum(doc_lens) / len(doc_lens)) if doc_lens else 1.0
+
+    def _bm25_top_indices(self, query: str, domain: str, top_n: int = 20, k1: float = 1.5, b: float = 0.75) -> List[int]:
+        """Returns top_n document indices ranked by Okapi BM25 score."""
+        doc_tokens = self.bm25_doc_tokens.get(domain)
+        if not doc_tokens:
+            return []
+        N = len(doc_tokens)
+        df_map = self.bm25_doc_freqs[domain]
+        doc_lens = self.bm25_doc_lens[domain]
+        avgdl = self.bm25_avgdl.get(domain, 1.0) or 1.0
+        q_toks = self._tokenize(query)
+        if not q_toks:
+            return []
+
+        scores = np.zeros(N, dtype=np.float32)
+        for t in q_toks:
+            df = df_map.get(t, 0)
+            if df == 0:
+                continue
+            idf = math.log(1.0 + (N - df + 0.5) / (df + 0.5))
+            for i, tf_map in enumerate(doc_tokens):
+                f = tf_map.get(t, 0)
+                if f > 0:
+                    dl = doc_lens[i]
+                    scores[i] += idf * (f * (k1 + 1.0)) / (f + k1 * (1.0 - b + b * dl / avgdl))
+        top_idx = np.argsort(scores)[::-1][:top_n]
+        return [int(i) for i in top_idx if scores[i] > 0.0]
+
+    def retrieve_hybrid_rrf_rerank(
+        self,
+        query: str,
+        domain: str,
+        top_k: int = 4,
+        rrf_k: int = 60,
+        candidate_pool: int = 20,
+        rerank_pool: int = 10
+    ) -> List[DocumentChunk]:
+        """
+        Stage 3c: BM25 + Dense FAISS Hybrid Retrieval with Reciprocal Rank Fusion (RRF),
+        followed by batched Cross-Encoder reranking before returning top_k chunks.
+        Preserves each chunk's true dense cosine similarity in .similarity_score.
+        """
+        domain_chunks = self.chunks.get(domain, [])
+        if not domain_chunks or domain not in self.chunk_vectors:
+            return []
+        num_chunks = len(domain_chunks)
+        pool_n = min(candidate_pool, num_chunks)
+
+        # 1. Dense candidates
+        dense_ranked: List[int] = []
+        dense_sim_map: Dict[int, float] = {}
+        q_dense = self._encode_texts_dense([query])
+        if q_dense is not None:
+            if domain in self.faiss_indices and faiss is not None:
+                scores, indices = self.faiss_indices[domain].search(q_dense, pool_n)
+                for sc, idx in zip(scores[0], indices[0]):
+                    if 0 <= idx < num_chunks:
+                        ii = int(idx)
+                        dense_ranked.append(ii)
+                        dense_sim_map[ii] = float(np.clip(sc, 0.0, 1.0))
+            else:
+                sims = np.clip(np.dot(self.chunk_vectors[domain], q_dense[0]), 0.0, 1.0)
+                for ii in np.argsort(sims)[::-1][:pool_n]:
+                    dense_ranked.append(int(ii))
+                    dense_sim_map[int(ii)] = float(sims[ii])
+
+        # 2. BM25 candidates
+        bm25_ranked = self._bm25_top_indices(query, domain, top_n=pool_n)
+
+        # 3. Reciprocal Rank Fusion
+        rrf_scores: Dict[int, float] = {}
+        for rank, idx in enumerate(dense_ranked, start=1):
+            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (rrf_k + rank)
+        for rank, idx in enumerate(bm25_ranked, start=1):
+            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (rrf_k + rank)
+
+        fused_indices = [idx for idx, _ in sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)[:min(rerank_pool, len(rrf_scores))]]
+        if not fused_indices:
+            return self.retrieve(query=query, domain=domain, top_k=top_k)
+
+        # Ensure dense cosine similarity is populated for any BM25-only candidates
+        if q_dense is not None:
+            for idx in fused_indices:
+                if idx not in dense_sim_map:
+                    dense_sim_map[idx] = float(np.clip(np.dot(self.chunk_vectors[domain][idx], q_dense[0]), 0.0, 1.0))
+
+        # 4. Batched Cross-Encoder reranking of fused candidates
+        from app.graders.cross_encoder import get_cross_encoder_model
+        ce_model = get_cross_encoder_model()
+        if ce_model is not None and len(fused_indices) > 1:
+            pairs = [(query, domain_chunks[idx].text) for idx in fused_indices]
+            ce_logits = ce_model.predict(pairs, show_progress_bar=False)
+            order = np.argsort(ce_logits)[::-1][:min(top_k, len(fused_indices))]
+            selected = [fused_indices[int(pos)] for pos in order]
+        else:
+            selected = fused_indices[:min(top_k, len(fused_indices))]
+
+        return [
+            DocumentChunk(
+                chunk_id=domain_chunks[idx].chunk_id,
+                text=domain_chunks[idx].text,
+                domain=domain_chunks[idx].domain,
+                metadata=domain_chunks[idx].metadata,
+                similarity_score=dense_sim_map.get(idx, 0.0)
+            )
+            for idx in selected
         ]
 
     def get_chunk_by_id(self, domain: str, chunk_id: str) -> Optional[DocumentChunk]:

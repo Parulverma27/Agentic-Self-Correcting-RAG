@@ -1,5 +1,6 @@
+import re
 import time
-from typing import List, Optional
+from typing import Dict, List, Optional
 from app.config import settings
 from app.schemas import (
     DocumentChunk,
@@ -12,6 +13,17 @@ from app.schemas import (
 from app.vector_store import vector_store
 from app.graders import get_grader, BaseGrader
 from app.pipeline.generation import generator
+
+
+def _is_multihop_query(query: str) -> bool:
+    """Heuristic detector for 2-hop / multi-clause queries that require >= 2 distinct evidence chunks."""
+    q_low = query.lower()
+    if any(cue in q_low for cue in (" and what ", " and who ", " and where ", " and when ", " and how ", " and which ", " versus ", " vs ")):
+        return True
+    # Two distinct section references (e.g. "Section 8.1 ... Section 8.3")
+    if len(re.findall(r"section\s+\d+\.\d+", q_low)) >= 2:
+        return True
+    return False
 
 
 class CRAGPipeline:
@@ -42,6 +54,12 @@ class CRAGPipeline:
         k = top_k or self.top_k
         grader: BaseGrader = get_grader(strategy)
 
+        # Stage 3d: Smarter sufficiency requirement (2 chunks for multi-hop queries)
+        required_chunks = (
+            2 if (settings.ENABLE_SMART_RETRY_TRIGGER and _is_multihop_query(query))
+            else self.min_relevant
+        )
+
         trace: List[PipelineTraceStep] = []
         total_llm_calls = 0
         total_grading_latency = 0.0
@@ -53,6 +71,10 @@ class CRAGPipeline:
         all_retrieved_chunks: List[DocumentChunk] = []
         all_grading_results: List[GradingResult] = []
         relevant_chunks: List[DocumentChunk] = []
+
+        # Stage 3b: Pooled deduplicated relevant chunks across attempts (chunk_id -> (score, chunk))
+        pooled_relevant: Dict[str, tuple[float, DocumentChunk]] = {}
+        seen_grading_by_id: Dict[str, GradingResult] = {}
 
         # -----------------------------------------------------------------
         # Core Pipeline Loop: Retrieve -> Grade -> Check Sufficiency -> Retry
@@ -68,40 +90,72 @@ class CRAGPipeline:
                 }
             ))
 
-            # Step 1: Retrieval from Dense Vector Store (using current/reformulated query)
+            # Step 1: Retrieval (Stage 3c: optional Hybrid BM25+Dense RRF + Cross-Encoder Rerank)
             t_ret0 = time.perf_counter()
-            candidate_chunks = vector_store.retrieve(query=current_query, domain=domain, top_k=k)
+            if settings.ENABLE_HYBRID_RRF_RERANK:
+                candidate_chunks = vector_store.retrieve_hybrid_rrf_rerank(
+                    query=current_query, domain=domain, top_k=k
+                )
+            else:
+                candidate_chunks = vector_store.retrieve(
+                    query=current_query, domain=domain, top_k=k
+                )
             ret_ms = (time.perf_counter() - t_ret0) * 1000.0
             total_retrieval_latency += ret_ms
             all_retrieved_chunks = candidate_chunks
 
-            # Step 2: Relevance Grading via pluggable strategy
-            # Always grade candidate chunks against the original user question to prevent relevance drift
-            grading_results = await grader.grade_batch(query=query, chunks=candidate_chunks)
+            # Step 2: Relevance Grading (skip re-grading already-graded chunks when pooling is enabled)
+            if settings.ENABLE_CHUNK_POOLING:
+                new_chunks = [c for c in candidate_chunks if c.chunk_id not in seen_grading_by_id]
+                new_results = await grader.grade_batch(query=query, chunks=new_chunks) if new_chunks else []
+                for c, r in zip(new_chunks, new_results):
+                    seen_grading_by_id[c.chunk_id] = r
+                grading_results = [seen_grading_by_id[c.chunk_id] for c in candidate_chunks]
+                attempt_grading_latency = sum(r.latency_ms for r in new_results)
+                total_llm_calls += sum(r.llm_calls_made for r in new_results)
+            else:
+                grading_results = await grader.grade_batch(query=query, chunks=candidate_chunks)
+                attempt_grading_latency = sum(r.latency_ms for r in grading_results)
+                total_llm_calls += sum(r.llm_calls_made for r in grading_results)
+
             all_grading_results = grading_results
-
-            attempt_grading_latency = sum(r.latency_ms for r in grading_results)
             total_grading_latency += attempt_grading_latency
-            total_llm_calls += sum(r.llm_calls_made for r in grading_results)
 
-            # Filter relevant chunks
             graded_relevant: List[DocumentChunk] = [
                 c for c, res in zip(candidate_chunks, grading_results) if res.is_relevant
             ]
-            relevant_chunks = graded_relevant
+
+            if settings.ENABLE_CHUNK_POOLING:
+                for c, res in zip(candidate_chunks, grading_results):
+                    if res.is_relevant:
+                        prev = pooled_relevant.get(c.chunk_id)
+                        if prev is None or res.score > prev[0]:
+                            pooled_relevant[c.chunk_id] = (res.score, c)
+                relevant_chunks = [
+                    c for _, c in sorted(pooled_relevant.values(), key=lambda x: x[0], reverse=True)
+                ]
+            else:
+                relevant_chunks = graded_relevant
 
             trace.append(PipelineTraceStep(
                 step=f"Grading Phase {attempt + 1}",
                 details={
                     "strategy": strategy,
                     "total_chunks_graded": len(candidate_chunks),
-                    "relevant_count": len(graded_relevant),
+                    "relevant_count": len(relevant_chunks),
                     "grading_results": [r.model_dump() for r in grading_results]
                 }
             ))
 
-            # Step 3: Check if sufficiency condition is met
-            if len(relevant_chunks) >= self.min_relevant:
+            # Step 3: Check sufficiency condition (including Stage 3d score margin check)
+            has_enough = len(relevant_chunks) >= required_chunks
+            low_margin = False
+            if settings.ENABLE_SMART_RETRY_TRIGGER and has_enough and grading_results:
+                top_score = max(r.score for r in grading_results)
+                if (top_score - grader.threshold) < settings.RETRY_SCORE_MARGIN:
+                    low_margin = True
+
+            if has_enough and not low_margin:
                 break
 
             # If insufficient evidence and retries remain, trigger correction loop
@@ -110,7 +164,8 @@ class CRAGPipeline:
                 new_query, reform_llm_calls = await generator.reformulate_query(
                     original_query=query,
                     attempt=retries_count,
-                    domain=domain
+                    domain=domain,
+                    found_chunks=relevant_chunks if settings.ENABLE_CHUNK_POOLING else None
                 )
                 total_llm_calls += reform_llm_calls
                 reformulated_queries.append(new_query)
@@ -119,13 +174,13 @@ class CRAGPipeline:
                 trace.append(PipelineTraceStep(
                     step=f"Query Reformulation {retries_count}",
                     details={
-                        "reason": f"Only {len(graded_relevant)} relevant chunks found (minimum required: {self.min_relevant})",
+                        "reason": f"Relevant chunks={len(relevant_chunks)} (required={required_chunks}, low_margin={low_margin})",
                         "reformulated_query": new_query
                     }
                 ))
 
         # -----------------------------------------------------------------
-        # Step 4: Downstream Generation
+        # Step 4: Downstream Generation (+ Stage 3e Faithfulness Check)
         # -----------------------------------------------------------------
         final_answer, gen_llm_calls, gen_latency_ms = await generator.generate_answer_timed(
             query=query,
@@ -133,6 +188,32 @@ class CRAGPipeline:
             domain=domain
         )
         total_llm_calls += gen_llm_calls
+
+        if settings.ENABLE_FAITHFULNESS_CHECK and relevant_chunks:
+            from app.evaluation.hard_eval import compute_faithfulness, is_abstention
+            faith = compute_faithfulness(final_answer, [c.text for c in relevant_chunks])
+            if not is_abstention(final_answer) and faith < settings.FAITHFULNESS_MIN_SCORE:
+                # Regenerate once with strictly grounded extractive synthesis; abstain if still unsupported
+                regen_answer, regen_calls, regen_lat = await generator.generate_answer_timed(
+                    query=query,
+                    relevant_chunks=relevant_chunks,
+                    domain=domain,
+                    use_live_ollama=False
+                )
+                total_llm_calls += regen_calls
+                gen_latency_ms += regen_lat
+                regen_faith = compute_faithfulness(regen_answer, [c.text for c in relevant_chunks])
+                if regen_faith >= settings.FAITHFULNESS_MIN_SCORE:
+                    final_answer = regen_answer
+                else:
+                    final_answer = (
+                        f"[Fallback Response] Generated answer failed post-generation faithfulness verification "
+                        f"(score={faith:.2f} < {settings.FAITHFULNESS_MIN_SCORE:.2f}); withheld to avoid hallucination."
+                    )
+                trace.append(PipelineTraceStep(
+                    step="Post-Generation Faithfulness Check",
+                    details={"initial_faithfulness": faith, "regen_faithfulness": regen_faith}
+                ))
 
         wall_ms = (time.perf_counter() - start_time) * 1000.0
         total_latency_ms = max(wall_ms, total_retrieval_latency + total_grading_latency + gen_latency_ms)

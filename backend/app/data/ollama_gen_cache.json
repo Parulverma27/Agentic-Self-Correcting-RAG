@@ -486,5 +486,69 @@
   "d4a90434fcffc73280094d74": {
     "answer": "The Vendor may increase annual renewal subscription fees by a maximum of 5%.",
     "latency_ms": 3737.12
+  },
+  "e6dba5821f8499a4ba206cdd": {
+    "answer": "Emperor Vespasian ordered construction of the Flavian arena in 72 AD, and Titus finished it.",
+    "latency_ms": 9585.11
+  },
+  "f1f9442a63f1172804583596": {
+    "answer": "8,848.86 metres",
+    "latency_ms": 4550.69
+  },
+  "acd53a57454a7588d2b705f9": {
+    "answer": "The emperor who commissioned the Roman Colosseum, Emperor Vespasian, ruled Rome from AD 69 to AD 79, and he founded the Flavian dynasty.",
+    "latency_ms": 5522.12
+  },
+  "45b0cd34e257a29d32a59815": {
+    "answer": "The estate where Alan Turing built the Bombe is in Buckinghamshire, England. Its work shortened the war in Europe by two to four years.",
+    "latency_ms": 5746.49
+  },
+  "00f0e822bd6b087fcc11238a": {
+    "answer": "The exact elevation of Mount Everest is not specified in the given context. The context does not mention who led the 1953 expedition, but it states that Sir Edmund Hillary and Tenzing Norgay were part of the ninth British expedition led by John Hunt.",
+    "latency_ms": 7015.42
+  },
+  "27956cc5f5327f81db43dde2": {
+    "answer": "The Roman amphitheatre, known as the Flavian Amphitheatre, was completed in AD 80 under Emperor Titus. Its spectator capacity was estimated to be between 50,000 to 80,000.",
+    "latency_ms": 5110.59
+  },
+  "680276c8b52820c3489eac97": {
+    "answer": "Bletchley Park shortened the European conflict by two to four years.",
+    "latency_ms": 3544.3
+  },
+  "941303d64ad0a91e9d3bd65e": {
+    "answer": "The sub-range of the Himalayas that contains the highest summit on Earth is the Mahalangur Himal sub-range.",
+    "latency_ms": 5010.01
+  },
+  "5b66242f2a1229bb6b96266c": {
+    "answer": "No, indirect harms like lost business earnings or punitive awards are not recoverable under Section 8.2, as they fall under the category of consequential damages, which are excluded from liability.",
+    "latency_ms": 9859.96
+  },
+  "3060e2390e1ae69bde90c761": {
+    "answer": "The standard liability cap in Section 8.1 is that the aggregate cumulative liability of either party shall not exceed the total subscription fees actually paid by the Customer to the Vendor in the twelve (12) months immediately preceding the event giving rise to liability.\n\nUnder Section 8.3, a separate super-cap of two times (2x) the annual fees applies to breaches of Data Protection.",
+    "latency_ms": 10062.77
+  },
+  "06534568de5dd0666060d8ad": {
+    "answer": "The Monthly Uptime Percentage promised in Section 5.1 is at least 99.9%. If uptime drops below 99.0%, a 25% Service Credit applies as the Customer's sole and exclusive remedy.",
+    "latency_ms": 10018.5
+  },
+  "f8d96ed9e0e2784934b05e88": {
+    "answer": "Under Section 2.4, custom deliverables, source code modifications, and inventions conceived specifically for Customer under an executed Statement of Work shall vest exclusively in Customer upon full payment of all applicable fees.\n\nUnder Section 2.5, Vendor retains sole ownership of all Pre-Existing Intellectual Property, developer tools, and generic software libraries, granting Customer a non-exclusive, perpetual, worldwide, royalty-free license",
+    "latency_ms": 9647.99
+  },
+  "aefd3274a66a8de255a48d1d": {
+    "answer": "The exact limitation of liability cap in Section 8.1 of the Master Services Agreement is the total subscription fees actually paid by the Customer to the Vendor in the twelve (12) months immediately preceding the event giving rise to liability.",
+    "latency_ms": 9933.3
+  },
+  "29cfaa75954d4e2a5eaf600a": {
+    "answer": "The exclusive court venue designated in Section 11.4 is the U.S. District Court for the Southern District of New York.",
+    "latency_ms": 8715.63
+  },
+  "da48c64135a6865ece78fd56": {
+    "answer": "Events that qualify as Force Majeure under Section 14.1 include: acts of God, earthquakes, pandemics, war, terrorism, embargoes, labor strikes, and national telecommunications grid failures.",
+    "latency_ms": 8040.79
+  },
+  "62acb7eafc6f22d7a953a23e": {
+    "answer": "The context provided does not specify a named escrow officer at Iron Mountain who is personally assigned to verify code deposits.",
+    "latency_ms": 4524.09
   }
 }

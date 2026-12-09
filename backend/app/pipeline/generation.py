@@ -9,7 +9,37 @@ from app.config import settings
 from app.schemas import DocumentChunk
 
 _GEN_CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ollama_gen_cache.json")
+_REWRITE_CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ollama_rewrite_cache.json")
 _gen_cache: Optional[Dict[str, Dict[str, Any]]] = None
+_rewrite_cache: Optional[Dict[str, str]] = None
+
+
+def _load_rewrite_cache() -> Dict[str, str]:
+    global _rewrite_cache
+    if _rewrite_cache is not None:
+        return _rewrite_cache
+    if os.path.exists(_REWRITE_CACHE_PATH):
+        try:
+            with open(_REWRITE_CACHE_PATH, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+                if isinstance(raw, dict):
+                    _rewrite_cache = raw
+                    return _rewrite_cache
+        except Exception:
+            pass
+    _rewrite_cache = {}
+    return _rewrite_cache
+
+
+def save_rewrite_cache():
+    if _rewrite_cache is None:
+        return
+    try:
+        os.makedirs(os.path.dirname(_REWRITE_CACHE_PATH), exist_ok=True)
+        with open(_REWRITE_CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(_rewrite_cache, f, indent=2)
+    except Exception:
+        pass
 
 
 def _load_gen_cache() -> Dict[str, Dict[str, Any]]:
@@ -96,11 +126,62 @@ class ResponseGenerator:
         self.ollama_url = f"{settings.OLLAMA_BASE_URL}/api/generate"
         self.model = settings.OLLAMA_LLM_MODEL
 
-    async def reformulate_query(self, original_query: str, attempt: int, domain: str) -> Tuple[str, int]:
+    async def reformulate_query(
+        self,
+        original_query: str,
+        attempt: int,
+        domain: str,
+        found_chunks: Optional[List[DocumentChunk]] = None,
+        use_llm_rewrite: Optional[bool] = None
+    ) -> Tuple[str, int]:
         """
-        Reformulates an underperforming query to improve retrieval recall using
-        query-specific semantic bridge expansion and clause-level synonym injection.
+        Reformulates an underperforming query to improve retrieval recall.
+        When use_llm_rewrite is enabled (Stage 3a), prompts Ollama qwen2.5:3b to generate
+        a focused search query targeting missing entities/clauses (1 LLM call, cached).
+        Otherwise uses the static synonym/bridge map (0 LLM calls).
         """
+        llm_flag = settings.ENABLE_LLM_QUERY_REWRITE if use_llm_rewrite is None else use_llm_rewrite
+        if llm_flag:
+            found_ids = ",".join(c.chunk_id for c in (found_chunks or []))
+            r_key = hashlib.sha256(f"{self.model}||{domain}||{attempt}||{original_query}||{found_ids}".encode("utf-8")).hexdigest()[:24]
+            rcache = _load_rewrite_cache()
+            if r_key in rcache:
+                return rcache[r_key], 1
+
+            found_summary = ""
+            if found_chunks:
+                found_summary = "\nAlready retrieved passage:\n" + "\n".join(c.text[:180] for c in found_chunks[:2]) + "\n"
+            prompt = (
+                "Rewrite the following question into a concise search query (max 15 words) "
+                "using specific factual or legal keywords to retrieve the missing evidence passage.\n"
+                f"Domain: {domain}\n"
+                f"Question: {original_query}\n"
+                f"{found_summary}"
+                f"Retry attempt: {attempt}\n"
+                "Rewritten search query:"
+            )
+            try:
+                timeout = httpx.Timeout(connect=2.0, read=25.0, write=5.0, pool=2.0)
+                async with httpx.AsyncClient(timeout=timeout) as client:
+                    resp = await client.post(
+                        self.ollama_url,
+                        json={
+                            "model": self.model,
+                            "prompt": prompt,
+                            "stream": False,
+                            "keep_alive": "15m",
+                            "options": {"temperature": 0.0, "num_predict": 32, "num_ctx": 512}
+                        }
+                    )
+                    if resp.status_code == 200:
+                        rewritten = resp.json().get("response", "").strip().strip('"').strip("'")
+                        if rewritten:
+                            rcache[r_key] = rewritten
+                            save_rewrite_cache()
+                            return rewritten, 1
+            except Exception:
+                pass
+
         words = re.findall(r"\b[a-zA-Z0-9_-]+\b", original_query)
         stop_words = {
             "what", "when", "where", "which", "who", "whom", "whose", "why", "how",

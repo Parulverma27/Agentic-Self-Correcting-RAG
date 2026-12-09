@@ -5842,5 +5842,1319 @@
     "score": 0.1,
     "latency_ms": 2567.59,
     "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2568 ms)."
+  },
+  "e0bb092c17bbd71a809e7622": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3455.3,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3455 ms)."
+  },
+  "df87c70f7bc975c0a81b1c4e": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3364.16,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3364 ms)."
+  },
+  "6e404afe15dca549201ddd42": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3042.37,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3042 ms)."
+  },
+  "1e58d071bf9df5be69b8e4e3": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3222.72,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3223 ms)."
+  },
+  "fb3ff800e54506656d7777a9": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3802.21,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3802 ms)."
+  },
+  "a2bb360bf2e04b642652300d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3686.62,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3687 ms)."
+  },
+  "8e67f8e2399a1f60716662aa": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3132.67,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3133 ms)."
+  },
+  "fcc9eb1813005d9cf81ef7ca": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 7460.06,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (7460 ms)."
+  },
+  "2c4b4ac683026201fd1f3357": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 7223.14,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (7223 ms)."
+  },
+  "7a269b4aea83e64fa6bbb36b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2997.18,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2997 ms)."
+  },
+  "970c7eeb719249614d875c57": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2991.64,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2992 ms)."
+  },
+  "c4eabb2af32d7443bf46f535": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2911.96,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2912 ms)."
+  },
+  "500979400437c69094ac0028": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2145.23,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2145 ms)."
+  },
+  "a3c97a2d807ab46c29f198b3": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2486.43,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2486 ms)."
+  },
+  "ba77fdd3e09cee832361ba5a": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2707.58,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2708 ms)."
+  },
+  "a3e107ec7e333f2b0cc9d084": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3190.64,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3191 ms)."
+  },
+  "13d5a185e70318cb74f13248": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2465.23,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2465 ms)."
+  },
+  "b3fe4e49f88da931c27d0caa": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2857.79,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2858 ms)."
+  },
+  "d041df0ada072c9bb54b2fb8": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3135.54,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3136 ms)."
+  },
+  "0097f66762a15f4c8b273ee4": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2915.86,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2916 ms)."
+  },
+  "fa508c0da7d7f7fb22b4e128": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2472.81,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2473 ms)."
+  },
+  "506b487d7784387c4f4c7f29": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2859.07,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2859 ms)."
+  },
+  "b597fe2c3cf84a533f10e486": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3002.39,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3002 ms)."
+  },
+  "9593fe038c9c5e3e4b6b6e41": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3288.76,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3289 ms)."
+  },
+  "28476032e3de789bd44a2592": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2853.27,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2853 ms)."
+  },
+  "604cd7a5083ac4b1b5dd4782": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2696.97,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2697 ms)."
+  },
+  "6cec34c880fc225dcfda3741": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2397.01,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2397 ms)."
+  },
+  "23ebc9b7d81d7b6a6eb1bf7d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3391.15,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3391 ms)."
+  },
+  "8a2e2118e2c451ab49766091": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3636.65,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3637 ms)."
+  },
+  "935e754dfc5d63764be7b7ee": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2782.81,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2783 ms)."
+  },
+  "07fa6225dbdd82cbfc4f2485": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3226.85,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3227 ms)."
+  },
+  "2a1fe2f7bd0464df5c01002c": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3155.22,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3155 ms)."
+  },
+  "523698d52db845245ca33750": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2515.03,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2515 ms)."
+  },
+  "05235f77db53df5bf2b0fe02": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3109.54,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3110 ms)."
+  },
+  "dd2e8ebdc111637f42671066": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3259.41,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3259 ms)."
+  },
+  "a8fa16e4c485ad2cf29dd731": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3207.93,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3208 ms)."
+  },
+  "a75539a1c0197fa3531f18b0": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2375.22,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2375 ms)."
+  },
+  "d9f8c5cd9d3b770df332eef2": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3123.67,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3124 ms)."
+  },
+  "77fe3fec3aa7999e5a78e89e": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3288.01,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3288 ms)."
+  },
+  "09604e7e732319b58fc2a083": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3416.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3417 ms)."
+  },
+  "08ae3b1ae944e224f83c7f38": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2938.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2939 ms)."
+  },
+  "b2ecab023ff2f99b23f705fe": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3125.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3126 ms)."
+  },
+  "e80d436707d7dc5258b64d59": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3188.9,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3189 ms)."
+  },
+  "fb06a0a7b0dff640aad0051d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2962.44,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2962 ms)."
+  },
+  "29157dc34b253684073741c9": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2975.79,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2976 ms)."
+  },
+  "07e387641290561bafeb228b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3298.15,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3298 ms)."
+  },
+  "38912aabb54b3803f0662026": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2986.05,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2986 ms)."
+  },
+  "4b0a497e2f3c45f65b5bbab7": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2850.29,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2850 ms)."
+  },
+  "fc52af1a49979c33fc5cdee2": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3587.62,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3588 ms)."
+  },
+  "e4b352ae1a927a7282e6696b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3304.39,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3304 ms)."
+  },
+  "3259c43f39b7dd3b7d561726": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3393.63,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3394 ms)."
+  },
+  "17a84b056d7f79e9b3a318b6": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3042.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3043 ms)."
+  },
+  "2d6f1ba47fc82a74c7491b14": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2433.85,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2434 ms)."
+  },
+  "5b5deac8d17c2fea0ae6c5db": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2928.96,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2929 ms)."
+  },
+  "f05233dfbe48580271700978": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3410.43,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3410 ms)."
+  },
+  "0d594153779caabd076e410c": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2380.39,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2380 ms)."
+  },
+  "d8d8504a07c5398c8602e06d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3387.15,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3387 ms)."
+  },
+  "2c17ac4fe5fdbb82c81d9e0f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3225.47,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3225 ms)."
+  },
+  "ba459e5a45230fb9741def2d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3303.7,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3304 ms)."
+  },
+  "7bb29e4b169be28a3efca792": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2903.18,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2903 ms)."
+  },
+  "1fffc83121d82dcc0d71984a": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2711.75,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2712 ms)."
+  },
+  "fac7465bcdf7a70f439bd2b6": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3288.74,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3289 ms)."
+  },
+  "546247341420bec560a9cf97": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2521.77,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2522 ms)."
+  },
+  "6891eb92c68421f6eb052d36": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3361.22,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3361 ms)."
+  },
+  "67c1dc1f3699d4e37c06c6e9": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3149.86,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3150 ms)."
+  },
+  "f2f5141d391ce3ca40ab51b3": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2690.72,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2691 ms)."
+  },
+  "e8c139eb0df6b61d54801eb8": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2812.28,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2812 ms)."
+  },
+  "438f57bbf2ee78b1043d2fa2": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3122.16,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3122 ms)."
+  },
+  "83489083f3085949cd9364dd": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2756.65,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2757 ms)."
+  },
+  "6121696b0ca1e84db26dc20d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2383.69,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2384 ms)."
+  },
+  "91d54e489277282e8d2011d5": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3591.28,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3591 ms)."
+  },
+  "8129da8b552a0e21175f2455": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3333.95,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3334 ms)."
+  },
+  "8265cb861248e8f4544dd6d3": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2667.45,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2667 ms)."
+  },
+  "b7a531cbd32a3758c371ed10": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3003.42,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3003 ms)."
+  },
+  "8eda801134562ae162e4f521": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2480.65,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2481 ms)."
+  },
+  "0f48a1dd4492cb7de7ee8f00": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2583.57,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2584 ms)."
+  },
+  "5e93e3d2d6d14cd0a5d1bcd6": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2494.66,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2495 ms)."
+  },
+  "aa9341a448d5121635acbb84": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3194.24,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3194 ms)."
+  },
+  "d3e307c8da84ddeb2088c253": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2998.49,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2998 ms)."
+  },
+  "f001d69fdcc744738c55e1e1": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2877.87,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2878 ms)."
+  },
+  "aa4540e8f59fed978b173c1c": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2645.99,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2646 ms)."
+  },
+  "7c5b9bb74114f54befaa8d4d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3527.47,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3527 ms)."
+  },
+  "6ee806bf31cac0bbdc322f14": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3215.66,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3216 ms)."
+  },
+  "559d62339c1c86ed3d7e1b4c": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2996.48,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2996 ms)."
+  },
+  "c7137058e2cc9abded504f9d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3058.06,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3058 ms)."
+  },
+  "fe6b210d1d2fcd07f7d4d117": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2704.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2705 ms)."
+  },
+  "6e3889d3a47c7e494cda9301": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2405.23,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2405 ms)."
+  },
+  "6698e973a47943e26b520fc6": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2686.71,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2687 ms)."
+  },
+  "a3740b9b5bb679b00b7dc47f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2759.92,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2760 ms)."
+  },
+  "6988dd4e660971661f53f2a8": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2481.91,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2482 ms)."
+  },
+  "f2ec92f6d20706f59846e6a5": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3578.29,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3578 ms)."
+  },
+  "642864395db5faca130b443f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2654.22,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2654 ms)."
+  },
+  "f29e975cea0219f665209a1a": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3097.6,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3098 ms)."
+  },
+  "a588ffaad6c645458aa1e7cf": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3173.13,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3173 ms)."
+  },
+  "f179433aa375ccb7180672cf": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3194.32,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3194 ms)."
+  },
+  "b990ddb2a0937f3d5b626029": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3139.73,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3140 ms)."
+  },
+  "0ce47eed6da0b8185abe26ac": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2833.7,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2834 ms)."
+  },
+  "559045e3ac2d08bf3acedc16": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3102.51,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3103 ms)."
+  },
+  "5244e0c98fe5aa7e45cab61f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2533.08,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2533 ms)."
+  },
+  "ef004e92e12e9a4a94c49551": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2488.21,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2488 ms)."
+  },
+  "29c8d4758e0176eeaacf46e0": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3346.67,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3347 ms)."
+  },
+  "157ec7f030c91d8f01e64a0f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3213.44,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3213 ms)."
+  },
+  "ddf811cc66a61081af400cd7": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2839.48,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2839 ms)."
+  },
+  "9e48c55dbb3bb0f21aa2de63": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2634.04,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2634 ms)."
+  },
+  "bbf59e6e00672cc7967d24b5": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3216.31,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3216 ms)."
+  },
+  "e480a519b2abf94524e0a33c": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3281.6,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3282 ms)."
+  },
+  "80cb8bd3c9b0a0ed2445da1d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3091.51,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3092 ms)."
+  },
+  "b51f00ff5251edcd4fa01bbf": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2947.71,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2948 ms)."
+  },
+  "49cca82aba3b77311afeae23": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3069.31,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3069 ms)."
+  },
+  "b944d0f15705cc8d692619d4": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2910.43,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2910 ms)."
+  },
+  "ee3038c87a779e5b6d9de323": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2835.04,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2835 ms)."
+  },
+  "888f2f2022eede9d5e122e84": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3071.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3072 ms)."
+  },
+  "f9f98088491333f51658a9cc": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3244.1,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3244 ms)."
+  },
+  "18867d43f0f5f6c41e870a46": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2919.43,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2919 ms)."
+  },
+  "be6323dff0a3d4fe287fa839": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3261.01,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3261 ms)."
+  },
+  "9568a88eb613b1ac60ea6152": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2659.95,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2660 ms)."
+  },
+  "3e8c77ee90889314d6d9da7f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3007.52,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3008 ms)."
+  },
+  "12d5669a07911c6bc4f9a42f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3442.87,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3443 ms)."
+  },
+  "f5309973e5e1fb7d312d0092": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3139.12,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3139 ms)."
+  },
+  "554a8f2706816689ea138c01": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3033.93,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3034 ms)."
+  },
+  "134c4e9465ff02d37d36045f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3224.61,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3225 ms)."
+  },
+  "ce9755f0a2e37d39a8d1fe10": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2857.2,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2857 ms)."
+  },
+  "a7589be87a88d245cce5da2b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3431.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3432 ms)."
+  },
+  "ce974a1481c03edcd51bef39": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2823.3,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2823 ms)."
+  },
+  "fb7879c417bcc4c314039e3f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2701.69,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2702 ms)."
+  },
+  "c95ff239926ea43d46ba85a0": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2876.98,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2877 ms)."
+  },
+  "31d6c3be3366586fada13eb4": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2807.64,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2808 ms)."
+  },
+  "b4e279933a72445244bf1aca": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2788.62,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2789 ms)."
+  },
+  "168f9af4fe37d9d11476ae29": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3494.23,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3494 ms)."
+  },
+  "c6e91e0cdc07ab09c05090d3": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3229.91,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3230 ms)."
+  },
+  "1dc61c4e530d82da1173e755": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3077.26,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3077 ms)."
+  },
+  "2ffce608b438dd1897d8b405": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3200.82,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3201 ms)."
+  },
+  "acaf21e80a449a02b2e726c9": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3016.85,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3017 ms)."
+  },
+  "db6cf947e1425ebad79ca5c7": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3253.19,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3253 ms)."
+  },
+  "3270e3fb6532a6b8a3826843": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2549.64,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2550 ms)."
+  },
+  "83191bd902dc32e2e6abfc40": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3085.11,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3085 ms)."
+  },
+  "2a27d45c66dc3afed58f638a": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2992.19,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2992 ms)."
+  },
+  "65371e34c8b435852add2c17": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3224.76,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3225 ms)."
+  },
+  "ca0f4c42bc9af5628af26bc9": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2757.07,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2757 ms)."
+  },
+  "c66f6a903d585c8abff779e9": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3246.75,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3247 ms)."
+  },
+  "5e191ca233bd69785073e4c8": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2884.3,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2884 ms)."
+  },
+  "427c3ae6d0d28dd86dc56596": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2713.4,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2713 ms)."
+  },
+  "de325aaf846b68c1a49b385b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2665.66,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2666 ms)."
+  },
+  "dc0ac1335aeca43fbde0694b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3376.45,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3376 ms)."
+  },
+  "6690b5095a5cfb2ba3a3f2cd": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3754.42,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3754 ms)."
+  },
+  "e16bc467f16aae38dfdd2202": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3393.09,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3393 ms)."
+  },
+  "279c5337dcde16688451fdde": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3794.85,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3795 ms)."
+  },
+  "ea5e86b251d8edb05e52f91a": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2799.89,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2800 ms)."
+  },
+  "a028124877205c285d296d68": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3499.72,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3500 ms)."
+  },
+  "3195bbbe13312abbbc9fbd0a": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3135.17,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3135 ms)."
+  },
+  "3bf2f4bbd4cba895ebc1e5e7": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2906.16,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2906 ms)."
+  },
+  "ff301b1535c03bd570e7d3de": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3118.99,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3119 ms)."
+  },
+  "40b374abef4d14482a02b441": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3135.26,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3135 ms)."
+  },
+  "df9a3746ca470450d8feaa27": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2670.92,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2671 ms)."
+  },
+  "781c58507c44f4e63eec06ce": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3197.09,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3197 ms)."
+  },
+  "1ddc77a3527d9e48bdfc2431": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3181.85,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3182 ms)."
+  },
+  "6bd41f7a0af4bbae1745dc70": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2962.04,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2962 ms)."
+  },
+  "04429b5bcec29cfa3ab08b87": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2923.22,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2923 ms)."
+  },
+  "e3aab38bcec8c55525a34f99": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2551.44,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2551 ms)."
+  },
+  "28446cd7344e64981255ef40": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3461.99,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3462 ms)."
+  },
+  "4638fbb898c6d629e414e525": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2710.7,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2711 ms)."
+  },
+  "3062a8436bb45a1b37802c39": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2976.78,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2977 ms)."
+  },
+  "ff9dc2d006a41833b6d5b6c6": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3196.82,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3197 ms)."
+  },
+  "6a488651b96140b7e2dbff16": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2737.3,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2737 ms)."
+  },
+  "1fab7b3d348e24000dc85549": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2859.17,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2859 ms)."
+  },
+  "7e26d14625e40146ca1cfa2b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2704.48,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2704 ms)."
+  },
+  "5c21e6050d6a7f03a35d7d83": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2799.69,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2800 ms)."
+  },
+  "d69bc851ac2e8e41b9eb46cf": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2999.89,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3000 ms)."
+  },
+  "9e7302b61a48384a321c6631": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3134.47,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3134 ms)."
+  },
+  "a6999d76e39745267614a517": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3195.99,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3196 ms)."
+  },
+  "4e396b3b467888d65bf1ef2b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3122.97,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3123 ms)."
+  },
+  "af11ce6b5fe6489832cb8e5f": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3158.13,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3158 ms)."
+  },
+  "34aa9d03e6db6404d0492bf9": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2719.98,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2720 ms)."
+  },
+  "f2c63ebab31c5e1faa22d6c7": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2931.01,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2931 ms)."
+  },
+  "cdaa6c2016cb5907a8704ee1": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2635.05,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2635 ms)."
+  },
+  "dd7b1f7807189c9d2a7b1cbf": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2455.55,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2456 ms)."
+  },
+  "5cb783db573c71996915ef69": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2886.37,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2886 ms)."
+  },
+  "8bbb083eaf4373d3454067fd": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2818.11,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2818 ms)."
+  },
+  "b15a58c44cdaec81d61a42dc": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2661.64,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2662 ms)."
+  },
+  "0e782fb8e40c5e25f265b86c": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3082.68,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3083 ms)."
+  },
+  "111399365a8aa92238f27aab": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3656.02,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3656 ms)."
+  },
+  "1c9b9cb6024ad2f0bd47ec99": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3102.05,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3102 ms)."
+  },
+  "2ff2d7d269b94131c1617114": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3124.1,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3124 ms)."
+  },
+  "c12802125ba60b4dbdb171ce": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2903.77,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2904 ms)."
+  },
+  "941061f26cc325d04b6265f3": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2923.25,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2923 ms)."
+  },
+  "49538d1fa26e7aa9a5b43f59": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2833.75,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2834 ms)."
+  },
+  "ca34d06cebf4886c7e21a6bb": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2822.82,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2823 ms)."
+  },
+  "8773e925df939b269b1f5b7d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3070.64,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3071 ms)."
+  },
+  "534cf72f9916a3b4a480c644": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2776.43,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2776 ms)."
+  },
+  "00d0745b1f72f860ff205dda": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2694.84,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2695 ms)."
+  },
+  "3d32f688d98d27b25ebe7a14": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3027.53,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3028 ms)."
+  },
+  "a91069ca1c80cd953159978b": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2915.88,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2916 ms)."
+  },
+  "2ce0b36e15419d958065c573": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2991.45,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2991 ms)."
+  },
+  "9b9d46598a6267419ecbbf6c": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2643.46,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2643 ms)."
+  },
+  "879b521780a4457d57524936": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2745.81,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2746 ms)."
+  },
+  "21ab6c6ed9a01e16ff54fb40": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3095.12,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3095 ms)."
+  },
+  "b02ce1f5d2a8268d37a9f222": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3081.35,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3081 ms)."
+  },
+  "d5a12675c73d753d29786bdd": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3231.07,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3231 ms)."
+  },
+  "caf5a35a16eee2c82ad076f8": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2910.24,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2910 ms)."
+  },
+  "4a6521ce1fc296d95a68fc38": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3399.8,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3400 ms)."
+  },
+  "06987875dc46b92043489af5": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3299.96,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3300 ms)."
+  },
+  "a572b334f2c01739da1c5042": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2863.9,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2864 ms)."
+  },
+  "d3e7574c21ec1204b44bcf47": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2858.35,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2858 ms)."
+  },
+  "2b2a430f231d7147b7d15338": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2753.0,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2753 ms)."
+  },
+  "7315b1859c45ecb904fa9219": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3288.27,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3288 ms)."
+  },
+  "8327f0829a3e52d7af3a7ca6": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2717.11,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2717 ms)."
+  },
+  "a8fc17e7f7b303c54baf11fb": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2615.99,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2616 ms)."
+  },
+  "d0f35622abaf6661729220cb": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2674.3,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2674 ms)."
+  },
+  "478b9c4afdc8c27bd6175ea1": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3374.66,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3375 ms)."
+  },
+  "2dd4917c01f97dafe5a573b0": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2994.35,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2994 ms)."
+  },
+  "b635bd1de631dae51bd57ba8": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3191.98,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3192 ms)."
+  },
+  "1cf72bdd36001a035e2276d6": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3082.88,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3083 ms)."
+  },
+  "efe650c4c6b9492a3624cd9e": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3465.7,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3466 ms)."
+  },
+  "bdd628e228cfe31dcaa08ebe": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3487.23,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3487 ms)."
+  },
+  "1beeb3ddfe365909b925171d": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3270.99,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3271 ms)."
+  },
+  "fd132e5313cb4a8ae65c2353": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3104.86,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3105 ms)."
+  },
+  "fdf7172958d83522e2f7ba93": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 3437.05,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (3437 ms)."
+  },
+  "a86f3ce7d023ee0cf0893937": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2963.94,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2964 ms)."
+  },
+  "3667ac41c3726c0f293b2eb1": {
+    "is_relevant": false,
+    "score": 0.1,
+    "latency_ms": 2927.44,
+    "reasoning": "Ollama (qwen2.5:3b) judged 'no' (2927 ms)."
   }
 }
