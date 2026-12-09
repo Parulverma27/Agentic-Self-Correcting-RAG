@@ -550,5 +550,133 @@
   "62acb7eafc6f22d7a953a23e": {
     "answer": "The context provided does not specify a named escrow officer at Iron Mountain who is personally assigned to verify code deposits.",
     "latency_ms": 4524.09
+  },
+  "df26e6a06241e0c38a4476f0": {
+    "answer": "The estate where Alan Turing built the Bombe is in Buckinghamshire. Its work at Bletchley Park shortened the war in Europe by two to four years.",
+    "latency_ms": 6630.73
+  },
+  "e5a938e0e7b571b50a854590": {
+    "answer": "The Mahalangur Himal sub-range of the Himalayas contains the highest summit on Earth, Mount Everest.",
+    "latency_ms": 5250.22
+  },
+  "8c21fb3b1b42a8a87bcf7a4e": {
+    "answer": "The Monthly Uptime Percentage promised in Section 5.1 is at least 99.9%. If uptime drops below 99.0%, a 25% Service Credit applies as the Customer's sole and exclusive remedy.",
+    "latency_ms": 11366.37
+  },
+  "207b8ac4c208e7143c4225ed": {
+    "answer": "Under Section 2.4, custom deliverables, source code modifications, and inventions conceived specifically for the Customer under an executed Statement of Work shall vest exclusively in the Customer upon full payment of all applicable fees.\n\nUnder Section 2.5, Vendor retains sole ownership of all Pre-Existing Intellectual Property, developer tools, and generic software libraries. However, Customer gets a non-exclusive, perpetual, worldwide",
+    "latency_ms": 10464.96
+  },
+  "7bb088542b1292d5d2c40a8b": {
+    "answer": "The exact limitation of liability cap in Section 8.1 of the Master Services Agreement is the total subscription fees actually paid by the Customer to the Vendor in the twelve (12) months immediately preceding the event giving rise to liability.",
+    "latency_ms": 11410.79
+  },
+  "317fa187bf6ea5384ed08b8c": {
+    "answer": "The exclusive court venue designated in Section 11.4 is the state or federal courts located in New Castle County, Delaware.",
+    "latency_ms": 9007.9
+  },
+  "2a4a6c17a4693005958dbc91": {
+    "answer": "Events that qualify as Force Majeure under Section 14.1 include acts of God, earthquakes, pandemics, war, terrorism, embargoes, labor strikes, and national telecommunications grid failures.",
+    "latency_ms": 8046.1
+  },
+  "056cb10f68b2a39401f3677f": {
+    "answer": "Sir Edmund Hillary of New Zealand and Tenzing Norgay, a Sherpa mountaineer from Nepal.",
+    "latency_ms": 4713.36
+  },
+  "d50e015f7f8e38049b6bd4b9": {
+    "answer": "Inside the double-walled chloroplasts, green pigment (chlorophyll) captures sunlight to power the Calvin cycle.",
+    "latency_ms": 4728.05
+  },
+  "3bc7c3822ed8787ca13e3bef": {
+    "answer": "James Cameron helmed the 11-Oscar shipwreck romance film Titanic released in 1997.",
+    "latency_ms": 4036.11
+  },
+  "15ab67a9d998e0c8bd3ee036": {
+    "answer": "Marie Sk\u0142odowska Curie became the first scientist to earn Nobel honors across two separate disciplines by isolating radium and polonium.",
+    "latency_ms": 5559.39
+  },
+  "c94d32975c0a3e7055e49232": {
+    "answer": "The Panama Canal",
+    "latency_ms": 3790.97
+  },
+  "ec2d3b1465dcfc8ee9a26154": {
+    "answer": "Emmanuelle Charpentier and Jennifer Doudna received the 2020 Chemistry Nobel for programmable RNA-guided bacterial gene slicing.",
+    "latency_ms": 5513.85
+  },
+  "855b16acb8e89308c81fe356": {
+    "answer": "Michael Collins remained orbiting in Command Module Columbia while the Eagle lander touched down in July 1969.",
+    "latency_ms": 4940.01
+  },
+  "f4fa488566b26a2164c2483d": {
+    "answer": "The World War I peace settlement was executed in the Hall of Mirrors at the Palace of Versailles.",
+    "latency_ms": 4510.33
+  },
+  "519a8ea79fc2576b1e5a5928": {
+    "answer": "The British economist, John Maynard Keynes, pitched the supranational currency called Bancor at the 1944 New Hampshire financial summit.",
+    "latency_ms": 6015.21
+  },
+  "6b2464563c88f185caaa05b1": {
+    "answer": "The James Webb Space Telescope's gold-plated beryllium mirror is 6.5 metres wide.",
+    "latency_ms": 4345.89
+  },
+  "4a964d8483baea0a0aa07806": {
+    "answer": "Alexander Fleming",
+    "latency_ms": 3108.12
+  },
+  "b7e9e48298d6f99e77cddcf7": {
+    "answer": "Swiss oceanographer Jacques Piccard and U.S. Navy Lieutenant Don Walsh piloted the bathyscaphe Trieste to the floor of the Challenger Deep in 1960.",
+    "latency_ms": 6217.09
+  },
+  "a91e26ca11ce60e9b9230787": {
+    "answer": "The gas released by water photolysis during photosynthesis is molecular oxygen. Chlorophyll absorbs light energy inside the thylakoid membranes of chloroplasts.",
+    "latency_ms": 5123.58
+  },
+  "0cefa3c886ad982639c8b105": {
+    "answer": "The director of Titanic (1997) was born in Kapuskasing, Ontario. The real RMS Titanic sank on 15 April 1912.",
+    "latency_ms": 5083.82
+  },
+  "7313afd6c4cd33580d87c9f2": {
+    "answer": "Henri Becquerel shared the 1903 Nobel Prize in Physics with Pierre and Marie Curie, who later won the 1911 Chemistry Nobel for radium and polonium.",
+    "latency_ms": 7430.9
+  },
+  "db5a25f68421861442066cab": {
+    "answer": "Gatun Lake sits at 26 meters above sea level on the Panama Canal, which was originally begun by Ferdinand de Lesseps in 1881 and opened in 1914.",
+    "latency_ms": 5051.55
+  },
+  "1593e668c1903f32e153eda0": {
+    "answer": "Wernher von Braun directed the development of the rocket that launched Apollo 11. The development of the rocket that launched Apollo 11 took place at NASA Marshall in the United States.",
+    "latency_ms": 6008.59
+  },
+  "7a33bbaa62fae09978fd9321": {
+    "answer": "730 Allied nations attended the 1944 conference. Harry Dexter White's dollar-anchored plan won instead of Keynes's proposed Bancor.",
+    "latency_ms": 4270.98
+  },
+  "8a11bbb296a70045b64b27d3": {
+    "answer": "The 6.5-metre beryllium infrared telescope, the James Webb Space Telescope, was launched in December 2021 from Kourou, French Guiana. Hubble orbits at an altitude of approximately 540 km.",
+    "latency_ms": 7833.98
+  },
+  "0f46f3c6cb27e3d696c7bbfe": {
+    "answer": "Alexander Fleming discovered penicillin at St Mary's Hospital in London. In 1940, Howard Florey and Ernst Chain at the University of Oxford purified penicillin.",
+    "latency_ms": 5472.68
+  },
+  "31741598055599148de9a8a0": {
+    "answer": "Jacques Piccard and Don Walsh reached the Challenger Deep, which is the deepest point in the Mariana Trench. They used the bathyscaphe Trieste to make this historic descent.",
+    "latency_ms": 5694.42
+  },
+  "39e758adcf618b4c8f049a73": {
+    "answer": "The inaugural ACM Turing Award in 1966 was won by Alan Perlis. The 2018 Turing Award was won by Geoffrey Hinton, Yoshua Bengio, and Yann LeCun for their work on deep neural networks and backpropagation.",
+    "latency_ms": 9361.53
+  },
+  "57c9e2f2967001d128a35129": {
+    "answer": "The White Star Line operated the ocean liner dramatized in James Cameron's 11-Oscar film, \"Titanic.\" Its maiden voyage route was from Southampton, England, to New York City, USA.",
+    "latency_ms": 5510.58
+  },
+  "1511c43918a51ad0e001350a": {
+    "answer": "The IMF and World Bank were established in July 1944 at the Bretton Woods Conference. The British delegation proposed an international clearing union with a supranational currency called Bancor.",
+    "latency_ms": 6425.98
+  },
+  "783d7779ea9b50fc66f36db7": {
+    "answer": "The RMS Titanic sank in the North Atlantic after hitting an iceberg.",
+    "latency_ms": 3472.63
   }
 }
