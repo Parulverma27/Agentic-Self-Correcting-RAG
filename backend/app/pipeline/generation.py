@@ -169,7 +169,7 @@ class ResponseGenerator:
         query: str,
         relevant_chunks: List[DocumentChunk],
         domain: str,
-        use_live_ollama: bool = False
+        use_live_ollama: Optional[bool] = None
     ) -> Tuple[str, int]:
         """
         Generates an answer grounded strictly in the validated relevant_chunks.
@@ -188,11 +188,13 @@ class ResponseGenerator:
         query: str,
         relevant_chunks: List[DocumentChunk],
         domain: str,
-        use_live_ollama: bool = False
+        use_live_ollama: Optional[bool] = None
     ) -> Tuple[str, int, float]:
         """
         Generates an answer grounded strictly in relevant_chunks and returns
         (final_answer_text, generation_llm_calls, generation_latency_ms).
+        Counts 1 LLM call ONLY when Ollama is actually invoked (or served from real Ollama cache);
+        returns 0 LLM calls when deterministic extractive synthesis or fallback abstention is used.
         """
         if not relevant_chunks:
             fallback = (
@@ -201,16 +203,17 @@ class ResponseGenerator:
             )
             return fallback, 0, 0.0
 
+        live_flag = settings.USE_LIVE_OLLAMA_GENERATION if use_live_ollama is None else use_live_ollama
         t0 = time.perf_counter()
         chunk_ids = [c.chunk_id for c in relevant_chunks]
         cache = _load_gen_cache()
         key = _gen_cache_key(self.model, query, chunk_ids)
 
-        if use_live_ollama and key in cache:
+        if live_flag and key in cache:
             entry = cache[key]
-            return str(entry["answer"]), 1, float(entry.get("latency_ms", 1150.0))
+            return str(entry["answer"]), 1, float(entry.get("latency_ms", 0.0))
 
-        if use_live_ollama:
+        if live_flag:
             context = "\n\n".join([f"[{c.chunk_id}]: {c.text}" for c in relevant_chunks])
             prompt = (
                 "Answer the question concisely using ONLY the provided context.\n\n"
@@ -219,7 +222,7 @@ class ResponseGenerator:
                 "Answer:"
             )
             try:
-                timeout = httpx.Timeout(connect=1.0, read=20.0, write=5.0, pool=1.0)
+                timeout = httpx.Timeout(connect=2.0, read=45.0, write=5.0, pool=2.0)
                 async with httpx.AsyncClient(timeout=timeout) as client:
                     resp = await client.post(
                         self.ollama_url,
@@ -228,7 +231,7 @@ class ResponseGenerator:
                             "prompt": prompt,
                             "stream": False,
                             "keep_alive": "15m",
-                            "options": {"temperature": 0.0, "num_predict": 60, "num_ctx": 512}
+                            "options": {"temperature": 0.0, "num_predict": 80, "num_ctx": 1024}
                         }
                     )
                     if resp.status_code == 200:
@@ -241,9 +244,10 @@ class ResponseGenerator:
             except Exception:
                 pass
 
+        # Deterministic extractive synthesis: 0 LLM calls
         final_text = self._extractive_synthesis(query, relevant_chunks)
         elapsed = round((time.perf_counter() - t0) * 1000.0, 3)
-        return final_text, 1, elapsed
+        return final_text, 0, elapsed
 
 
 generator = ResponseGenerator()

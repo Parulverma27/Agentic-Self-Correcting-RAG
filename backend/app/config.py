@@ -22,6 +22,7 @@ class Settings(BaseModel):
     # Local Models (Ollama + SentenceTransformers / CrossEncoder)
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     OLLAMA_LLM_MODEL: str = os.getenv("OLLAMA_LLM_MODEL", "qwen2.5:3b")
+    USE_LIVE_OLLAMA_GENERATION: bool = os.getenv("USE_LIVE_OLLAMA_GENERATION", "false").lower() in ("1", "true", "yes")
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
     CROSS_ENCODER_MODEL: str = os.getenv("CROSS_ENCODER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
 

@@ -1,6 +1,6 @@
 import pytest
 from app.schemas import DocumentChunk
-from app.graders import get_grader, LLMGrader, CrossEncoderGrader, SimilarityThresholdGrader
+from app.graders import get_grader, LLMGrader, CrossEncoderGrader, SimilarityThresholdGrader, HybridCascadeGrader
 
 @pytest.mark.asyncio
 async def test_llm_grader_relevance():
@@ -70,3 +70,46 @@ async def test_similarity_threshold_grader():
     res_low = await grader.grade("What is Earth's highest peak?", low_sim_chunk)
     assert res_low.is_relevant is False
     assert res_low.llm_calls_made == 0
+
+
+@pytest.mark.asyncio
+async def test_hybrid_cascade_grader_stages():
+    grader = get_grader("hybrid_cascade")
+    assert isinstance(grader, HybridCascadeGrader)
+
+    # Stage 1: Cosine pre-filter reject (< 0.30) -> 0 LLM calls
+    stage1_chunk = DocumentChunk(
+        chunk_id="test_hc_01",
+        domain="hotpotqa",
+        text="Completely unrelated text about baking sourdough bread.",
+        similarity_score=0.12
+    )
+    res_s1 = await grader.grade("What is the maximum aggregate liability cap?", stage1_chunk)
+    assert res_s1.strategy == "hybrid_cascade"
+    assert res_s1.is_relevant is False
+    assert res_s1.llm_calls_made == 0
+    assert "Stage 1" in (res_s1.reasoning or "")
+
+    # Stage 2: High-confidence Cross-Encoder accept (>= 0.65) -> 0 LLM calls
+    stage2_accept = DocumentChunk(
+        chunk_id="test_hc_02",
+        domain="legal",
+        text="Section 8.1 (Limitation of Liability Cap): Aggregate cumulative liability shall not exceed the total subscription fees paid in the preceding twelve (12) months.",
+        similarity_score=0.82
+    )
+    res_s2_acc = await grader.grade("What is the maximum aggregate cumulative liability cap under Section 8.1?", stage2_accept)
+    assert res_s2_acc.is_relevant is True
+    assert res_s2_acc.llm_calls_made == 0
+    assert "Stage 2" in (res_s2_acc.reasoning or "")
+
+    # Stage 2: Low-confidence Cross-Encoder reject (<= 0.35) -> 0 LLM calls
+    stage2_reject = DocumentChunk(
+        chunk_id="test_hc_03",
+        domain="hotpotqa",
+        text="Mount Everest is located in the Himalayas on the border between Nepal and China.",
+        similarity_score=0.42
+    )
+    res_s2_rej = await grader.grade("Who discovered penicillin in 1928?", stage2_reject)
+    assert res_s2_rej.is_relevant is False
+    assert res_s2_rej.llm_calls_made == 0
+    assert "Stage 2" in (res_s2_rej.reasoning or "")

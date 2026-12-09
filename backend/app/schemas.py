@@ -132,6 +132,9 @@ class StrategyMetrics(BaseModel):
     avg_total_latency_ms: float
     avg_llm_calls_per_query: float
 
+    # 95% Bootstrap Confidence Intervals [lower, upper] for every reported metric
+    metric_ci_95: Dict[str, List[float]] = Field(default_factory=dict)
+
 
 class StatisticalComparison(BaseModel):
     strategy_a: StrategyType

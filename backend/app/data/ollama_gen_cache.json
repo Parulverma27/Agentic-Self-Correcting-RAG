@@ -1,0 +1,490 @@
+{
+  "7b933846ee6ddd87290dcfee": {
+    "answer": "The Roman Colosseum was commissioned by Emperor Vespasian and completed under Emperor Titus in AD 80.",
+    "latency_ms": 15845.09
+  },
+  "a3a1b0dc4ab2cd3d5318fede": {
+    "answer": "The Flavian dynasty was founded by Emperor Vespasian, and it ruled the Roman Empire for 27 years.",
+    "latency_ms": 4314.13
+  },
+  "7824c00092aa604fc2176121": {
+    "answer": "Alan Turing devised the Bombe electromechanical machine at Bletchley Park to decipher Enigma messages.",
+    "latency_ms": 4245.34
+  },
+  "05bf0037ae2f4a088c7c02dd": {
+    "answer": "The Bletchley Park estate is located in Buckinghamshire, England. Its work shortened World War II by two to four years.",
+    "latency_ms": 4668.0
+  },
+  "d219aec5d67434211b1d86bf": {
+    "answer": "The exact elevation of Mount Everest is 8,848.86 metres. The two countries that share a border across its summit are China and Nepal.",
+    "latency_ms": 5154.59
+  },
+  "250bdd31796e5fd4e2d63f85": {
+    "answer": "Sir Edmund Hillary and Tenzing Norgay were the first two climbers confirmed to reach the summit of Mount Everest on 29 May 1953.",
+    "latency_ms": 5125.65
+  },
+  "d80e9148501a353c8f587c16": {
+    "answer": "Molecular oxygen (O\u2082) is released as a byproduct of water photolysis during photosynthesis.",
+    "latency_ms": 4091.38
+  },
+  "283b39047b0ea7db61145791": {
+    "answer": "Chlorophyll absorbs light within the thylakoid membranes of the chloroplast.",
+    "latency_ms": 3943.14
+  },
+  "2aa0162ff6bef73d915cada1": {
+    "answer": "Titanic won eleven Academy Awards, including Best Picture and Best Director. James Cameron was born in Kapuskasing, Ontario.",
+    "latency_ms": 4313.49
+  },
+  "788eaf926d14ee00f96b4361": {
+    "answer": "The RMS Titanic sank on 15 April 1912 in the North Atlantic Ocean and was operated by the White Star Line.",
+    "latency_ms": 4536.81
+  },
+  "58875e9fbe597b5426353a17": {
+    "answer": "Henri Becquerel shared the 1903 Nobel Prize in Physics with Pierre and Marie Curie for his discovery of spontaneous radioactivity.",
+    "latency_ms": 4541.3
+  },
+  "604875727b639a469002979c": {
+    "answer": "Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry for developing CRISPR-Cas9 genome editing.",
+    "latency_ms": 5046.56
+  },
+  "1b2aca80b69438d842b46950": {
+    "answer": "Wernher von Braun directed the development of the Saturn V rocket at the Marshall Space Flight Center in Huntsville, Alabama.",
+    "latency_ms": 4074.6
+  },
+  "e0bbffea0464139b4ebb2a6f": {
+    "answer": "730 Allied nations attended the July 1944 Bretton Woods Conference in New Hampshire.",
+    "latency_ms": 5165.44
+  },
+  "beacbde8b16af3a0925d2baa": {
+    "answer": "John Maynard Keynes proposed the supranational currency called Bancor at the 1944 Bretton Woods Conference.",
+    "latency_ms": 5357.9
+  },
+  "37ac2691f7b23357da10c7ae": {
+    "answer": "The James Webb Space Telescope was launched from the Kourou launch site in French Guiana on 25 December 2021.",
+    "latency_ms": 4923.39
+  },
+  "514be2e398e2e16284f47776": {
+    "answer": "Alexander Fleming discovered penicillin from the mold Penicillium notatum in September 1928 at St Mary's Hospital in London.",
+    "latency_ms": 4684.66
+  },
+  "d992ac164923f991b81c62b9": {
+    "answer": "Howard Florey and Ernst Chain purified penicillin in 1940 and shared the 1945 Nobel Prize with Alexander Fleming.",
+    "latency_ms": 4783.78
+  },
+  "1b773a41db9a7cbcb2bff541": {
+    "answer": "Surviving complete copies of the Gutenberg Bible contain 42 lines per column and 1,282 total pages.",
+    "latency_ms": 4425.55
+  },
+  "bb456a742e3b01e45f14a50d": {
+    "answer": "Jacques Piccard and Don Walsh made the first crewed descent to the Challenger Deep on 23 January 1960 aboard the bathyscaphe Trieste.",
+    "latency_ms": 5204.17
+  },
+  "78029f0de76ff6955c68fc5a": {
+    "answer": "Geoffrey Hinton, Yoshua Bengio, and Yann LeCun won the 2018 ACM A.M. Turing Award for breakthroughs in deep neural networks.",
+    "latency_ms": 5229.64
+  },
+  "9b0d375effa674da3430802d": {
+    "answer": "The Silk Road trade network began under the Han dynasty of China in the second century BCE, and it connected Chang'an (Xi'an) to the Mediterranean Sea.",
+    "latency_ms": 5035.7
+  },
+  "730c0736f9c7cfb3fbb4c9af": {
+    "answer": "The Roman Colosseum was commissioned by Emperor Vespasian and completed under Emperor Titus in AD 80.",
+    "latency_ms": 3560.68
+  },
+  "192120371d1fb51e51cac845": {
+    "answer": "Emperor Vespasian founded the Flavian dynasty, which ruled the Roman Empire for 27 years.",
+    "latency_ms": 4650.97
+  },
+  "4a361120d01b04fc4290795e": {
+    "answer": "Alan Turing devised the Bombe electromechanical machine at Bletchley Park to decipher Enigma messages.",
+    "latency_ms": 4113.6
+  },
+  "052582e5a83e8719ef0ce80e": {
+    "answer": "Sir Edmund Hillary of New Zealand and Tenzing Norgay.",
+    "latency_ms": 3519.56
+  },
+  "a368aa5f76244079ee97c4f1": {
+    "answer": "The RMS Titanic sank in the North Atlantic Ocean on 15 April 1912 and was operated by the White Star Line.",
+    "latency_ms": 4477.78
+  },
+  "f98b6ade5da3a2e3cef42e8a": {
+    "answer": "Marie Curie isolated radium and polonium to win the 1911 Nobel Prize in Chemistry.",
+    "latency_ms": 6082.74
+  },
+  "674e8adea524da12a3abd20d": {
+    "answer": "Henri Becquerel shared the 1903 Nobel Prize in Physics with Pierre and Marie Curie for his discovery of spontaneous radioactivity.",
+    "latency_ms": 6582.85
+  },
+  "1388b040207b2664e545de3f": {
+    "answer": "The Panama Canal is 82 kilometres long. Its locks raise ships to an elevation of 26 metres above sea level, using Gatun Lake as the reference point.",
+    "latency_ms": 4953.46
+  },
+  "2f98fa395983cbad2569e12e": {
+    "answer": "Ferdinand de Lesseps led France's initial 1881 attempt to build the Panama Canal. The United States opened it on 15 August 1914.",
+    "latency_ms": 6147.27
+  },
+  "05ef5c199d113a8868e5a108": {
+    "answer": "Michael Collins piloted the Command Module Columbia in lunar orbit while Armstrong and Aldrin were on the surface on July 20, 1969.",
+    "latency_ms": 5762.31
+  },
+  "7c3df4c6e6a00e94ecd835c2": {
+    "answer": "Wernher von Braun directed the development of the Saturn V rocket at the Marshall Space Flight Center in Huntsville, Alabama.",
+    "latency_ms": 4105.58
+  },
+  "0c9755c87cb653e4eeb6254c": {
+    "answer": "The Treaty of Versailles was signed on 28 June 1919 in the Hall of Mirrors at the Palace of Versailles.",
+    "latency_ms": 4721.92
+  },
+  "5f6997a012ae2989dfbb4dc5": {
+    "answer": "The James Webb Space Telescope's primary mirror has a diameter of 6.5 metres and is coated with gold. In contrast, the Hubble Space Telescope's primary mirror has an unspecified diameter but is not coated with a specific material in the given context.",
+    "latency_ms": 6114.65
+  },
+  "a0b567a0f314ce8ad1d2f980": {
+    "answer": "Alexander Fleming discovered penicillin from the mold Penicillium notatum in September 1928 at St Mary's Hospital in London.",
+    "latency_ms": 5538.79
+  },
+  "10374036c020c816c305891d": {
+    "answer": "Howard Florey and Ernst Chain are the two Oxford scientists who purified penicillin in 1940 and shared the 1945 Nobel Prize with Alexander Fleming.",
+    "latency_ms": 5468.42
+  },
+  "d995f62bb85c6289972458fc": {
+    "answer": "The deepest known point of the Mariana Trench in the western Pacific Ocean is the Challenger Deep, which reaches a depth of approximately 10,935 metres.",
+    "latency_ms": 5798.99
+  },
+  "094c8ffcf537649c81fef008": {
+    "answer": "Jacques Piccard and Don Walsh made the first crewed descent to the Challenger Deep on 23 January 1960 aboard the bathyscaphe Trieste.",
+    "latency_ms": 4989.51
+  },
+  "83a8cdc2216eeff60f67531d": {
+    "answer": "The first recipient of the ACM A.M. Turing Award in 1966 was Alan Perlis for contributions to compiler construction.",
+    "latency_ms": 6708.59
+  },
+  "5ba44150253c3933e1a12f71": {
+    "answer": "Geoffrey Hinton, Yoshua Bengio, and Yann LeCun won the 2018 ACM A.M. Turing Award for breakthroughs in deep neural networks.",
+    "latency_ms": 6759.79
+  },
+  "682c39461b856b910f47d85b": {
+    "answer": "The Silk Road trade network began under the Han dynasty of China in the second century BCE. It connected Chang'an (Xi'an) with the Mediterranean Sea.",
+    "latency_ms": 4663.63
+  },
+  "9caeaee967e89d75f42c191c": {
+    "answer": "The Roman Colosseum was commissioned by Emperor Vespasian and completed under Emperor Titus in AD 80.",
+    "latency_ms": 6183.03
+  },
+  "639e753e2b6ade389836e8aa": {
+    "answer": "Alan Turing devised the Bombe electromechanical machine at Bletchley Park to decipher Enigma messages.",
+    "latency_ms": 3906.65
+  },
+  "1666ec137cf78dfbb766945f": {
+    "answer": "The exact elevation of Mount Everest is 8,848.86 metres. The international border between China (Tibet Autonomous Region) and Nepal runs directly across its summit point.",
+    "latency_ms": 6098.78
+  },
+  "81a2f81f56e3262abeccb8a8": {
+    "answer": "Molecular oxygen (O\u2082) is released as a byproduct of water photolysis during photosynthesis.",
+    "latency_ms": 5507.2
+  },
+  "180519b3e23ef76f18d5973b": {
+    "answer": "Chlorophyll absorbs light to synthesize ATP and NADPH within the thylakoid membranes of the chloroplast.",
+    "latency_ms": 5955.34
+  },
+  "e0e15f9255012c1477a4d340": {
+    "answer": "Marie Curie isolated radium and polonium to win the 1911 Nobel Prize in Chemistry.",
+    "latency_ms": 4173.72
+  },
+  "be47e2e44bc92cb5b56e6509": {
+    "answer": "The Panama Canal is 82 kilometres long. Its locks raise ships to Gatun Lake, which is at an elevation of 26 metres above sea level.",
+    "latency_ms": 5442.17
+  },
+  "38591a067b6f56f094c6cc16": {
+    "answer": "Ferdinand de Lesseps led France's initial 1881 attempt to build the Panama Canal. The United States opened it on 15 August 1914.",
+    "latency_ms": 6279.57
+  },
+  "2ab7571a7331d1122327c5b8": {
+    "answer": "Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry for developing CRISPR-Cas9 genome editing.",
+    "latency_ms": 6633.6
+  },
+  "e7c9f32aee7c03c20fee3494": {
+    "answer": "Wernher von Braun directed the development of the Saturn V rocket at the Marshall Space Flight Center in Huntsville, Alabama.",
+    "latency_ms": 4661.05
+  },
+  "73d3c568408cc8952b154f93": {
+    "answer": "The James Webb Space Telescope was launched from the launch site in Kourou, French Guiana on 25 December 2021.",
+    "latency_ms": 6613.34
+  },
+  "3503f4adf121c6201d239d92": {
+    "answer": "The deepest known point of the Mariana Trench in the western Pacific Ocean is the Challenger Deep, which reaches a depth of approximately 10,935 metres.",
+    "latency_ms": 6969.25
+  },
+  "66f036c8273ca7a23c40092f": {
+    "answer": "Ferdinand de Lesseps led France's initial 1881 attempt to build the Panama Canal. The United States opened it on 15 August 1914.",
+    "latency_ms": 4409.32
+  },
+  "b317842524a679829ec907f3": {
+    "answer": "Under Section 8.2, the following types of indirect or non-direct damages are excluded: lost profits, loss of revenue, loss of data, and loss of goodwill.",
+    "latency_ms": 6750.55
+  },
+  "e665675cf7912a583123569c": {
+    "answer": "Under the Section 14.1 Force Majeure clause, the following events excuse delay or failure in performance (excluding payment obligations):\n\n- Acts of God\n- Earthquakes\n- Pandemics\n- War\n- Terrorism\n- Embargoes\n- Labor strikes\n- National telecommunications grid failures\n\nThe payment obligation is excluded.",
+    "latency_ms": 7665.6
+  },
+  "18a35d80486e45e6b606305f": {
+    "answer": "The provided context does not contain information about a written notice and cure period for terminating the Agreement due to a material breach under Section 12.2. It only specifies the data retrieval and deletion process upon expiration or termination of the Agreement.",
+    "latency_ms": 6316.27
+  },
+  "f2c8bf70d872e3a05b9a96a0": {
+    "answer": "The implied warranties expressly disclaimed by Vendor under Section 6.1 are of merchantability, fitness for a particular purpose, title, and non-infringement.",
+    "latency_ms": 5287.84
+  },
+  "8aeed8483d4b9a01a00e2f7c": {
+    "answer": "Vendor warrants a Monthly Uptime Percentage of at least 99.9% for the Production Cloud Service. Maintenance windows must be announced at least forty-eight (48) hours in advance.",
+    "latency_ms": 5710.1
+  },
+  "2f2a135c3fa2e1154b9ed6f8": {
+    "answer": "If Monthly Uptime falls below 99.9%, a Service Credit equal to ten percent (10%) of the monthly recurring fee applies. If Monthly Uptime falls below 99.0%, a Service Credit of twenty-five percent (25%) applies as the Customer's sole and exclusive remedy.",
+    "latency_ms": 7446.55
+  },
+  "85bfae1cc24066d0af2e6444": {
+    "answer": "For twelve (12) months thereafter.",
+    "latency_ms": 3470.09
+  },
+  "6b67af2708c30ba2030e4ddf": {
+    "answer": "Ownership of custom deliverables and works made for hire vests in Customer upon full payment of all applicable fees.",
+    "latency_ms": 4376.85
+  },
+  "2762c9d60b6ea6168d9d121c": {
+    "answer": "A compliance and billing audit under Section 16.1 requires at least fifteen (15) business days' prior written notice and may occur no more than once per calendar year.",
+    "latency_ms": 5506.89
+  },
+  "284a6ff835f454e1b95f9b4f": {
+    "answer": "An overcharge threshold of more than five percent (5%) of the invoiced fees for the audited period shifts the cost of an audit from the Customer to the Vendor.",
+    "latency_ms": 5544.76
+  },
+  "3073e33dce50fcd72cc142f5": {
+    "answer": "Source code is deposited with Iron Mountain Escrow under Section 17.3. The source code is released to the Customer if the Vendor files for Chapter 7 bankruptcy liquidation or ceases commercial support operations for more than 45 consecutive days.",
+    "latency_ms": 6475.41
+  },
+  "62667186c01ce7c066c4d9f9": {
+    "answer": "Vendor must maintain Commercial General Liability insurance of at least $2,000,000 per occurrence and Cyber Liability / Errors & Omissions insurance of not less than $5,000,000 in the annual aggregate under Section 18.1.",
+    "latency_ms": 6796.35
+  },
+  "25967afac7ea143ec6964089": {
+    "answer": "Claims that are exempt from the Section 8.1 liability cap under Section 8.3 are:\n- Indemnification obligations under Section 9.3\n- Breaches of confidentiality under Section 4.3\n- Gross negligence or willful misconduct\n\nThe super-cap applies to Data Protection breaches at a rate of two times (2x) the annual fees.",
+    "latency_ms": 8448.83
+  },
+  "ffa57b95c679739704a300f8": {
+    "answer": "Data Processor must provide at least thirty (30) days' advance written notice before engaging a new Subprocessor.",
+    "latency_ms": 4253.81
+  },
+  "cc1a0d3be1abf867c01b6ea8": {
+    "answer": "The Vendor may increase annual renewal subscription fees by a maximum of 5% or the lesser of the 5% increase or the year-over-year percentage increase in the U.S. Consumer Price Index (CPI-U), whichever is lower.",
+    "latency_ms": 6324.45
+  },
+  "97446c484d8f972a0526c645": {
+    "answer": "The maximum aggregate cumulative liability cap under Section 8.1 of the Agreement is the total subscription fees actually paid by the Customer to the Vendor hereunder in the twelve (12) months immediately preceding the event giving rise to liability.",
+    "latency_ms": 7428.17
+  },
+  "c28c10f64ee9eb507370a648": {
+    "answer": "Under Section 8.2, the following types of indirect or non-direct damages are excluded: lost profits, loss of revenue, loss of data, and loss of goodwill.",
+    "latency_ms": 6457.6
+  },
+  "a565afb5d605a105194467c6": {
+    "answer": "Section 11.4 governs the Agreement under the domestic laws of the State of Delaware. Lawsuits must be filed in the state or federal courts located in New Castle County, Delaware.",
+    "latency_ms": 6784.14
+  },
+  "5b338b225e8bdfd7b1916767": {
+    "answer": "Confidentiality obligations survive termination for five (5) years following the expiration or termination.",
+    "latency_ms": 6416.03
+  },
+  "c5657729d74e225545e7701a": {
+    "answer": "Events that excuse delay or failure in performance under the Section 14.1 Force Majeure clause include:\n- Acts of God\n- Earthquakes\n- Pandemics\n- War\n- Terrorism\n- Embargoes\n- Labor strikes\n- National telecommunications grid failures\n\nThe obligation excluded under this clause is payment obligations.",
+    "latency_ms": 9651.76
+  },
+  "61f6e642212ce4b718c8a8c1": {
+    "answer": "Vendor must defend and indemnify Customer against any third-party claims alleging that Customer's authorized use of the Licensed Software directly infringes any valid United States patent, copyright, or registered trademark.",
+    "latency_ms": 8502.29
+  },
+  "ddec86f40d742840db5bdfb3": {
+    "answer": "Thirty (30) days' written notice and a cure period are required to terminate the Agreement for material breach under Section 12.2.",
+    "latency_ms": 8377.29
+  },
+  "1693761899eb9c0776f54156": {
+    "answer": "A data controller must erase personal data within 30 calendar days under Article 17 GDPR Right to Erasure.",
+    "latency_ms": 5477.48
+  },
+  "6f21adb514cb382e3e3cf03c": {
+    "answer": "The invoice payment deadline is within 30 days of the invoice date. The monthly late interest rate is 1.5%.",
+    "latency_ms": 5949.09
+  },
+  "ecc80a1d95fb1b4af36e7e90": {
+    "answer": "Vendor expressly disclaims all implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement under Section 6.1.",
+    "latency_ms": 6666.73
+  },
+  "aedc66e95e689f0a9d853f4f": {
+    "answer": "The American Arbitration Association (AAA) administers binding arbitration before a panel of three (3) neutral arbitrators in New York, NY.",
+    "latency_ms": 7996.9
+  },
+  "621342c00ceb20234d833a41": {
+    "answer": "The Data Processor must notify the Data Controller within 72 hours after becoming aware of the breach under Section 7.4.",
+    "latency_ms": 6473.75
+  },
+  "53e069e5c963b4fc905ed1b9": {
+    "answer": "Vendor warrants a Monthly Uptime Percentage of at least 99.9% for the Production Cloud Service. Maintenance windows must be announced at least 48 hours in advance.",
+    "latency_ms": 6385.47
+  },
+  "4688ca3db6eef625c31b65a0": {
+    "answer": "If Monthly Uptime falls below 99.0%, a 25% Service Credit applies. If Monthly Uptime falls below 99.9%, the applicable Service Credit percentage is not specified directly, but it would be less than 25%, as 99.9% is the minimum commitment.",
+    "latency_ms": 8467.69
+  },
+  "1580b25d0d9eb4fb83f1332c": {
+    "answer": "Under Section 13.1, a party may assign the Agreement without prior written consent if the assignment is in connection with a merger or acquisition of substantially all assets.",
+    "latency_ms": 6086.65
+  },
+  "dcc32ade98dab4013e74fddd": {
+    "answer": "The employee non-solicitation restriction remains in effect for twelve (12) months after the Term.",
+    "latency_ms": 4108.73
+  },
+  "7508e0c390e1d5001792c7ec": {
+    "answer": "Vendor grants the Customer a non-exclusive, perpetual, worldwide, royalty-free license to use the Pre-Existing Intellectual Property, developer tools, and generic software libraries embedded in the Deliverables.",
+    "latency_ms": 6008.96
+  },
+  "fb06042c13a32fa016585a70": {
+    "answer": "A compliance and billing audit under Section 16.1 requires at least fifteen (15) business days' prior written notice and may occur no more than once per calendar year.",
+    "latency_ms": 6607.22
+  },
+  "e7ac35b331750d54af874ce7": {
+    "answer": "An overcharge threshold of more than five percent (5%) of the invoiced fees for the audited period shifts the cost of an audit from the Customer to the Vendor.",
+    "latency_ms": 5037.39
+  },
+  "b603d68d4d7c3c282cd65c15": {
+    "answer": "Customer must provide at least sixty (60) days' prior written notice to terminate for convenience under Section 12.1. Prepaid annual fees are not refundable.",
+    "latency_ms": 8756.45
+  },
+  "a1b7ceb85c5a7382c597780b": {
+    "answer": "Source code is deposited with Iron Mountain Escrow under Section 17.3. The conditions that trigger the release of the source code to the Customer are if the Vendor files for Chapter 7 bankruptcy liquidation or ceases commercial support operations for more than 45 consecutive days.",
+    "latency_ms": 8754.02
+  },
+  "7da7c27c2f29d2c88c12a9fc": {
+    "answer": "Vendor must maintain Commercial General Liability insurance of at least $2,000,000 per occurrence and Cyber Liability / Errors & Omissions insurance of not less than $5,000,000 in the annual aggregate under Section 18.1.",
+    "latency_ms": 6424.99
+  },
+  "574bf4cfb0d60f9c5103c671": {
+    "answer": "Claims under indemnification obligations in Section 9.3, breaches of confidentiality in Section 4.3, and gross negligence or willful misconduct are exempt from the Section 8.1 liability cap. Liability for Data Protection breaches is subject to a super-cap of two times (2x) the annual fees.",
+    "latency_ms": 7270.88
+  },
+  "279114188f9a197c311e936c": {
+    "answer": "Data Processor must provide at least thirty (30) days' advance written notice before engaging a new Subprocessor.",
+    "latency_ms": 5115.58
+  },
+  "e07f021fac8a487327e14d77": {
+    "answer": "Under Section 19.2 Severability clause, an invalid or unenforceable provision shall be reformed to the minimum extent necessary to reflect the parties' original economic intent, and the remaining provisions shall continue in full force and effect.",
+    "latency_ms": 6203.6
+  },
+  "bc2a82549a10fda3318c532a": {
+    "answer": "The prior oral or written proposals, negotiations, purchase order pre-printed terms, and communications are superseded by Section 19.4 of the Entire Agreement integration clause.",
+    "latency_ms": 4998.6
+  },
+  "33fa9af3b079ba0dbe4c3b7d": {
+    "answer": "After termination under Section 12.5, Customer has 30 days to export the data, and Vendor must delete and overwrite the data within 60 days.",
+    "latency_ms": 6673.76
+  },
+  "93581d221b67c2c18a9a1f18": {
+    "answer": "Section 11.8 references the U.S. Treasury OFAC SDN list and U.S. Export Administration Regulations (EAR).",
+    "latency_ms": 4476.1
+  },
+  "dcb1797b28fb6c67d3097741": {
+    "answer": "Vendor may increase annual renewal subscription fees by a maximum of 5%.",
+    "latency_ms": 4930.45
+  },
+  "341235fa28bb0510e5795163": {
+    "answer": "The maximum aggregate cumulative liability cap under Section 8.1 of the Agreement is the total subscription fees actually paid by the Customer to the Vendor hereunder in the twelve (12) months immediately preceding the event giving rise to liability.",
+    "latency_ms": 7260.64
+  },
+  "8a6d3da25ef1710306908f46": {
+    "answer": "Under Section 8.2, lost profits, loss of revenue, loss of data, and loss of goodwill are excluded as indirect or non-direct damages.",
+    "latency_ms": 6903.61
+  },
+  "2d0973b3427aee3cb6c3a1c9": {
+    "answer": "Section 11.4 governs the Agreement under the laws of the State of Delaware, and any legal suit or proceeding must be instituted exclusively in the state or federal courts located in New Castle County, Delaware.",
+    "latency_ms": 7507.21
+  },
+  "0bb14b4648f8a0e388f95077": {
+    "answer": "Confidentiality obligations survive for five (5) years following the expiration or termination of the agreement.",
+    "latency_ms": 4445.64
+  },
+  "7b1a6be9c8305500e3a01a1a": {
+    "answer": "A data controller must erase personal data within 30 calendar days under Article 17 GDPR Right to Erasure.",
+    "latency_ms": 6697.75
+  },
+  "2946fa28887b5dd0a8ce385b": {
+    "answer": "The invoice payment deadline is within 30 days of the invoice date. The monthly late interest rate is 1.5%.",
+    "latency_ms": 4458.4
+  },
+  "cc08a3d862c22759fc43a9ea": {
+    "answer": "The Data Processor must notify the Data Controller without undue delay and in no event later than seventy-two (72) hours after becoming aware of the breach.",
+    "latency_ms": 5692.18
+  },
+  "385b9557013eea853b3e680d": {
+    "answer": "Vendor warrants a Monthly Uptime Percentage of at least 99.9% for the Production Cloud Service, and maintenance windows must be announced at least 48 hours in advance.",
+    "latency_ms": 5332.7
+  },
+  "d02999111bd70c77db20dc2a": {
+    "answer": "Under Section 13.1, a party may assign the Agreement in its entirety to a successor in connection with a merger or acquisition of substantially all assets.",
+    "latency_ms": 8332.63
+  },
+  "36906a31634eba20476de345": {
+    "answer": "The employee non-solicitation restriction under Section 10.2 remains in effect for twelve (12) months after the Term of the Agreement.",
+    "latency_ms": 5577.34
+  },
+  "627b60804cf7fd291174ba3c": {
+    "answer": "Vendor grants the Customer a non-exclusive, perpetual, worldwide, royalty-free license to use all Pre-Existing Intellectual Property, developer tools, and generic software libraries embedded in the Deliverables.",
+    "latency_ms": 7135.71
+  },
+  "2677d438f6087fd91dfffb45": {
+    "answer": "A compliance and billing audit under Section 16.1 requires at least fifteen (15) business days' prior written notice and may occur no more than once per calendar year.",
+    "latency_ms": 5810.64
+  },
+  "c9e94deaca55dc1ad0d2fa09": {
+    "answer": "An overcharge by Vendor exceeding five percent (5%) of the invoiced fees for the audited period shifts the cost of an audit from Customer to Vendor.",
+    "latency_ms": 6307.34
+  },
+  "9397e4a6567715d120cbe7e5": {
+    "answer": "Vendor must maintain Commercial General Liability insurance of at least $2,000,000 per occurrence and Cyber Liability / Errors & Omissions insurance of not less than $5,000,000 in the annual aggregate under Section 18.1.",
+    "latency_ms": 7816.74
+  },
+  "2ec66479a69d4b5793f8a26a": {
+    "answer": "Claims that are exempt from the Section 8.1 liability cap under Section 8.3 are:\n- Indemnification obligations under Section 9.3\n- Breaches of confidentiality under Section 4.3\n- Gross negligence or willful misconduct\n\nThe super-cap that applies to Data Protection breaches is 2x annual fees.",
+    "latency_ms": 9067.19
+  },
+  "a4702ba0496259372c8d3e68": {
+    "answer": "Data Processor must provide at least thirty (30) days' advance written notice before engaging a new Subprocessor under Section 7.8.",
+    "latency_ms": 4891.23
+  },
+  "98273bf8668b62e17e131a09": {
+    "answer": "Under Section 19.2 of the Severability clause, if any provision is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect, and the invalid provision shall be reformed to the minimum extent necessary to reflect the parties' original economic intent.",
+    "latency_ms": 9448.51
+  },
+  "fec504b1b66c647fe29804af": {
+    "answer": "The Section 19.4 Entire Agreement integration clause superseded all prior oral or written proposals, negotiations, purchase order pre-printed terms, and communications.",
+    "latency_ms": 7711.62
+  },
+  "13a0d81ab3db7aa9ee5dd8a2": {
+    "answer": "After termination under Section 12.5, Customer has 30 days to export the data, and Vendor must delete the data within 60 days.",
+    "latency_ms": 6646.17
+  },
+  "a0fc62d610184ff1bb9283b6": {
+    "answer": "Vendor may increase annual renewal subscription fees by a maximum of 5%.",
+    "latency_ms": 5556.54
+  },
+  "cd4157800183fd379c443d65": {
+    "answer": "A data controller must erase personal data within 30 calendar days under Article 17 GDPR (Right to Erasure).",
+    "latency_ms": 3839.04
+  },
+  "c782127c543f59cd2f5156f2": {
+    "answer": "The implied warranties expressly disclaimed by Vendor under Section 6.1 are of merchantability, fitness for a particular purpose, title, and non-infringement.",
+    "latency_ms": 5638.46
+  },
+  "d4a90434fcffc73280094d74": {
+    "answer": "The Vendor may increase annual renewal subscription fees by a maximum of 5%.",
+    "latency_ms": 3737.12
+  }
+}
