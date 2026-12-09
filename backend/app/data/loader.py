@@ -439,6 +439,33 @@ def load_initial_corpora():
     vector_store.set_chunks("report", REPORT_CORPUS)
 
 
+def load_hard_corpora():
+    """Loads the 1,030-chunk/domain hard distractor corpora (2,060 chunks total) into vector_store."""
+    data_dir = os.path.dirname(__file__)
+    for domain, fname in [
+        ("hotpotqa", "hard_corpus_hotpotqa.json"),
+        ("legal", "hard_corpus_legal.json"),
+    ]:
+        fpath = os.path.join(data_dir, fname)
+        if os.path.exists(fpath):
+            with open(fpath, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+                vector_store.set_chunks(domain, [DocumentChunk(**c) for c in raw])
+    vector_store.set_chunks("report", REPORT_CORPUS)
+
+
+def load_hard_eval_queries(split: str = None) -> List[dict]:
+    """Loads the 120-query hard evaluation set (optionally filtered by split='dev' or 'test')."""
+    qpath = os.path.join(os.path.dirname(__file__), "hard_eval_queries.json")
+    if not os.path.exists(qpath):
+        return []
+    with open(qpath, "r", encoding="utf-8") as f:
+        items = json.load(f)
+    if split:
+        items = [q for q in items if q.get("split") == split]
+    return items
+
+
 def load_gold_benchmark() -> List[GoldBenchmarkItem]:
     """Loads hand-labelled gold relevance benchmark dataset from gold_benchmark.json."""
     benchmark_path = os.path.join(os.path.dirname(__file__), "gold_benchmark.json")

@@ -148,3 +148,22 @@ async def test_extractive_generation_counts_zero_llm_calls():
     assert "Vespasian" in ans
     assert calls == 0
     assert lat >= 0.0
+
+
+def test_hard_benchmark_dataset_and_faithfulness():
+    from app.data.loader import load_hard_eval_queries
+    from app.evaluation.hard_eval import compute_faithfulness, is_abstention
+
+    all_q = load_hard_eval_queries()
+    test_q = load_hard_eval_queries(split="test")
+    dev_q = load_hard_eval_queries(split="dev")
+    assert len(all_q) == 120
+    assert len(test_q) == 96
+    assert len(dev_q) == 24
+    cats = {q["category"] for q in all_q}
+    assert cats == {"vocab_mismatch", "multi_hop", "ambiguous", "unanswerable"}
+
+    assert is_abstention("[Fallback Response] Grounded answer withheld.") is True
+    assert compute_faithfulness("[Fallback Response] withheld.", []) == 1.0
+    assert compute_faithfulness("Emperor Vespasian commissioned the Colosseum.", ["The Roman Colosseum was commissioned by Emperor Vespasian in AD 72."]) >= 0.9
+    assert compute_faithfulness("Quantum teleportation occurred in Mars.", ["The Roman Colosseum was commissioned by Emperor Vespasian in AD 72."]) < 0.3
