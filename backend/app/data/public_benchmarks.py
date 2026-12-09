@@ -275,14 +275,12 @@ def load_public_corpora(domains: Optional[List[str]] = None) -> Dict[str, int]:
 
     if "hotpotqa" in domains:
         raw = json.load(open(os.path.join(CACHE_DIR, "hotpotqa_public_corpus.json"), encoding="utf-8"))
-        vector_store.clear_domain("hotpotqa")
-        vector_store.add_chunks([DocumentChunk(**c) for c in raw])
+        vector_store.set_chunks("hotpotqa", [DocumentChunk(**c) for c in raw])
         counts["hotpotqa"] = len(raw)
 
     if "legal" in domains:
         raw = json.load(open(os.path.join(CACHE_DIR, "legal_public_corpus.json"), encoding="utf-8"))
-        vector_store.clear_domain("legal")
-        vector_store.add_chunks([DocumentChunk(**c) for c in raw])
+        vector_store.set_chunks("legal", [DocumentChunk(**c) for c in raw])
         counts["legal"] = len(raw)
 
     return counts
