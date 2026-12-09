@@ -13,3 +13,7 @@ dist/
 .env
 .DS_Store
 Thumbs.db
+
+# Public benchmark cache (regenerated deterministically via public_benchmarks.py)
+backend/app/data/public_cache/*_corpus.json
+backend/app/data/public_cache/*_queries.json

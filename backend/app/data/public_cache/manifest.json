@@ -1,0 +1,17 @@
+{
+  "seed": 20261209,
+  "hotpotqa": {
+    "source": "hotpotqa/hotpot_qa (distractor, validation)",
+    "num_chunks": 3348,
+    "num_dev": 60,
+    "num_test": 290,
+    "num_unanswerable": 50
+  },
+  "legal": {
+    "source": "presencesw/contractnli (dev & test)",
+    "num_chunks": 1384,
+    "num_dev": 60,
+    "num_test": 240,
+    "num_unanswerable": 100
+  }
+}
