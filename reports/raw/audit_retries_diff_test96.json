@@ -1,0 +1,230 @@
+{
+  "hybrid_cascade": {
+    "label": "retries_on_vs_off (hybrid_cascade, test96)",
+    "n": 96,
+    "overall_correctness": {
+      "n": 96,
+      "base_mean": 0.8125,
+      "cand_mean": 0.8125,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0,
+      "discordant_improved": 0,
+      "discordant_regressed": 0,
+      "mcnemar_p": 1.0
+    },
+    "multi_hop_correctness": {
+      "n": 24,
+      "base_mean": 0.6667,
+      "cand_mean": 0.6667,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0,
+      "discordant_improved": 0,
+      "discordant_regressed": 0,
+      "mcnemar_p": 1.0
+    },
+    "answer_token_f1": {
+      "n": 72,
+      "base_mean": 0.3144,
+      "cand_mean": 0.3144,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    },
+    "faithfulness": {
+      "n": 96,
+      "base_mean": 1.0,
+      "cand_mean": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    },
+    "total_latency_ms": {
+      "n": 96,
+      "base_mean": 1138.77,
+      "cand_mean": 1228.94,
+      "diff": 90.17,
+      "ci95": [
+        44.75,
+        138.02
+      ],
+      "p_value_bootstrap": 0.0
+    },
+    "llm_calls": {
+      "n": 96,
+      "base_mean": 0.2396,
+      "cand_mean": 0.2396,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    }
+  },
+  "cross_encoder": {
+    "label": "retries_on_vs_off (cross_encoder, test96)",
+    "n": 96,
+    "overall_correctness": {
+      "n": 96,
+      "base_mean": 0.7812,
+      "cand_mean": 0.7812,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0,
+      "discordant_improved": 0,
+      "discordant_regressed": 0,
+      "mcnemar_p": 1.0
+    },
+    "multi_hop_correctness": {
+      "n": 24,
+      "base_mean": 0.6667,
+      "cand_mean": 0.6667,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0,
+      "discordant_improved": 0,
+      "discordant_regressed": 0,
+      "mcnemar_p": 1.0
+    },
+    "answer_token_f1": {
+      "n": 72,
+      "base_mean": 0.2968,
+      "cand_mean": 0.2968,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    },
+    "faithfulness": {
+      "n": 96,
+      "base_mean": 1.0,
+      "cand_mean": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    },
+    "total_latency_ms": {
+      "n": 96,
+      "base_mean": 275.71,
+      "cand_mean": 347.21,
+      "diff": 71.5,
+      "ci95": [
+        32.96,
+        111.38
+      ],
+      "p_value_bootstrap": 0.0
+    },
+    "llm_calls": {
+      "n": 96,
+      "base_mean": 0.0,
+      "cand_mean": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    }
+  },
+  "similarity_threshold": {
+    "label": "retries_on_vs_off (similarity_threshold, test96)",
+    "n": 96,
+    "overall_correctness": {
+      "n": 96,
+      "base_mean": 0.6458,
+      "cand_mean": 0.6042,
+      "diff": -0.0417,
+      "ci95": [
+        -0.0833,
+        -0.0104
+      ],
+      "p_value_bootstrap": 0.0332,
+      "discordant_improved": 0,
+      "discordant_regressed": 4,
+      "mcnemar_p": 0.125
+    },
+    "multi_hop_correctness": {
+      "n": 24,
+      "base_mean": 0.6667,
+      "cand_mean": 0.6667,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0,
+      "discordant_improved": 0,
+      "discordant_regressed": 0,
+      "mcnemar_p": 1.0
+    },
+    "answer_token_f1": {
+      "n": 72,
+      "base_mean": 0.2623,
+      "cand_mean": 0.2623,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    },
+    "faithfulness": {
+      "n": 96,
+      "base_mean": 1.0,
+      "cand_mean": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    },
+    "total_latency_ms": {
+      "n": 96,
+      "base_mean": 182.33,
+      "cand_mean": 190.37,
+      "diff": 8.04,
+      "ci95": [
+        -3.87,
+        22.82
+      ],
+      "p_value_bootstrap": 0.228
+    },
+    "llm_calls": {
+      "n": 96,
+      "base_mean": 0.0,
+      "cand_mean": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value_bootstrap": 1.0
+    }
+  }
+}

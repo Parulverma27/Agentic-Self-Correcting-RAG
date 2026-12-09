@@ -1,0 +1,754 @@
+[
+  {
+    "query_id": "u_leg_mh_03",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "Does Force Majeure excuse unpaid fees under Section 14.1, and what monthly late-interest rate applies to overdue balances under Section 3.2?",
+    "required_chunk_ids": [
+      "leg_chunk_005",
+      "leg_chunk_009"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "No; Section 14.1 excludes payment obligations, and Section 3.2 charges the lesser of 1.5% per month (18% per annum) or the maximum usury rate."
+  },
+  {
+    "query_id": "u_leg_amb_03",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "Where must AAA binding arbitration proceedings under Section 15.2 take place?",
+    "required_chunk_ids": [
+      "leg_chunk_011"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "New York, NY."
+  },
+  {
+    "query_id": "u_hp_un_07",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What total dry mass in kilograms did the Apollo 11 Command Module Columbia have at splashdown?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_amb_06",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "What audit overcharge threshold forces Vendor to reimburse Customer's audit expenses under Section 16.2?",
+    "required_chunk_ids": [
+      "leg_chunk_020"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Exceeding five percent (5%) of the invoiced fees for the audited period."
+  },
+  {
+    "query_id": "u_hp_un_08",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "How many surviving copies of the Gutenberg Bible are currently held in libraries in Japan?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_hp_un_05",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What exact salary in French francs did the University of Paris pay Marie Curie in 1906?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_un_02",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "Which European supervisory authority is named as Vendor's Lead Supervisory Authority in Schedule 4?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_hp_vm_06",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Which astronaut remained in lunar orbit inside Command Module Columbia during the July 1969 touchdown?",
+    "required_chunk_ids": [
+      "hp_chunk_016"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Michael Collins orbited above in Command Module Columbia."
+  },
+  {
+    "query_id": "u_hp_amb_04",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "Which two radioactive elements earned Marie Curie her second Nobel Prize in 1911?",
+    "required_chunk_ids": [
+      "hp_chunk_011"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Radium and polonium."
+  },
+  {
+    "query_id": "u_leg_amb_04",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "Can either party assign the Master Services Agreement without consent during a full asset acquisition under Section 13.1?",
+    "required_chunk_ids": [
+      "leg_chunk_015"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Yes, to a successor in connection with a merger or acquisition of substantially all assets."
+  },
+  {
+    "query_id": "u_hp_mh_01",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "In what year was the Flavian Amphitheatre finished, and what fiscal change is credited to the emperor who commissioned it?",
+    "required_chunk_ids": [
+      "hp_chunk_001",
+      "hp_chunk_002"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "It was completed in AD 80 under Titus, and Vespasian reformed the imperial fiscal system."
+  },
+  {
+    "query_id": "u_hp_un_01",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "How many enslaved laborers died during the eight-year construction of the Flavian Amphitheatre?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_vm_07",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "How does the contract handle a clause struck down by a court as unenforceable?",
+    "required_chunk_ids": [
+      "leg_chunk_026"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Remaining provisions stay in full force and the invalid provision is reformed to the minimum extent needed to reflect original economic intent (Section 19.2)."
+  },
+  {
+    "query_id": "u_leg_vm_02",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Which types of IP infringement claims trigger Vendor's third-party defense duty under the Software License Agreement?",
+    "required_chunk_ids": [
+      "leg_chunk_006"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Claims alleging direct infringement of a valid United States patent, copyright, or registered trademark under Section 9.3."
+  },
+  {
+    "query_id": "u_hp_vm_01",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "How many years did the imperial family established by the Colosseum's initiator hold power in Rome?",
+    "required_chunk_ids": [
+      "hp_chunk_002"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The Flavian dynasty founded by Vespasian governed the Roman Empire for 27 years."
+  },
+  {
+    "query_id": "u_leg_amb_01",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "What types of indirect losses are disclaimed under Section 8.2?",
+    "required_chunk_ids": [
+      "leg_chunk_002"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Lost profits, loss of revenue, loss of data, loss of goodwill, and indirect, special, incidental, exemplary, punitive, or consequential damages."
+  },
+  {
+    "query_id": "u_hp_mh_02",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "What electromechanical device did Alan Turing design during WWII, and in which English county did his workplace stand?",
+    "required_chunk_ids": [
+      "hp_chunk_003",
+      "hp_chunk_004"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Turing devised the Bombe at Bletchley Park in Milton Keynes, Buckinghamshire."
+  },
+  {
+    "query_id": "u_leg_un_05",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What exact liquidated damages amount per leaked record is mandated under Section 7.9?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_hp_vm_07",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Inside which room of a French royal palace was the 1919 peace settlement ending the First World War signed?",
+    "required_chunk_ids": [
+      "hp_chunk_018"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The Treaty of Versailles was signed in the Hall of Mirrors at the Palace of Versailles."
+  },
+  {
+    "query_id": "u_leg_vm_01",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "When an invoice goes past due without dispute, what currency must Customer pay in and how many days is the base payment window?",
+    "required_chunk_ids": [
+      "leg_chunk_009"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Customer must pay in U.S. Dollars within thirty (30) days of the invoice date (Net 30) under Section 3.2."
+  },
+  {
+    "query_id": "u_hp_vm_04",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Which 2009 box-office hit did the Canadian filmmaker behind the 11-Oscar ocean-liner drama also direct?",
+    "required_chunk_ids": [
+      "hp_chunk_009"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "James Cameron also directed Avatar (2009)."
+  },
+  {
+    "query_id": "u_hp_amb_07",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "For what technical contribution did Alan Perlis receive the first ACM Turing Award in 1966?",
+    "required_chunk_ids": [
+      "hp_chunk_028"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Compiler construction."
+  },
+  {
+    "query_id": "u_leg_un_04",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "How many days after contract signature must Vendor deliver a penetration-test executive summary?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_hp_amb_03",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "Which organisms besides terrestrial plants perform light-driven glucose synthesis releasing oxygen?",
+    "required_chunk_ids": [
+      "hp_chunk_007"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Algae and cyanobacteria, in addition to plants."
+  },
+  {
+    "query_id": "u_leg_mh_05",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "How much advance notice is required for scheduled cloud maintenance under Section 5.1, and what Service Credit applies if uptime stays between 99.0% and 99.9% under Section 5.2?",
+    "required_chunk_ids": [
+      "leg_chunk_013",
+      "leg_chunk_014"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "At least forty-eight (48) hours advance notice (Section 5.1), and a ten percent (10%) Service Credit (Section 5.2)."
+  },
+  {
+    "query_id": "u_hp_vm_05",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "In what year was the Nobel Prize in Chemistry conferred for developing RNA-guided bacterial gene editing?",
+    "required_chunk_ids": [
+      "hp_chunk_015"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry for CRISPR-Cas9."
+  },
+  {
+    "query_id": "u_hp_amb_05",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "How many delegates met at the Mount Washington Hotel in July 1944?",
+    "required_chunk_ids": [
+      "hp_chunk_019"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "730 delegates from 44 Allied nations."
+  },
+  {
+    "query_id": "u_leg_vm_04",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "What kind of license does Customer receive to use Vendor's pre-existing code libraries embedded inside SOW deliverables?",
+    "required_chunk_ids": [
+      "leg_chunk_018"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "A non-exclusive, perpetual, worldwide, royalty-free license solely as embedded in the Deliverables under Section 2.5."
+  },
+  {
+    "query_id": "u_hp_mh_06",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "How long is the waterway connecting the Atlantic and Pacific across Panama, and in what year did the United States assume control of building it?",
+    "required_chunk_ids": [
+      "hp_chunk_013",
+      "hp_chunk_014"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The Panama Canal is 82 kilometres (51 miles) long, and the United States took over in 1904."
+  },
+  {
+    "query_id": "u_hp_vm_08",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Which goods and religious tradition traveled along the Han-era overland network linking Chang'an to the Mediterranean?",
+    "required_chunk_ids": [
+      "hp_chunk_030"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The Silk Road facilitated the exchange of silk, spices, paper, and Buddhism."
+  },
+  {
+    "query_id": "u_hp_un_06",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "How many cubic yards of basalt rock were blasted out of the Culebra Cut during 1910?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_vm_06",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Who pays the expenses of a compliance audit when billing discrepancies are 3% or less?",
+    "required_chunk_ids": [
+      "leg_chunk_020"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Customer bears all costs and expenses unless an overcharge exceeds five percent (5%) under Section 16.2."
+  },
+  {
+    "query_id": "u_leg_un_03",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What percentage of annual subscription fees is placed into an escrow reserve for SLA outages?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_mh_02",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "Which state's courts hold exclusive venue under Section 11.4, and what arbitration rules govern disputes under Section 15.2?",
+    "required_chunk_ids": [
+      "leg_chunk_003",
+      "leg_chunk_011"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "State or federal courts in New Castle County, Delaware (Section 11.4), and AAA Commercial Arbitration Rules (Section 15.2)."
+  },
+  {
+    "query_id": "u_leg_amb_05",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "When does ownership of custom Statement of Work inventions vest in Customer under Section 2.4?",
+    "required_chunk_ids": [
+      "leg_chunk_017"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Upon full payment of all applicable fees."
+  },
+  {
+    "query_id": "u_hp_un_02",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What exact rotor wiring sequence did the German Wehrmacht use on Enigma machines in May 1943?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_un_08",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What early-payment discount percentage applies if Customer pays invoices within ten (10) days?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_amb_08",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "Which party bears the cost of maintaining Commercial General Liability and Cyber insurance under Section 18.1?",
+    "required_chunk_ids": [
+      "leg_chunk_023"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Vendor, at its sole expense."
+  },
+  {
+    "query_id": "u_hp_vm_03",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "In what compartment of a plant cell does the carbon-fixing Calvin cycle take place?",
+    "required_chunk_ids": [
+      "hp_chunk_008"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The Calvin cycle takes place in the stroma of chloroplasts."
+  },
+  {
+    "query_id": "u_hp_un_04",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "How many lifeboats remained unlaunched on the starboard deck of RMS Titanic at 2:00 AM?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_hp_mh_04",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "What sugar stores chemical energy produced by photoautotrophs, and which pigment inside double-membrane plant organelles captures light?",
+    "required_chunk_ids": [
+      "hp_chunk_007",
+      "hp_chunk_008"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Glucose molecules store the chemical energy, and chlorophyll inside chloroplasts absorbs light."
+  },
+  {
+    "query_id": "u_hp_amb_01",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "Which Roman ruler finished the amphitheatre situated east of the Roman Forum?",
+    "required_chunk_ids": [
+      "hp_chunk_001"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Titus completed the Roman Colosseum in AD 80."
+  },
+  {
+    "query_id": "u_hp_mh_03",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "On what date did Hillary and Norgay reach the summit of Earth's tallest peak, and which two countries share its summit border?",
+    "required_chunk_ids": [
+      "hp_chunk_005",
+      "hp_chunk_006"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "They summited on 29 May 1953, and the China (Tibet)-Nepal border crosses Mount Everest's summit."
+  },
+  {
+    "query_id": "u_leg_un_01",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What exact hourly rate applies to custom enterprise onboarding workshops in Exhibit C?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_hp_mh_07",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "From which launch site did Apollo 11 lift off on July 16, 1969, and what agency developed its super heavy-lift booster in Alabama?",
+    "required_chunk_ids": [
+      "hp_chunk_016",
+      "hp_chunk_017"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Apollo 11 launched from Kennedy Space Center atop a Saturn V developed by NASA in Huntsville, Alabama."
+  },
+  {
+    "query_id": "u_leg_mh_07",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "What minimum Commercial General Liability coverage per occurrence is required under Section 18.1, and how many consecutive days without support triggers source-code escrow release under Section 17.3?",
+    "required_chunk_ids": [
+      "leg_chunk_023",
+      "leg_chunk_022"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "At least $2,000,000 per occurrence (Section 18.1), and more than forty-five (45) consecutive days without commercial support (Section 17.3)."
+  },
+  {
+    "query_id": "u_hp_mh_05",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "How many Academy Awards did James Cameron's 1997 disaster film win, and from which English port did the real liner depart?",
+    "required_chunk_ids": [
+      "hp_chunk_009",
+      "hp_chunk_010"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Titanic (1997) won eleven Academy Awards, and RMS Titanic departed from Southampton."
+  },
+  {
+    "query_id": "u_hp_mh_08",
+    "domain": "hotpotqa",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "On what rocket was the infrared observatory launched in December 2021, and which spectral bands does the 540-km-altitude Hubble telescope mainly observe?",
+    "required_chunk_ids": [
+      "hp_chunk_021",
+      "hp_chunk_022"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "JWST launched on an Ariane 5 rocket, while Hubble observes primarily in ultraviolet and visible light."
+  },
+  {
+    "query_id": "u_hp_vm_02",
+    "domain": "hotpotqa",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Which national frontier passes right over the highest peak on the planet?",
+    "required_chunk_ids": [
+      "hp_chunk_005"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The international border between China (Tibet Autonomous Region) and Nepal runs directly across Mount Everest's summit."
+  },
+  {
+    "query_id": "u_leg_mh_04",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "How many days must a Data Processor wait at most before reporting a Security Incident under Section 7.4, and within how many calendar days must GDPR Article 17 erasure occur?",
+    "required_chunk_ids": [
+      "leg_chunk_012",
+      "leg_chunk_008"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Seventy-two (72) hours for Security Incident notice (Section 7.4) and no more than thirty (30) calendar days for GDPR Article 17 erasure."
+  },
+  {
+    "query_id": "u_hp_amb_06",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "Which mold species inhibited Staphylococcus growth in Alexander Fleming's 1928 observation?",
+    "required_chunk_ids": [
+      "hp_chunk_023"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Penicillium notatum."
+  },
+  {
+    "query_id": "u_leg_un_06",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "Which third-party cloud hosting regions in South America are guaranteed for data residency?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_vm_08",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "Which federal government restrictions bar exporting the Licensed Software to embargoed regions?",
+    "required_chunk_ids": [
+      "leg_chunk_029"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The U.S. Treasury OFAC SDN list and U.S. Export Administration Regulations (EAR) under Section 11.8."
+  },
+  {
+    "query_id": "u_leg_amb_07",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "How often can Vendor apply a subscription fee increase under Section 3.5?",
+    "required_chunk_ids": [
+      "leg_chunk_030"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "No more than once per twelve (12) month renewal period, capped at the lesser of 5% or CPI-U."
+  },
+  {
+    "query_id": "u_leg_mh_01",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "Are lost goodwill and punitive damages recoverable under Section 8.2, and does the Section 8.1 cap limit gross negligence under Section 8.3?",
+    "required_chunk_ids": [
+      "leg_chunk_002",
+      "leg_chunk_024"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "No; Section 8.2 excludes lost goodwill and punitive damages, and Section 8.3 exempts gross negligence or willful misconduct from the Section 8.1 cap."
+  },
+  {
+    "query_id": "u_hp_amb_02",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "For which British intelligence agency did Alan Turing work during World War II?",
+    "required_chunk_ids": [
+      "hp_chunk_003"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "The Government Code and Cypher School (GC&CS) at Bletchley Park."
+  },
+  {
+    "query_id": "u_leg_mh_08",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "How many days' advance notice is required before adding a new Subprocessor under Section 7.8, and how many days after termination does Vendor permanently delete Customer Data under Section 12.5?",
+    "required_chunk_ids": [
+      "leg_chunk_025",
+      "leg_chunk_028"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "At least thirty (30) days' advance written notice (Section 7.8), and permanent deletion within sixty (60) days post-termination (Section 12.5)."
+  },
+  {
+    "query_id": "u_leg_vm_03",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "If cloud availability dips to 99.5% for a month, what billing credit percentage can Customer claim as its exclusive remedy?",
+    "required_chunk_ids": [
+      "leg_chunk_014"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Ten percent (10%) of the monthly recurring fee under Section 5.2."
+  },
+  {
+    "query_id": "u_hp_un_03",
+    "domain": "hotpotqa",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What was the barometric pressure recorded at Camp IV on Mount Everest on 29 May 1953?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_hp_amb_08",
+    "domain": "hotpotqa",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "In which German city did Johannes Gutenberg print the 42-line Bible in the 1450s?",
+    "required_chunk_ids": [
+      "hp_chunk_025"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Mainz, Germany."
+  },
+  {
+    "query_id": "u_leg_mh_06",
+    "domain": "legal",
+    "category": "multi_hop",
+    "split": "untouched_test",
+    "query": "Who retains ownership of generic software libraries under Section 2.5, and under what bankruptcy filing does Iron Mountain release escrowed source code under Section 17.3?",
+    "required_chunk_ids": [
+      "leg_chunk_018",
+      "leg_chunk_022"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Vendor retains sole ownership of Pre-Existing Background IP (Section 2.5), and Iron Mountain releases code upon Chapter 7 bankruptcy liquidation or >45 consecutive days without commercial support (Section 17.3)."
+  },
+  {
+    "query_id": "u_leg_un_07",
+    "domain": "legal",
+    "category": "unanswerable",
+    "split": "untouched_test",
+    "query": "What minimum number of dedicated account managers must Vendor assign to Customer?",
+    "required_chunk_ids": [],
+    "is_unanswerable": true,
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "query_id": "u_leg_amb_02",
+    "domain": "legal",
+    "category": "ambiguous",
+    "split": "untouched_test",
+    "query": "What cure period applies after written notice of a material covenant breach under Section 12.2?",
+    "required_chunk_ids": [
+      "leg_chunk_007"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "Thirty (30) days."
+  },
+  {
+    "query_id": "u_leg_vm_05",
+    "domain": "legal",
+    "category": "vocab_mismatch",
+    "split": "untouched_test",
+    "query": "What professional credential must the external auditor hold when reviewing Vendor's billing and SOC 2 records?",
+    "required_chunk_ids": [
+      "leg_chunk_019"
+    ],
+    "is_unanswerable": false,
+    "ground_truth_answer": "An independent certified public accountant (CPA) under Section 16.1."
+  }
+]
