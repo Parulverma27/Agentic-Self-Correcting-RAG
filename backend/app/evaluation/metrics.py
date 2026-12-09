@@ -72,6 +72,39 @@ def compute_token_f1(prediction: str, ground_truth: str) -> float:
     return (2.0 * precision * recall) / (precision + recall)
 
 
+def compute_rouge_l(prediction: str, ground_truth: str) -> float:
+    """Computes LCS-based ROUGE-L F1 score between normalized prediction and ground truth."""
+    pred_tokens = normalize_text(prediction).split()
+    gt_tokens = normalize_text(ground_truth).split()
+    if not pred_tokens or not gt_tokens:
+        return 0.0
+    m, n = len(pred_tokens), len(gt_tokens)
+    prev = [0] * (n + 1)
+    for i in range(1, m + 1):
+        curr = [0] * (n + 1)
+        pi = pred_tokens[i - 1]
+        for j in range(1, n + 1):
+            if pi == gt_tokens[j - 1]:
+                curr[j] = prev[j - 1] + 1
+            else:
+                curr[j] = prev[j] if prev[j] >= curr[j - 1] else curr[j - 1]
+        prev = curr
+    lcs = prev[n]
+    if lcs == 0:
+        return 0.0
+    prec = lcs / m
+    rec = lcs / n
+    return round((2.0 * prec * rec) / (prec + rec), 4)
+
+
+def compute_semantic_similarity(prediction: str, ground_truth: str) -> float:
+    """Computes dense embedding cosine similarity between prediction and ground truth."""
+    if not (prediction or "").strip() or not (ground_truth or "").strip():
+        return 0.0
+    from app.vector_store import vector_store
+    return round(float(vector_store.compute_pair_similarity(prediction, ground_truth)), 4)
+
+
 def compute_classification_metrics(
     y_true: List[bool],
     y_pred: List[bool]

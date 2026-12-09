@@ -189,10 +189,19 @@ class CRAGPipeline:
         )
         total_llm_calls += gen_llm_calls
 
-        # EXPERIMENTAL, UNVALIDATED: lexical token-overlap gate (54% raw agreement, kappa=-0.036 vs LLM judge)
+        # Post-generation faithfulness gate:
+        # - 'lexical': EXPERIMENTAL, UNVALIDATED (kappa=-0.036 vs LLM judge)
+        # - 'nli': pretrained DeBERTa NLI entailment verifier (Phase 2)
         if settings.ENABLE_FAITHFULNESS_CHECK and relevant_chunks:
             from app.evaluation.hard_eval import compute_faithfulness, is_abstention
-            faith = compute_faithfulness(final_answer, [c.text for c in relevant_chunks])
+            chunk_texts = [c.text for c in relevant_chunks]
+            if settings.FAITHFULNESS_METHOD == "nli":
+                from app.evaluation.nli_faithfulness import compute_nli_faithfulness
+                faith, _ = compute_nli_faithfulness(final_answer, chunk_texts)
+                gate_label = "nli_deberta"
+            else:
+                faith = compute_faithfulness(final_answer, chunk_texts)
+                gate_label = "experimental, unvalidated (lexical)"
             if not is_abstention(final_answer) and faith < settings.FAITHFULNESS_MIN_SCORE:
                 # Regenerate once with strictly grounded extractive synthesis; abstain if still unsupported
                 regen_answer, regen_calls, regen_lat = await generator.generate_answer_timed(
@@ -203,7 +212,11 @@ class CRAGPipeline:
                 )
                 total_llm_calls += regen_calls
                 gen_latency_ms += regen_lat
-                regen_faith = compute_faithfulness(regen_answer, [c.text for c in relevant_chunks])
+                if settings.FAITHFULNESS_METHOD == "nli":
+                    from app.evaluation.nli_faithfulness import compute_nli_faithfulness
+                    regen_faith, _ = compute_nli_faithfulness(regen_answer, chunk_texts)
+                else:
+                    regen_faith = compute_faithfulness(regen_answer, chunk_texts)
                 if regen_faith >= settings.FAITHFULNESS_MIN_SCORE:
                     final_answer = regen_answer
                 else:
@@ -212,8 +225,8 @@ class CRAGPipeline:
                         f"(score={faith:.2f} < {settings.FAITHFULNESS_MIN_SCORE:.2f}); withheld to avoid hallucination."
                     )
                 trace.append(PipelineTraceStep(
-                    step="Post-Generation Faithfulness Check (experimental, unvalidated)",
-                    details={"status": "experimental, unvalidated", "initial_faithfulness": faith, "regen_faithfulness": regen_faith}
+                    step=f"Post-Generation Faithfulness Check ({gate_label})",
+                    details={"method": settings.FAITHFULNESS_METHOD, "status": gate_label, "initial_faithfulness": faith, "regen_faithfulness": regen_faith}
                 ))
 
         wall_ms = (time.perf_counter() - start_time) * 1000.0

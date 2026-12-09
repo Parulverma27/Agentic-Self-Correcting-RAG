@@ -67,9 +67,60 @@ def save_gen_cache():
         logger.warning("Failed to save generation cache to %s: %s", _GEN_CACHE_PATH, exc)
 
 
-def _gen_cache_key(model: str, query: str, chunk_ids: List[str]) -> str:
-    raw = f"{model}||{query.strip().lower()}||{','.join(chunk_ids)}"
+def _gen_cache_key(model: str, query: str, chunk_ids: List[str], prompt_style: str = "standard") -> str:
+    raw = f"{model}||{prompt_style}||{query.strip().lower()}||{','.join(chunk_ids)}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
+
+
+def build_grounded_prompt(
+    query: str,
+    relevant_chunks: List[DocumentChunk],
+    domain: str,
+    style: str = "grounded_cited",
+    max_context_chars: int = 3200,
+) -> str:
+    """
+    Constructs a context-budgeted prompt for grounded answer generation.
+    - 'grounded_cited': strict evidence-first prompt with [Chunk i] citation and
+      explicit abstention rule when evidence is missing or incomplete.
+    - 'standard': minimal baseline prompt for A/B prompt ablation.
+    """
+    parts: List[str] = []
+    used_chars = 0
+    for idx, c in enumerate(relevant_chunks, start=1):
+        entry = f"[Chunk {idx} | {c.chunk_id}]: {c.text.strip()}"
+        if used_chars + len(entry) > max_context_chars and parts:
+            break
+        parts.append(entry)
+        used_chars += len(entry)
+    context = "\n\n".join(parts)
+
+    if style == "standard":
+        return (
+            "Answer the question concisely using ONLY the provided context.\n\n"
+            f"Context:\n{context}\n\n"
+            f"Question: {query}\n\n"
+            "Answer:"
+        )
+
+    domain_note = (
+        "Be precise with contract obligations, exceptions, dates, and yes/no legal determinations."
+        if domain == "legal"
+        else "Synthesize facts across chunks if the question requires multi-hop reasoning."
+    )
+    return (
+        "You are a strictly grounded question-answering assistant.\n"
+        "Rules:\n"
+        "1. Answer ONLY using facts explicitly stated in the Context chunks below.\n"
+        "2. Keep the answer concise (1-2 sentences) and cite supporting chunk(s) like [Chunk 1].\n"
+        "3. Do NOT invent facts or rely on outside knowledge.\n"
+        "4. If the Context does not contain sufficient evidence to answer the question, respond strictly with:\n"
+        "   [Fallback Response] Insufficient evidence in the provided context.\n"
+        f"5. {domain_note}\n\n"
+        f"Context:\n{context}\n\n"
+        f"Question: {query}\n\n"
+        "Grounded Answer:"
+    )
 
 
 # Domain-aware semantic bridge lexicon for query reformulation on retrieval retries
@@ -290,21 +341,23 @@ class ResponseGenerator:
 
         live_flag = settings.USE_LIVE_OLLAMA_GENERATION if use_live_ollama is None else use_live_ollama
         t0 = time.perf_counter()
+        gen_model = settings.OLLAMA_GEN_MODEL or self.model
+        prompt_style = settings.GENERATION_PROMPT_STYLE
         chunk_ids = [c.chunk_id for c in relevant_chunks]
         cache = _load_gen_cache()
-        key = _gen_cache_key(self.model, query, chunk_ids)
+        key = _gen_cache_key(gen_model, query, chunk_ids, prompt_style)
 
         if live_flag and key in cache:
             entry = cache[key]
             return str(entry["answer"]), 1, float(entry.get("latency_ms", 0.0))
 
         if live_flag:
-            context = "\n\n".join([f"[{c.chunk_id}]: {c.text}" for c in relevant_chunks])
-            prompt = (
-                "Answer the question concisely using ONLY the provided context.\n\n"
-                f"Context:\n{context}\n\n"
-                f"Question: {query}\n\n"
-                "Answer:"
+            prompt = build_grounded_prompt(
+                query=query,
+                relevant_chunks=relevant_chunks,
+                domain=domain,
+                style=prompt_style,
+                max_context_chars=settings.GENERATION_MAX_CONTEXT_CHARS,
             )
             try:
                 timeout = httpx.Timeout(
@@ -317,7 +370,7 @@ class ResponseGenerator:
                     resp = await client.post(
                         self.ollama_url,
                         json={
-                            "model": self.model,
+                            "model": gen_model,
                             "prompt": prompt,
                             "stream": False,
                             "keep_alive": "15m",

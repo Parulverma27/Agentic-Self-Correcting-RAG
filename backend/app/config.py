@@ -42,13 +42,18 @@ class Settings(BaseModel):
     # Local Models & Ollama Timeouts (env-driven)
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     OLLAMA_LLM_MODEL: str = os.getenv("OLLAMA_LLM_MODEL", "qwen2.5:3b")
+    OLLAMA_GEN_MODEL: str = os.getenv("OLLAMA_GEN_MODEL", os.getenv("OLLAMA_LLM_MODEL", "qwen2.5:3b"))
+    GENERATION_PROMPT_STYLE: str = os.getenv("GENERATION_PROMPT_STYLE", "grounded_cited")
+    GENERATION_MAX_CONTEXT_CHARS: int = int(os.getenv("GENERATION_MAX_CONTEXT_CHARS", "3200"))
     USE_LIVE_OLLAMA_GENERATION: bool = _env_bool("USE_LIVE_OLLAMA_GENERATION", False)
     OLLAMA_CONNECT_TIMEOUT: float = float(os.getenv("OLLAMA_CONNECT_TIMEOUT", "2.0"))
     OLLAMA_READ_TIMEOUT: float = float(os.getenv("OLLAMA_READ_TIMEOUT", "45.0"))
-    OLLAMA_NUM_CTX: int = int(os.getenv("OLLAMA_NUM_CTX", "1024"))
-    OLLAMA_GEN_MAX_TOKENS: int = int(os.getenv("OLLAMA_GEN_MAX_TOKENS", "80"))
+    OLLAMA_NUM_CTX: int = int(os.getenv("OLLAMA_NUM_CTX", "2048"))
+    OLLAMA_GEN_MAX_TOKENS: int = int(os.getenv("OLLAMA_GEN_MAX_TOKENS", "128"))
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
     CROSS_ENCODER_MODEL: str = os.getenv("CROSS_ENCODER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+    NLI_MODEL: str = os.getenv("NLI_MODEL", "cross-encoder/nli-deberta-v3-small")
+    FAITHFULNESS_METHOD: str = os.getenv("FAITHFULNESS_METHOD", "lexical")  # "lexical" | "nli"
 
     # Benchmark Domains
     DOMAINS: list[str] = ["hotpotqa", "legal"]
