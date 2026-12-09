@@ -21,6 +21,7 @@ from app.evaluation.metrics import (
     compute_threshold_sweep
 )
 from app.evaluation.statistical_test import perform_paired_ttest, apply_holm_bonferroni
+from app.utils import atomic_write_json, logger
 
 _LATEST_REPORT_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "latest_evaluation.json")
 
@@ -262,11 +263,9 @@ class EvaluationEngine:
 
     def save_report(self, report: EvaluationReport):
         try:
-            os.makedirs(os.path.dirname(_LATEST_REPORT_PATH), exist_ok=True)
-            with open(_LATEST_REPORT_PATH, "w", encoding="utf-8") as f:
-                json.dump(report.model_dump(), f, indent=2)
-        except Exception:
-            pass
+            atomic_write_json(_LATEST_REPORT_PATH, report.model_dump())
+        except OSError as exc:
+            logger.warning("Failed to persist evaluation report to %s: %s", _LATEST_REPORT_PATH, exc)
 
     def get_latest_report(self) -> Optional[EvaluationReport]:
         if os.path.exists(_LATEST_REPORT_PATH):
@@ -274,7 +273,8 @@ class EvaluationEngine:
                 with open(_LATEST_REPORT_PATH, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     return EvaluationReport(**data)
-            except Exception:
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                logger.warning("Failed to load evaluation report from %s: %s", _LATEST_REPORT_PATH, exc)
                 return None
         return None
 

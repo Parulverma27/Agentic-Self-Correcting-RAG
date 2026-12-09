@@ -7,6 +7,7 @@ from typing import List, Tuple, Dict, Optional, Any
 import httpx
 from app.config import settings
 from app.schemas import DocumentChunk
+from app.utils import atomic_write_json, logger
 
 _GEN_CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ollama_gen_cache.json")
 _REWRITE_CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ollama_rewrite_cache.json")
@@ -25,8 +26,8 @@ def _load_rewrite_cache() -> Dict[str, str]:
                 if isinstance(raw, dict):
                     _rewrite_cache = raw
                     return _rewrite_cache
-        except Exception:
-            pass
+        except (OSError, json.JSONDecodeError) as exc:
+            logger.warning("Failed to load rewrite cache from %s: %s", _REWRITE_CACHE_PATH, exc)
     _rewrite_cache = {}
     return _rewrite_cache
 
@@ -35,11 +36,9 @@ def save_rewrite_cache():
     if _rewrite_cache is None:
         return
     try:
-        os.makedirs(os.path.dirname(_REWRITE_CACHE_PATH), exist_ok=True)
-        with open(_REWRITE_CACHE_PATH, "w", encoding="utf-8") as f:
-            json.dump(_rewrite_cache, f, indent=2)
-    except Exception:
-        pass
+        atomic_write_json(_REWRITE_CACHE_PATH, _rewrite_cache)
+    except OSError as exc:
+        logger.warning("Failed to save rewrite cache to %s: %s", _REWRITE_CACHE_PATH, exc)
 
 
 def _load_gen_cache() -> Dict[str, Dict[str, Any]]:
@@ -53,8 +52,8 @@ def _load_gen_cache() -> Dict[str, Dict[str, Any]]:
                 if isinstance(raw, dict):
                     _gen_cache = raw
                     return _gen_cache
-        except Exception:
-            pass
+        except (OSError, json.JSONDecodeError) as exc:
+            logger.warning("Failed to load generation cache from %s: %s", _GEN_CACHE_PATH, exc)
     _gen_cache = {}
     return _gen_cache
 
@@ -63,11 +62,9 @@ def save_gen_cache():
     if _gen_cache is None:
         return
     try:
-        os.makedirs(os.path.dirname(_GEN_CACHE_PATH), exist_ok=True)
-        with open(_GEN_CACHE_PATH, "w", encoding="utf-8") as f:
-            json.dump(_gen_cache, f, indent=2)
-    except Exception:
-        pass
+        atomic_write_json(_GEN_CACHE_PATH, _gen_cache)
+    except OSError as exc:
+        logger.warning("Failed to save generation cache to %s: %s", _GEN_CACHE_PATH, exc)
 
 
 def _gen_cache_key(model: str, query: str, chunk_ids: List[str]) -> str:
@@ -161,7 +158,12 @@ class ResponseGenerator:
                 "Rewritten search query:"
             )
             try:
-                timeout = httpx.Timeout(connect=2.0, read=25.0, write=5.0, pool=2.0)
+                timeout = httpx.Timeout(
+                    connect=settings.OLLAMA_CONNECT_TIMEOUT,
+                    read=settings.OLLAMA_READ_TIMEOUT,
+                    write=5.0,
+                    pool=settings.OLLAMA_CONNECT_TIMEOUT
+                )
                 async with httpx.AsyncClient(timeout=timeout) as client:
                     resp = await client.post(
                         self.ollama_url,
@@ -170,7 +172,7 @@ class ResponseGenerator:
                             "prompt": prompt,
                             "stream": False,
                             "keep_alive": "15m",
-                            "options": {"temperature": 0.0, "num_predict": 32, "num_ctx": 512}
+                            "options": {"temperature": 0.0, "num_predict": 32, "num_ctx": settings.OLLAMA_NUM_CTX}
                         }
                     )
                     if resp.status_code == 200:
@@ -179,8 +181,10 @@ class ResponseGenerator:
                             rcache[r_key] = rewritten
                             save_rewrite_cache()
                             return rewritten, 1
-            except Exception:
-                pass
+                    else:
+                        logger.warning("Ollama rewrite returned HTTP %s", resp.status_code)
+            except httpx.HTTPError as exc:
+                logger.warning("Ollama rewrite HTTP request failed (%s); using static bridge map", exc)
 
         words = re.findall(r"\b[a-zA-Z0-9_-]+\b", original_query)
         stop_words = {
@@ -303,7 +307,12 @@ class ResponseGenerator:
                 "Answer:"
             )
             try:
-                timeout = httpx.Timeout(connect=2.0, read=45.0, write=5.0, pool=2.0)
+                timeout = httpx.Timeout(
+                    connect=settings.OLLAMA_CONNECT_TIMEOUT,
+                    read=settings.OLLAMA_READ_TIMEOUT,
+                    write=5.0,
+                    pool=settings.OLLAMA_CONNECT_TIMEOUT
+                )
                 async with httpx.AsyncClient(timeout=timeout) as client:
                     resp = await client.post(
                         self.ollama_url,
@@ -312,7 +321,11 @@ class ResponseGenerator:
                             "prompt": prompt,
                             "stream": False,
                             "keep_alive": "15m",
-                            "options": {"temperature": 0.0, "num_predict": 80, "num_ctx": 1024}
+                            "options": {
+                                "temperature": 0.0,
+                                "num_predict": settings.OLLAMA_GEN_MAX_TOKENS,
+                                "num_ctx": settings.OLLAMA_NUM_CTX
+                            }
                         }
                     )
                     if resp.status_code == 200:
@@ -322,8 +335,10 @@ class ResponseGenerator:
                             cache[key] = {"answer": ans, "latency_ms": elapsed}
                             save_gen_cache()
                             return ans, 1, elapsed
-            except Exception:
-                pass
+                    else:
+                        logger.warning("Ollama generation returned HTTP %s", resp.status_code)
+            except httpx.HTTPError as exc:
+                logger.warning("Ollama generation HTTP request failed (%s); falling back to extractive synthesis", exc)
 
         # Deterministic extractive synthesis: 0 LLM calls
         final_text = self._extractive_synthesis(query, relevant_chunks)

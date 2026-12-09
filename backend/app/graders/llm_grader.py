@@ -8,6 +8,7 @@ from typing import Dict, Any, Optional
 from app.config import settings
 from app.schemas import DocumentChunk, GradingResult
 from app.graders.base import BaseGrader
+from app.utils import atomic_write_json, logger
 
 _CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ollama_llm_cache.json")
 _llm_grade_cache: Optional[Dict[str, Dict[str, Any]]] = None
@@ -22,8 +23,8 @@ def _load_llm_cache() -> Dict[str, Dict[str, Any]]:
             with open(_CACHE_PATH, "r", encoding="utf-8") as f:
                 _llm_grade_cache = json.load(f)
                 return _llm_grade_cache
-        except Exception:
-            pass
+        except (OSError, json.JSONDecodeError) as exc:
+            logger.warning("Failed to load LLM grader cache from %s: %s", _CACHE_PATH, exc)
     _llm_grade_cache = {}
     return _llm_grade_cache
 
@@ -32,11 +33,9 @@ def save_llm_cache():
     if _llm_grade_cache is None:
         return
     try:
-        os.makedirs(os.path.dirname(_CACHE_PATH), exist_ok=True)
-        with open(_CACHE_PATH, "w", encoding="utf-8") as f:
-            json.dump(_llm_grade_cache, f, indent=2)
-    except Exception:
-        pass
+        atomic_write_json(_CACHE_PATH, _llm_grade_cache)
+    except OSError as exc:
+        logger.warning("Failed to persist LLM grader cache to %s: %s", _CACHE_PATH, exc)
 
 
 def _cache_key(model: str, query: str, passage: str) -> str:
@@ -116,7 +115,12 @@ class LLMGrader(BaseGrader):
         ollama_reply: Optional[str] = None
 
         try:
-            timeout = httpx.Timeout(connect=1.0, read=25.0, write=5.0, pool=1.0)
+            timeout = httpx.Timeout(
+                connect=settings.OLLAMA_CONNECT_TIMEOUT,
+                read=settings.OLLAMA_READ_TIMEOUT,
+                write=5.0,
+                pool=settings.OLLAMA_CONNECT_TIMEOUT
+            )
             async with httpx.AsyncClient(timeout=timeout) as client:
                 resp = await client.post(
                     self.ollama_url,
@@ -128,14 +132,17 @@ class LLMGrader(BaseGrader):
                         "options": {
                             "temperature": 0.0,
                             "num_predict": 4,
-                            "num_ctx": 512
+                            "num_ctx": settings.OLLAMA_NUM_CTX
                         }
                     }
                 )
                 if resp.status_code == 200:
                     data = resp.json()
                     ollama_reply = data.get("response", "").strip()
-        except Exception:
+                else:
+                    logger.warning("Ollama grader returned HTTP %s", resp.status_code)
+        except httpx.HTTPError as exc:
+            logger.warning("Ollama grader HTTP request failed (%s); falling back to lexical judge", exc)
             ollama_reply = None
 
         elapsed_ms = (time.perf_counter() - start_time) * 1000.0

@@ -129,3 +129,24 @@
 | `cross_encoder` | 0.7500 | **0.7812** [0.6979, 0.8646] (+3.12%) | 0.5833 -> **0.6667** | 194.7 -> 406.4 | 0.00 -> 0.00 |
 | `similarity_threshold` | 0.5833 | **0.6042** [0.5104, 0.6979] (+2.09%) | 0.6667 -> 0.6667 | 0.8 -> 203.0 | 0.00 -> 0.00 |
 | `llm` (`qwen2.5:3b`) | 0.4896 | 0.4896 [0.3854, 0.5833] (0.00%) | 0.0417 -> 0.0417 | 29,363.9 -> **17,318.6** (-41.0%) | 10.04 -> **5.66** (-43.6%) |
+
+---
+
+## Stage 4: Engineering Cleanup
+
+### Changes Implemented
+1. **Batched Cross-Encoder Inference (`backend/app/graders/cross_encoder.py`)**: Replaced the sequential per-chunk loop in `CrossEncoderGrader.grade_batch()` with a single batched `model.predict(pairs)` forward pass.
+2. **Structured Python Logging & Atomic Cache Writes (`backend/app/utils.py`, `llm_grader.py`, `generation.py`, `evaluator.py`)**: Added `raglab` logger (`RAGLAB_LOG_LEVEL`), replaced silent `except Exception: pass` blocks with explicit exception logging, and implemented `atomic_write_json()` (`tempfile.mkstemp` + `fsync` + `os.replace`) for crash-safe cache/report persistence.
+3. **Env-Driven Configuration (`backend/app/config.py`, `backend/app/main.py`)**: Moved all thresholds, `TOP_K`, `MIN_RELEVANT_CHUNKS`, `MAX_REFORMULATION_RETRIES`, `BOOTSTRAP_ITERATIONS`, Ollama timeouts (`OLLAMA_CONNECT_TIMEOUT`, `OLLAMA_READ_TIMEOUT`, `OLLAMA_NUM_CTX`, `OLLAMA_GEN_MAX_TOKENS`), and `CORS_ALLOW_ORIGINS` to environment-driven settings.
+4. **README Alignment**: Updated `README.md` for all 4 strategies (`llm`, `cross_encoder`, `similarity_threshold`, `hybrid_cascade`) and restored `docs/Research_Paper_Draft.md` (completed with full portfolio packaging in Stage 5).
+
+### Raw Output Saved
+- `reports/raw/stage4_cleanup_eval.json`
+
+### Before / After Comparison (Stage 3 Combined vs. Stage 4 Batched Cleanup, Held-Out Test `N = 96`)
+
+| Strategy | Stage 3 Overall Corr | Stage 4 Overall Corr | Stage 3 Avg Total Lat (ms) | Stage 4 Avg Total Lat (ms) | Latency Change | Avg LLM Calls/Q |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `hybrid_cascade` | 0.8125 | **0.8125** | 1,252.9 | **1,243.45** | -0.8% | 0.24 |
+| `cross_encoder` | 0.7812 | **0.7812** | 406.4 | **347.72** | **-14.4%** | 0.00 |
+| `similarity_threshold` | 0.6042 | **0.6042** | 203.0 | 206.94 | +1.9% (noise) | 0.00 |

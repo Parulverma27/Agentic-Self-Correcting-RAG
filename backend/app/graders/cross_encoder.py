@@ -88,19 +88,22 @@ class CrossEncoderGrader(BaseGrader):
         )
 
     async def grade_batch(self, query: str, chunks: List[DocumentChunk]) -> List[GradingResult]:
+        """Stage 4a: Batched Cross-Encoder inference in a single forward pass instead of a sequential loop."""
         if not chunks:
             return []
         model = get_cross_encoder_model()
         if model is None:
             return [await self.grade(query, c) for c in chunks]
 
-        # Warm up model prior to timing individual pairs so one-time initialization isn't charged to chunk 1
+        pairs = [(query, chunk.text) for chunk in chunks]
+        t0 = time.perf_counter()
+        raw_logits = model.predict(pairs, show_progress_bar=False)
+        batch_ms = (time.perf_counter() - t0) * 1000.0
+        per_chunk_ms = round(batch_ms / len(chunks), 2)
+
         results: List[GradingResult] = []
-        for chunk in chunks:
-            t0 = time.perf_counter()
-            raw_logit = float(model.predict([(query, chunk.text)], show_progress_bar=False)[0])
-            elapsed_ms = (time.perf_counter() - t0) * 1000.0
-            score = round(_sigmoid(raw_logit), 4)
+        for chunk, logit in zip(chunks, raw_logits):
+            score = round(_sigmoid(float(logit)), 4)
             is_relevant = score >= self.threshold
             results.append(
                 GradingResult(
@@ -108,12 +111,12 @@ class CrossEncoderGrader(BaseGrader):
                     strategy="cross_encoder",
                     is_relevant=is_relevant,
                     score=min(1.0, max(0.0, score)),
-                    latency_ms=round(elapsed_ms, 2),
+                    latency_ms=per_chunk_ms,
                     llm_calls_made=0,
                     used_fallback=False,
                     reasoning=(
-                        f"CrossEncoder ({settings.CROSS_ENCODER_MODEL}) sigmoid score={score:.3f} "
-                        f"(threshold={self.threshold:.2f})."
+                        f"CrossEncoder ({settings.CROSS_ENCODER_MODEL}) batched sigmoid score={score:.3f} "
+                        f"(threshold={self.threshold:.2f}, batch={batch_ms:.1f}ms)."
                     )
                 )
             )
