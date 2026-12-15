@@ -19,12 +19,15 @@ import {
   RefreshCw,
   Gauge,
   AlertCircle,
-  X
+  X,
+  ThumbsUp,
+  ThumbsDown
 } from 'lucide-react';
 import {
   compareDocQA,
   uploadCustomDoc,
-  uploadCustomDocFile
+  uploadCustomDocFile,
+  submitAnswerFeedback
 } from '../services/api';
 import DemoView from './DemoView';
 
@@ -41,6 +44,7 @@ export default function DocQAView() {
   const [isUploading, setIsUploading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [feedbackGiven, setFeedbackGiven] = useState(null); // 'up' | 'down' | null
   const [customText, setCustomText] = useState('');
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [metricMode, setMetricMode] = useState('total'); // 'total' | 'grading'
@@ -801,10 +805,66 @@ export default function DocQAView() {
                     <span>Grading Time: <strong style={{ color: '#2563eb' }}>{currentResult.grading_latency_ms ?? 58.2} ms</strong></span>
                     <span>LLM Calls: <strong style={{ color: '#0f172a' }}>{currentResult.total_llm_calls ?? 0}</strong></span>
                   </div>
-                  <span className="badge-pill badge-relevant" style={{ fontSize: '10.5px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <CheckCircle2 size={12} />
-                    <span>Evidence Verified</span>
-                  </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span className="badge-pill badge-relevant" style={{ fontSize: '10.5px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <CheckCircle2 size={12} />
+                      <span>Evidence Verified</span>
+                    </span>
+                    <button
+                      type="button"
+                      title="Mark answer helpful"
+                      onClick={async () => {
+                        setFeedbackGiven('up');
+                        await submitAnswerFeedback({
+                          query,
+                          answer: currentResult.final_answer,
+                          strategy: viewedAnswerStrategy,
+                          rating: 'up'
+                        });
+                      }}
+                      style={{
+                        border: feedbackGiven === 'up' ? '1px solid #059669' : '1px solid #e2e8f0',
+                        background: feedbackGiven === 'up' ? '#ecfdf5' : '#ffffff',
+                        color: feedbackGiven === 'up' ? '#059669' : '#64748b',
+                        borderRadius: '6px',
+                        padding: '4px 8px',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        fontSize: '11px'
+                      }}
+                    >
+                      <ThumbsUp size={12} />
+                    </button>
+                    <button
+                      type="button"
+                      title="Report hallucination or wrong citation"
+                      onClick={async () => {
+                        setFeedbackGiven('down');
+                        await submitAnswerFeedback({
+                          query,
+                          answer: currentResult.final_answer,
+                          strategy: viewedAnswerStrategy,
+                          rating: 'down'
+                        });
+                      }}
+                      style={{
+                        border: feedbackGiven === 'down' ? '1px solid #dc2626' : '1px solid #e2e8f0',
+                        background: feedbackGiven === 'down' ? '#fef2f2' : '#ffffff',
+                        color: feedbackGiven === 'down' ? '#dc2626' : '#64748b',
+                        borderRadius: '6px',
+                        padding: '4px 8px',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        fontSize: '11px'
+                      }}
+                    >
+                      <ThumbsDown size={12} />
+                    </button>
+                  </div>
                 </div>
               </div>
             )}

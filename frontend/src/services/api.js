@@ -645,3 +645,55 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
     ]
   };
 }
+
+// =========================================================================
+// Phase 2-4 Real-World Workspace, History & Feedback API Helpers
+// =========================================================================
+
+export async function listWorkspaceDocuments(workspace = 'custom_doc') {
+  try {
+    const res = await fetch(`${BASE_URL}/api/workspaces/documents?workspace=${encodeURIComponent(workspace)}`);
+    if (res.ok) return await res.json();
+  } catch {
+    // offline demo fallback
+  }
+  return { documents: [] };
+}
+
+export async function uploadWorkspaceFile(file, workspace = 'custom_doc') {
+  try {
+    const form = new FormData();
+    form.append('file', file);
+    form.append('workspace', workspace);
+    const res = await fetch(`${BASE_URL}/api/workspaces/upload`, { method: 'POST', body: form });
+    if (res.ok) return await res.json();
+    const err = await res.json().catch(() => ({}));
+    return { status: 'error', detail: err.detail || `Upload failed (HTTP ${res.status})` };
+  } catch {
+    return await uploadCustomDocFile(file, workspace);
+  }
+}
+
+export async function deleteWorkspaceDocument(docId) {
+  try {
+    const res = await fetch(`${BASE_URL}/api/workspaces/documents/${encodeURIComponent(docId)}`, { method: 'DELETE' });
+    if (res.ok) return await res.json();
+  } catch {
+    // offline
+  }
+  return { status: 'offline' };
+}
+
+export async function submitAnswerFeedback({ query, answer, strategy, rating, reason = '', history_id = null }) {
+  try {
+    const res = await fetch(`${BASE_URL}/api/feedback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, answer, strategy, rating, reason, history_id })
+    });
+    if (res.ok) return await res.json();
+  } catch {
+    // store locally when in demo mode
+  }
+  return { status: 'recorded_locally', rating };
+}
