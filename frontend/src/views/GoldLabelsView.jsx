@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, ArrowRight, Search } from 'lucide-react';
+import { Plus, ArrowRight, Search, CheckCircle2, XCircle } from 'lucide-react';
 import { initialGoldLabels } from '../data/mockData';
 import { fetchGoldLabels, saveGoldLabelApi } from '../services/api';
 
@@ -129,12 +129,14 @@ export default function GoldLabelsView() {
                 <td className="mono-num" style={{ color: '#64748b' }}>{row.chunk}</td>
                 <td>
                   {row.relevance ? (
-                    <span className="badge-pill badge-relevant">
-                      <span style={{ fontSize: '8px' }}>●</span> Relevant
+                    <span className="badge-pill badge-relevant" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <CheckCircle2 size={12} />
+                      <span>Relevant</span>
                     </span>
                   ) : (
-                    <span className="badge-pill badge-not-relevant">
-                      <span style={{ fontSize: '8px' }}>●</span> Not Relevant
+                    <span className="badge-pill badge-not-relevant" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <XCircle size={12} />
+                      <span>Not Relevant</span>
                     </span>
                   )}
                 </td>

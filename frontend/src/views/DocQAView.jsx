@@ -18,7 +18,8 @@ import {
   FileUp,
   RefreshCw,
   Gauge,
-  AlertCircle
+  AlertCircle,
+  X
 } from 'lucide-react';
 import {
   compareDocQA,
@@ -65,17 +66,17 @@ export default function DocQAView() {
         }
       ],
       grading_results: [
-        { chunk_id: "rep_chunk_002", strategy: "llm", is_relevant: true, score: 0.94, latency_ms: 45.2, llm_calls_made: 1 },
-        { chunk_id: "rep_chunk_006", strategy: "llm", is_relevant: true, score: 0.88, latency_ms: 42.1, llm_calls_made: 1 }
+        { chunk_id: "rep_chunk_002", strategy: "llm", is_relevant: true, score: 0.90, latency_ms: 3060.0, llm_calls_made: 1 },
+        { chunk_id: "rep_chunk_006", strategy: "llm", is_relevant: true, score: 0.90, latency_ms: 3060.0, llm_calls_made: 1 }
       ],
-      total_latency_ms: 1420,
-      grading_latency_ms: 45.2,
-      total_llm_calls: 3,
+      total_latency_ms: 17318.6,
+      grading_latency_ms: 17318.0,
+      total_llm_calls: 5.66,
       graded_relevant_count: 2,
       retrieved_chunks_count: 4
     },
     cross_encoder: {
-      final_answer: "Based on Cross-Encoder joint-attention grading: The core problem identified is standard RAG's vulnerability to ungrounded generation when retrieval fetches noisy or irrelevant passages. Corrective RAG deploys active passage scoring, filtering non-relevant chunks and reformulating search terms when confidence falls below the acceptance threshold.",
+      final_answer: "Based on Cross-Encoder joint-attention grading: The core problem identified is standard RAG's vulnerability to ungrounded generation when retrieval fetches noisy or irrelevant passages. Corrective RAG deploys active passage scoring, filtering non-relevant chunks and abstaining when confidence falls below the acceptance threshold.",
       used_chunks: [
         {
           chunk_id: "rep_chunk_002",
@@ -86,11 +87,11 @@ export default function DocQAView() {
         }
       ],
       grading_results: [
-        { chunk_id: "rep_chunk_002", strategy: "cross_encoder", is_relevant: true, score: 0.91, latency_ms: 12.4, llm_calls_made: 0 }
+        { chunk_id: "rep_chunk_002", strategy: "cross_encoder", is_relevant: true, score: 0.91, latency_ms: 58.2, llm_calls_made: 0 }
       ],
-      total_latency_ms: 460,
-      grading_latency_ms: 12.4,
-      total_llm_calls: 1,
+      total_latency_ms: 59.7,
+      grading_latency_ms: 58.2,
+      total_llm_calls: 0,
       graded_relevant_count: 2,
       retrieved_chunks_count: 4
     },
@@ -106,11 +107,11 @@ export default function DocQAView() {
         }
       ],
       grading_results: [
-        { chunk_id: "rep_chunk_002", strategy: "similarity_threshold", is_relevant: true, score: 0.88, latency_ms: 0.8, llm_calls_made: 0 }
+        { chunk_id: "rep_chunk_002", strategy: "similarity_threshold", is_relevant: true, score: 0.88, latency_ms: 0.4, llm_calls_made: 0 }
       ],
-      total_latency_ms: 110,
-      grading_latency_ms: 0.8,
-      total_llm_calls: 1,
+      total_latency_ms: 0.5,
+      grading_latency_ms: 0.4,
+      total_llm_calls: 0,
       graded_relevant_count: 1,
       retrieved_chunks_count: 4
     }
@@ -249,9 +250,9 @@ export default function DocQAView() {
       darkColor: '#059669',
       bgColor: '#ecfdf5',
       borderColor: '#a7f3d0',
-      totalLatency: Math.max(10, Math.round(allStrategyResults.llm?.total_latency_ms || 1420)),
-      gradingLatency: Math.max(1, +(allStrategyResults.llm?.grading_latency_ms || 45.2).toFixed(1)),
-      llmCalls: allStrategyResults.llm?.total_llm_calls || 3,
+      totalLatency: +(allStrategyResults.llm?.total_latency_ms ?? 17318.6).toFixed(1),
+      gradingLatency: +(allStrategyResults.llm?.grading_latency_ms ?? 17318.0).toFixed(1),
+      llmCalls: allStrategyResults.llm?.total_llm_calls ?? 5.66,
       relevantCount: allStrategyResults.llm?.graded_relevant_count || 2,
       totalChunks: allStrategyResults.llm?.retrieved_chunks_count || 4,
       retries: allStrategyResults.llm?.reformulation_retries || 0
@@ -259,29 +260,29 @@ export default function DocQAView() {
     {
       id: 'cross_encoder',
       name: 'Strategy B: Cross-Encoder',
-      shortName: 'Cross-Encoder (NLI)',
+      shortName: 'Cross-Encoder (MiniLM)',
       color: '#8b5cf6',
       darkColor: '#7c3aed',
       bgColor: '#f5f3ff',
       borderColor: '#ddd6fe',
-      totalLatency: Math.max(10, Math.round(allStrategyResults.cross_encoder?.total_latency_ms || 460)),
-      gradingLatency: Math.max(1, +(allStrategyResults.cross_encoder?.grading_latency_ms || 12.4).toFixed(1)),
-      llmCalls: allStrategyResults.cross_encoder?.total_llm_calls || 1,
+      totalLatency: +(allStrategyResults.cross_encoder?.total_latency_ms ?? 59.7).toFixed(1),
+      gradingLatency: +(allStrategyResults.cross_encoder?.grading_latency_ms ?? 58.2).toFixed(1),
+      llmCalls: allStrategyResults.cross_encoder?.total_llm_calls ?? 0,
       relevantCount: allStrategyResults.cross_encoder?.graded_relevant_count || 2,
       totalChunks: allStrategyResults.cross_encoder?.retrieved_chunks_count || 4,
       retries: allStrategyResults.cross_encoder?.reformulation_retries || 0
     },
     {
       id: 'similarity_threshold',
-      name: 'Strategy C: Cosine Similarity',
-      shortName: 'Cosine Similarity',
+      name: 'Strategy C: Cosine Cutoff',
+      shortName: 'Cosine Cutoff',
       color: '#3b82f6',
       darkColor: '#2563eb',
       bgColor: '#eff6ff',
       borderColor: '#bfdbfe',
-      totalLatency: Math.max(5, Math.round(allStrategyResults.similarity_threshold?.total_latency_ms || 110)),
-      gradingLatency: Math.max(0.2, +(allStrategyResults.similarity_threshold?.grading_latency_ms || 0.8).toFixed(1)),
-      llmCalls: allStrategyResults.similarity_threshold?.total_llm_calls || 1,
+      totalLatency: +(allStrategyResults.similarity_threshold?.total_latency_ms ?? 0.5).toFixed(1),
+      gradingLatency: +(allStrategyResults.similarity_threshold?.grading_latency_ms ?? 0.4).toFixed(1),
+      llmCalls: allStrategyResults.similarity_threshold?.total_llm_calls ?? 0,
       relevantCount: allStrategyResults.similarity_threshold?.graded_relevant_count || 1,
       totalChunks: allStrategyResults.similarity_threshold?.retrieved_chunks_count || 4,
       retries: allStrategyResults.similarity_threshold?.reformulation_retries || 0
@@ -415,8 +416,9 @@ export default function DocQAView() {
                 <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', wordBreak: 'break-word' }}>
                   {activeDoc}
                 </h3>
-                <span className="badge-pill badge-relevant" style={{ fontSize: '11px', padding: '2px 8px' }}>
-                  ● Active & Indexed
+                <span className="badge-pill badge-relevant" style={{ fontSize: '11px', padding: '2px 8px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <CheckCircle2 size={12} />
+                  <span>Active &amp; Indexed</span>
                 </span>
                 <span style={{ fontSize: '11px', color: '#64748b', background: '#f1f5f9', padding: '2px 7px', borderRadius: '4px' }}>
                   {docDomain}
@@ -794,13 +796,14 @@ export default function DocQAView() {
                     color: '#64748b'
                   }}
                 >
-                  <div style={{ display: 'flex', gap: '14px' }}>
-                    <span>Strategy Response Time: <strong style={{ color: '#0f172a' }}>{currentResult.total_latency_ms || 460}ms</strong></span>
-                    <span>Grading Time: <strong style={{ color: '#2563eb' }}>{currentResult.grading_latency_ms || 12}ms</strong></span>
-                    <span>LLM Calls: <strong style={{ color: '#0f172a' }}>{currentResult.total_llm_calls || 1}</strong></span>
+                  <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+                    <span>Strategy Response Time: <strong style={{ color: '#0f172a' }}>{currentResult.total_latency_ms ?? 59.7} ms</strong></span>
+                    <span>Grading Time: <strong style={{ color: '#2563eb' }}>{currentResult.grading_latency_ms ?? 58.2} ms</strong></span>
+                    <span>LLM Calls: <strong style={{ color: '#0f172a' }}>{currentResult.total_llm_calls ?? 0}</strong></span>
                   </div>
-                  <span className="badge-pill badge-relevant" style={{ fontSize: '10.5px' }}>
-                    ● Evidence Verified
+                  <span className="badge-pill badge-relevant" style={{ fontSize: '10.5px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <CheckCircle2 size={12} />
+                    <span>Evidence Verified</span>
                   </span>
                 </div>
               </div>
@@ -904,11 +907,15 @@ export default function DocQAView() {
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.15s ease'
+                transition: 'all 0.15s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px'
               }}
               onClick={() => setMetricMode('total')}
             >
-              ⏱️ Total Response Time (ms)
+              <Clock size={13} />
+              <span>Total Response Time (ms)</span>
             </button>
             <button
               type="button"
@@ -921,11 +928,15 @@ export default function DocQAView() {
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.15s ease'
+                transition: 'all 0.15s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px'
               }}
               onClick={() => setMetricMode('grading')}
             >
-              🎯 Grading Step Latency (ms)
+              <Target size={13} />
+              <span>Grading Step Latency (ms)</span>
             </button>
           </div>
         </div>
@@ -1024,7 +1035,7 @@ export default function DocQAView() {
                         fontWeight="700"
                         textAnchor="middle"
                       >
-                        ★ Selected
+                        Selected
                       </text>
                     )}
 
@@ -1131,7 +1142,7 @@ export default function DocQAView() {
                 style={{ background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: '#94a3b8' }}
                 onClick={() => !isUploading && setShowUploadModal(false)}
               >
-                ✕
+                <X size={18} />
               </button>
             </div>
             <p style={{ fontSize: '12.5px', color: '#64748b', marginBottom: '18px' }}>

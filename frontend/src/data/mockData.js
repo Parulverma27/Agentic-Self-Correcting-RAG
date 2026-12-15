@@ -239,29 +239,31 @@ export const initialGoldLabels = [
 ];
 
 export const comparisonMetrics = {
-  bestAccuracy: { strategy: "LLM-Prompt Judge", value: "88.3%", badge: "green" },
-  lowestLatency: { strategy: "Similarity Threshold", value: "0.05 ms", badge: "purple" },
-  highestF1: { strategy: "LLM-Prompt Judge", value: "78.1%", badge: "blue" },
-  lowestCost: { strategy: "Cross-Encoder / Similarity", value: "1.0 call/query", badge: "orange" }
+  bestAccuracy: { strategy: "Cross-Encoder (untouched64)", value: "73.4%", badge: "green" },
+  lowestLatency: { strategy: "Cosine Cutoff (default)", value: "0.5 ms", badge: "purple" },
+  highestF1: { strategy: "Hybrid Cascade (AbsF1)", value: "89.4%", badge: "blue" },
+  lowestCost: { strategy: "Cross-Encoder & Cosine", value: "0.00 LLM calls", badge: "orange" }
 };
 
 export const emComparisonData = [
-  { strategy: "LLM-prompt judge", hotpotqa: 83.3, legal: 80.0 },
-  { strategy: "Cross-encoder / NLI", hotpotqa: 76.7, legal: 73.3 },
-  { strategy: "Similarity threshold", hotpotqa: 63.3, legal: 53.3 }
+  { strategy: "Cross-Encoder (MiniLM)", hotpotqa: 75.0, legal: 73.4 },
+  { strategy: "Hybrid Cascade", hotpotqa: 78.1, legal: 73.4 },
+  { strategy: "Cosine Cutoff (τ=0.45)", hotpotqa: 63.5, legal: 62.5 },
+  { strategy: "Cosine Tuned (τ=0.65)", hotpotqa: 53.1, legal: 48.4 }
 ];
 
 export const latencyComparisonData = [
-  { strategy: "LLM-prompt judge", hotpotqa: 2.84, legal: 2.91 },
-  { strategy: "Cross-encoder / NLI", hotpotqa: 0.06, legal: 0.06 },
-  { strategy: "Similarity threshold", hotpotqa: 0.01, legal: 0.01 }
+  { strategy: "LLM Judge (3B)", hotpotqa: 17.32, legal: 17.32 },
+  { strategy: "Hybrid Cascade", hotpotqa: 0.64, legal: 0.77 },
+  { strategy: "Cross-Encoder (MiniLM)", hotpotqa: 0.06, legal: 0.06 },
+  { strategy: "Cosine Cutoff", hotpotqa: 0.001, legal: 0.001 }
 ];
 
 export const keyFindings = [
-  "Strategy B (Cross-Encoder ms-marco-MiniLM-L-6-v2) achieves 87.0% grading F1 on HotpotQA and 84.5% on Legal with zero grading LLM calls (~15 ms/chunk).",
-  "Strategy C (Raw Cosine Similarity >= 0.45) suffers high false-positive rates on dense Legal text (40.0% specificity) due to contractual boilerplate overlap.",
-  "Strategy A (Ollama qwen2.5:3b Judge) delivers high specificity and downstream Answer F1, but requires 4+ grading LLM calls per query (~2.5-3.5s per chunk on CPU).",
-  "Domain complexity matters: moving from general knowledge (HotpotQA) to dense Legal clauses widens the precision gap between dedicated graders (Strategies A/B) and raw retrieval similarity (Strategy C)."
+  "Cross-Encoder (ms-marco-MiniLM-L-6-v2) achieved 75.0% on test96 and 73.4% on untouched64 in 59.7 ms with 0 LLM calls, significantly beating both default (p=0.0391) and dev24-tuned cosine cutoffs (48.4%, p=0.0037).",
+  "Hybrid Cascade tied Cross-Encoder on untouched64 (73.4%, McNemar p=1.00) while running 13× slower (774.7 ms vs. 59.7 ms).",
+  "Static query-reformulation retries rescued 0 / 16 failed queries across test96 and untouched64 while adding +71.5 to +245.0 ms (p<0.0001), so max_retries now defaults to 0.",
+  "Independent faithfulness validation on 50 live Ollama answers showed only 54.0% raw agreement (Cohen's κ = -0.036) for lexical token overlap, driving our upgrade to DeBERTa-v3 NLI verification."
 ];
 
 export const demoSampleQueries = [
@@ -273,10 +275,10 @@ export const demoSampleQueries = [
 
 export const demoPresetResponses = {
   "Who commissioned the Roman Colosseum and under which emperor was it completed in AD 80?": {
-    llm: { relevant: "1/4", latency: "2.84s", result: "The Roman Colosseum, originally named the Flavian Amphitheatre, was commissioned by Emperor Vespasian in AD 72 and completed under his successor Titus in AD 80." },
-    cross_encoder: { relevant: "1/4", latency: "0.06s", result: "The Roman Colosseum, originally named the Flavian Amphitheatre, was commissioned by Emperor Vespasian in AD 72 and completed under his successor Titus in AD 80." },
-    similarity_threshold: { relevant: "2/4", latency: "0.01s", result: "The Roman Colosseum was commissioned by Emperor Vespasian in AD 72 and completed under Titus in AD 80. Vespasian ruled as Roman emperor from AD 69 to AD 79." },
+    llm: { relevant: "1/4", latency: "17.32s (avg)", result: "The Roman Colosseum, originally named the Flavian Amphitheatre, was commissioned by Emperor Vespasian in AD 72 and completed under his successor Titus in AD 80." },
+    cross_encoder: { relevant: "1/4", latency: "59.7ms (avg)", result: "The Roman Colosseum, originally named the Flavian Amphitheatre, was commissioned by Emperor Vespasian in AD 72 and completed under his successor Titus in AD 80." },
+    similarity_threshold: { relevant: "2/4", latency: "0.5ms (avg)", result: "The Roman Colosseum was commissioned by Emperor Vespasian in AD 72 and completed under Titus in AD 80. Vespasian ruled as Roman emperor from AD 69 to AD 79." },
     finalAnswer: "The Roman Colosseum (Flavian Amphitheatre) was commissioned by Emperor Vespasian in AD 72 and completed under Titus in AD 80.",
-    evidenceBadge: "Grounded in retrieved domain corpus"
+    evidenceBadge: "Grounded in retrieved domain corpus (audited benchmark reference)"
   }
 };

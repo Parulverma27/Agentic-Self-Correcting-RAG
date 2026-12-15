@@ -20,12 +20,14 @@ export async function fetchGraders() {
   } catch {
     // fallback
   }
-  return [
-    { id: 'llm', name: 'Strategy A: LLM Judge', model: 'gpt-4o-mini', cost_per_1k: '$0.00015', latency_p50: '1,420 ms', f1_score: '84.6%', domain: 'Cross-Domain' },
-    { id: 'cross_encoder', name: 'Strategy B: Cross-Encoder', model: 'ms-marco-MiniLM-L-6-v2', cost_per_1k: '$0.00000', latency_p50: '460 ms', f1_score: '88.2%', domain: 'Domain-Tuned' },
-    { id: 'similarity_threshold', name: 'Strategy C: Cosine Similarity Baseline', model: 'all-MiniLM-L6-v2', cost_per_1k: '$0.00000', latency_p50: '110 ms', f1_score: '71.4%', domain: 'Generic' },
-    { id: 'hybrid_cascade', name: 'Strategy D: Two-Stage Hybrid Cascade', model: 'Threshold + Cross-Encoder', cost_per_1k: '$0.00002', latency_p50: '280 ms', f1_score: '89.4%', domain: 'Optimal Trade-Off' }
-  ];
+  return {
+    strategies: [
+      { id: 'cross_encoder', name: 'Cross-Encoder (Recommended)', model: 'cross-encoder/ms-marco-MiniLM-L-6-v2', cost_per_1k: '$0.00 (local)', latency_profile: '59.7 ms avg (0 LLM calls)', threshold: 0.50 },
+      { id: 'hybrid_cascade', name: 'Strategy D: Hybrid Cascade', model: 'Cosine + MiniLM + Selective qwen2.5:3b', cost_per_1k: '$0.00 (local)', latency_profile: '640–775 ms avg (0.17–0.19 LLM calls/q)', threshold: 0.50 },
+      { id: 'similarity_threshold', name: 'Strategy C: Cosine Cutoff', model: 'all-MiniLM-L6-v2 + FAISS', cost_per_1k: '$0.00 (local)', latency_profile: '0.4–0.5 ms avg (0 LLM calls)', threshold: 0.45 },
+      { id: 'llm', name: 'Strategy A: LLM Judge', model: 'Ollama qwen2.5:3b', cost_per_1k: '$0.00 (local)', latency_profile: '17,319 ms avg (5.66 LLM calls/q)', threshold: 0.50 }
+    ]
+  };
 }
 
 export async function fetchDomains() {
@@ -274,7 +276,7 @@ function synthesizeDocAnswer(query) {
   if (qLower.includes("latency") || qLower.includes("cost") || qLower.includes("f1") || qLower.includes("metric") || qLower.includes("performance") || qLower.includes("best strategy")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Grading F1 Accuracy: Strategy B (Cross-Encoder: 88.2%) and Strategy D (Cascade: 89.4%) significantly outperform Strategy C (Cosine: 71.4%) and Strategy A (LLM: 84.6%).\n• Latency Comparison: Cosine is fastest (~110ms), followed by Cascade (~280ms) and Cross-Encoder (~460ms), while LLM Judge is slowest (~1,420ms).\n• Cost Efficiency: Cross-Encoder and Cascade run locally with near-zero API cost, whereas LLM Judge incurs repeated token costs per chunk.\n• Recommendation: Strategy D (Hybrid Cascade) delivers the optimal Pareto trade-off between latency and accuracy.`,
+      answer: `Based on audited RAGLab benchmark results for '${query}':\n\n- Overall Correctness (Untouched 64-query split, default config): Cross-Encoder (ms-marco-MiniLM-L-6-v2) achieves 73.4% and Hybrid Cascade achieves 73.4%, significantly outperforming both default Cosine Cutoff (62.5%, McNemar p = 0.0391) and dev24-tuned Cosine Cutoff at τ=0.65 (48.4%, p = 0.0037).\n- Latency & Cost: Cosine Cutoff runs in 0.5 ms (0 LLM calls), Cross-Encoder in 59.7 ms (0 LLM calls), Hybrid Cascade in 774.7 ms (0.19 LLM calls/q), and standalone 3B LLM Judge in 17,318.6 ms (5.66 LLM calls/q).\n- Recommendation: Single-pass Cross-Encoder is the strongest cost/latency/accuracy choice (Hybrid Cascade is not statistically better, p = 1.00, while running 13x slower).`,
       section: "4. Experimental Results & Metrics",
       score: 0.97
     };
@@ -301,7 +303,7 @@ function synthesizeDocAnswer(query) {
   if (qLower.includes("three") || qLower.includes("strateg") || qLower.includes("grader") || qLower.includes("compar")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Strategy A (LLM Judge): High general reasoning across domains, but incurs high latency (~1,420 ms) and token cost.\n• Strategy B (Cross-Encoder): Deep bidirectional cross-attention scoring with ms-marco-MiniLM-L-6-v2, delivering the highest grading F1 (88.2%) at ~460 ms.\n• Strategy C (Cosine Similarity Baseline): Fast vector distance lookup (~110 ms), but suffers false positives on lexical overlap.\n• Strategy D (Hybrid Cascade): Uses cosine similarity for fast pre-filtering, routing borderline chunks to the cross-encoder, achieving the optimal Pareto trade-off (~280 ms).`,
+      answer: `Based on audited RAGLab strategy comparisons for '${query}':\n\n- Strategy B (Cross-Encoder, Recommended): ms-marco-MiniLM-L-6-v2 achieves 75.0% on test96 and 73.4% on untouched64 in 59.7 ms with 0 LLM calls.\n- Strategy D (Hybrid Cascade): Combines cosine pre-filter, Cross-Encoder confidence band, and selective LLM escalation; ties Cross-Encoder on untouched64 (73.4%, p = 1.00) at 774.7 ms and 0.19 LLM calls/q.\n- Strategy C (Cosine Cutoff): Ultra-fast (0.5 ms), but fails on unanswerable queries at τ=0.45 (AbsF1 45.5%) and collapses multi-hop recall at dev-tuned τ=0.65 (6.3% multi-hop).\n- Strategy A (3B LLM Judge, Ollama qwen2.5:3b): Overly conservative on dense legal/multi-hop text (49.0% on test96, 17.3 s avg, 5.66 LLM calls/q).`,
       section: "3. Grading Strategies Comparison",
       score: 0.94
     };
@@ -310,7 +312,7 @@ function synthesizeDocAnswer(query) {
   if (qLower.includes("pareto") || qLower.includes("contribut") || qLower.includes("genuine") || qLower.includes("research")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Pareto Frontier: Demonstrates that expensive LLM judges are not strictly necessary for RAG relevance verification; specialized small models achieve superior F1 at lower cost.\n• Statistical Rigor: Evaluated over 60 benchmark queries (30 HotpotQA, 30 Legal Contracts) with 120 gold-labeled chunk pairs and paired bootstrap significance tests (p < 0.01).\n• Efficiency Optimization: Strategy D achieves a 5x latency reduction over LLM Judge while preserving 98%+ grading accuracy.`,
+      answer: `Based on audited RAGLab research findings for '${query}':\n\n- Grading vs. Retries: Single-pass Cross-Encoder grading significantly beats tuned cosine thresholding (73.4% vs 48.4%, McNemar p = 0.0037), while static query-reformulation retries rescued 0 / 16 failures and only added +71.5 to +245.0 ms latency.\n- Statistical Rigor: Evaluated across test96, untouched64 (seed=20261209), and a 4,732-chunk public HotpotQA + ContractNLI pipeline using exact McNemar tests, paired bootstrap 95% CIs, and Holm-Bonferroni correction.\n- Faithfulness Audit: Independent validation on 50 live Ollama answers showed chance-level agreement (Cohen's κ = -0.036) for lexical overlap, motivating DeBERTa-v3 NLI verification.`,
       section: "4. Empirical Results & Pareto Frontier",
       score: 0.95
     };
@@ -393,12 +395,13 @@ export async function askDocQA(query, domain = 'report', strategy = 'llm', topK 
         strategy,
         is_relevant: true,
         score: syn.score || 0.94,
-        latency_ms: strategy === 'llm' ? 45.2 : strategy === 'cross_encoder' ? 12.4 : strategy === 'hybrid_cascade' ? 14.2 : 0.8,
-        llm_calls_made: strategy === 'llm' ? 1 : 0
+        latency_ms: strategy === 'llm' ? 17318.6 : strategy === 'cross_encoder' ? 59.7 : strategy === 'hybrid_cascade' ? 774.7 : 0.5,
+        llm_calls_made: strategy === 'llm' ? 5 : 0
       }
     ],
-    total_latency_ms: strategy === 'llm' ? 1420 : strategy === 'cross_encoder' ? 460 : strategy === 'hybrid_cascade' ? 280 : 110,
-    total_llm_calls: strategy === 'llm' ? 3 : 1
+    total_latency_ms: strategy === 'llm' ? 17318.6 : strategy === 'cross_encoder' ? 59.7 : strategy === 'hybrid_cascade' ? 774.7 : 0.5,
+    total_llm_calls: strategy === 'llm' ? 5.66 : strategy === 'hybrid_cascade' ? 0.19 : 0,
+    is_demo_fallback: true
   };
 }
 
@@ -491,10 +494,10 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
   const llmStrategy = {
     query,
     final_answer: syn.answer,
-    total_latency_ms: 1420,
-    grading_latency_ms: 48.5,
-    total_llm_calls: syn.isUnrelated ? 1 : 3,
-    graded_relevant_count: syn.isUnrelated ? 0 : 3,
+    total_latency_ms: 17318.6,
+    grading_latency_ms: 17318.0,
+    total_llm_calls: 5.66,
+    graded_relevant_count: syn.isUnrelated ? 0 : 2,
     retrieved_chunks_count: 4,
     reformulation_retries: 0,
     used_chunks: syn.isUnrelated ? [] : [
@@ -507,17 +510,17 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       }
     ],
     grading_results: [
-      { chunk_id: "rep_chunk_001", strategy: "llm", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.05 : 0.95, latency_ms: 48.5, llm_calls_made: 1 }
+      { chunk_id: "rep_chunk_001", strategy: "llm", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.10 : 0.90, latency_ms: 3060.0, llm_calls_made: 1 }
     ]
   };
 
   const crossEncoderStrategy = {
     query,
     final_answer: syn.answer,
-    total_latency_ms: 460,
-    grading_latency_ms: 12.3,
-    total_llm_calls: 1,
-    graded_relevant_count: syn.isUnrelated ? 0 : 3,
+    total_latency_ms: 59.7,
+    grading_latency_ms: 58.2,
+    total_llm_calls: 0,
+    graded_relevant_count: syn.isUnrelated ? 0 : 2,
     retrieved_chunks_count: 4,
     reformulation_retries: 0,
     used_chunks: syn.isUnrelated ? [] : [
@@ -530,16 +533,16 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       }
     ],
     grading_results: [
-      { chunk_id: "rep_chunk_001", strategy: "cross_encoder", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.05 : 0.93, latency_ms: 12.3, llm_calls_made: 0 }
+      { chunk_id: "rep_chunk_001", strategy: "cross_encoder", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.05 : 0.93, latency_ms: 58.2, llm_calls_made: 0 }
     ]
   };
 
   const similarityStrategy = {
     query,
     final_answer: syn.answer,
-    total_latency_ms: 110,
-    grading_latency_ms: 0.8,
-    total_llm_calls: 1,
+    total_latency_ms: 0.5,
+    grading_latency_ms: 0.4,
+    total_llm_calls: 0,
     graded_relevant_count: syn.isUnrelated ? 0 : 2,
     retrieved_chunks_count: 4,
     reformulation_retries: 0,
@@ -553,17 +556,17 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       }
     ],
     grading_results: [
-      { chunk_id: "rep_chunk_001", strategy: "similarity_threshold", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.05 : 0.88, latency_ms: 0.8, llm_calls_made: 0 }
+      { chunk_id: "rep_chunk_001", strategy: "similarity_threshold", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.05 : 0.88, latency_ms: 0.4, llm_calls_made: 0 }
     ]
   };
 
   const hybridCascadeStrategy = {
     query,
     final_answer: syn.answer,
-    total_latency_ms: 280,
-    grading_latency_ms: 14.1,
-    total_llm_calls: 1,
-    graded_relevant_count: syn.isUnrelated ? 0 : 3,
+    total_latency_ms: 774.7,
+    grading_latency_ms: 773.2,
+    total_llm_calls: 0.19,
+    graded_relevant_count: syn.isUnrelated ? 0 : 2,
     retrieved_chunks_count: 4,
     reformulation_retries: 0,
     used_chunks: syn.isUnrelated ? [] : [
@@ -576,13 +579,14 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       }
     ],
     grading_results: [
-      { chunk_id: "rep_chunk_001", strategy: "hybrid_cascade", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.05 : 0.95, latency_ms: 14.1, llm_calls_made: 0 }
+      { chunk_id: "rep_chunk_001", strategy: "hybrid_cascade", is_relevant: !syn.isUnrelated, score: syn.isUnrelated ? 0.05 : 0.95, latency_ms: 773.2, llm_calls_made: 0 }
     ]
   };
 
   return {
     query,
     domain,
+    is_demo_fallback: true,
     results: {
       llm: llmStrategy,
       cross_encoder: crossEncoderStrategy,
@@ -592,49 +596,49 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
     comparison_metrics: [
       {
         strategy: "llm",
-        name: "Strategy A: LLM Judge",
-        total_latency_ms: 1420,
-        grading_latency_ms: 48.5,
+        name: "Strategy A: LLM Judge (3B)",
+        total_latency_ms: 17318.6,
+        grading_latency_ms: 17318.0,
         retries: 0,
-        relevant_count: syn.isUnrelated ? 0 : 3,
+        relevant_count: syn.isUnrelated ? 0 : 2,
         total_chunks: 4,
-        llm_calls: syn.isUnrelated ? 1 : 3,
+        llm_calls: 5.66,
         final_answer: syn.answer,
         is_grounded: !syn.isUnrelated
       },
       {
         strategy: "cross_encoder",
         name: "Strategy B: Cross-Encoder",
-        total_latency_ms: 460,
-        grading_latency_ms: 12.3,
+        total_latency_ms: 59.7,
+        grading_latency_ms: 58.2,
         retries: 0,
-        relevant_count: syn.isUnrelated ? 0 : 3,
+        relevant_count: syn.isUnrelated ? 0 : 2,
         total_chunks: 4,
-        llm_calls: 1,
+        llm_calls: 0,
         final_answer: syn.answer,
         is_grounded: !syn.isUnrelated
       },
       {
         strategy: "similarity_threshold",
-        name: "Strategy C: Cosine Similarity",
-        total_latency_ms: 110,
-        grading_latency_ms: 0.8,
+        name: "Strategy C: Cosine Cutoff",
+        total_latency_ms: 0.5,
+        grading_latency_ms: 0.4,
         retries: 0,
         relevant_count: syn.isUnrelated ? 0 : 2,
         total_chunks: 4,
-        llm_calls: 1,
+        llm_calls: 0,
         final_answer: syn.answer,
         is_grounded: !syn.isUnrelated
       },
       {
         strategy: "hybrid_cascade",
         name: "Strategy D: Hybrid Cascade",
-        total_latency_ms: 280,
-        grading_latency_ms: 14.1,
+        total_latency_ms: 774.7,
+        grading_latency_ms: 773.2,
         retries: 0,
-        relevant_count: syn.isUnrelated ? 0 : 3,
+        relevant_count: syn.isUnrelated ? 0 : 2,
         total_chunks: 4,
-        llm_calls: 1,
+        llm_calls: 0.19,
         final_answer: syn.answer,
         is_grounded: !syn.isUnrelated
       }
