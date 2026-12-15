@@ -270,11 +270,83 @@ function synthesizeDocAnswer(query) {
     };
   }
 
-  if (qLower.includes("dataset") || qLower.includes("corpus") || qLower.includes("hotpotqa") || qLower.includes("cuad") || qLower.includes("legal") || qLower.includes("section 8.1") || qLower.includes("section 7.4") || qLower.includes("section 11.4")) {
+  if (qLower.includes("colosseum") || qLower.includes("vespasian")) {
     return {
       isUnrelated: false,
       answer:
-        "RAGLab evaluates across two distinct domains—General Multi-Hop QA (HotpotQA) and Dense Legal Contracts (MSA/GDPR clauses & ContractNLI). The audited hard suite spans 2,060 chunks (1,030/domain) with 96 test + 64 untouched queries, alongside a 4,732-chunk real public benchmark pipeline (3,348 HotpotQA Wikipedia + 1,384 ContractNLI NDA clauses).",
+        "Emperor Vespasian commissioned the Roman Colosseum (Flavian Amphitheatre) in AD 72, and it was completed in AD 80 under his successor and heir, Emperor Titus [1].",
+      passage:
+        "HotpotQA [Chunk hp_004]: The Colosseum (Flavian Amphitheatre) in Rome was commissioned by Emperor Vespasian in AD 72 as a gift to the Roman people. Construction was completed in AD 80 under his successor and heir, Titus, with later modifications made during the reign of Domitian.",
+      section: "HotpotQA • Roman Colosseum",
+      score: 0.95
+    };
+  }
+
+  if (qLower.includes("turing") || qLower.includes("bletchley") || qLower.includes("bombe")) {
+    return {
+      isUnrelated: false,
+      answer:
+        "Alan Turing devised the Bombe — an electromechanical machine built at Bletchley Park during World War II to find settings for the German Enigma cipher machine [1].",
+      passage:
+        "HotpotQA [Chunk hp_011]: During World War II, mathematician Alan Turing worked at the Government Code and Cypher School at Bletchley Park, where he devised several techniques for speeding the breaking of German ciphers, including improvements to the pre-war Polish bomba method and an electromechanical machine called the Bombe that could find settings for the Enigma machine.",
+      section: "HotpotQA • Alan Turing & Bletchley Park",
+      score: 0.96
+    };
+  }
+
+  if (qLower.includes("penicillin") || qLower.includes("oxford") || qLower.includes("florey") || qLower.includes("chain")) {
+    return {
+      isUnrelated: false,
+      answer:
+        "Howard Florey and Ernst Chain purified penicillin at the University of Oxford in 1940, enabling its clinical use as an antibiotic [1].",
+      passage:
+        "HotpotQA [Chunk hp_019]: Although Alexander Fleming discovered penicillin in 1928, it was Oxford scientists Howard Florey and Ernst Boris Chain who successfully isolated and purified penicillin in 1940, demonstrating its therapeutic effectiveness against bacterial infections.",
+      section: "HotpotQA • Penicillin Purification",
+      score: 0.95
+    };
+  }
+
+  if (qLower.includes("8.1") || qLower.includes("liability cap") || qLower.includes("cumulative liability")) {
+    return {
+      isUnrelated: false,
+      answer:
+        "Under Section 8.1 of the Master Services Agreement, the maximum aggregate cumulative liability of either party is capped at the total fees actually paid by the Customer during the twelve (12) months immediately preceding the event giving rise to the claim [1].",
+      passage:
+        "Legal MSA [Section 8.1 — Limitation of Liability]: Except for Excluded Claims, each party's maximum aggregate cumulative liability arising out of or related to this Agreement shall not exceed the total fees actually paid by Customer to Provider in the twelve (12) months immediately preceding the first incident out of which liability arose.",
+      section: "Legal MSA • Section 8.1 (Liability Cap)",
+      score: 0.96
+    };
+  }
+
+  if (qLower.includes("security incident") || qLower.includes("data processor") || qLower.includes("hours") || qLower.includes("7.4") || qLower.includes("breach")) {
+    return {
+      isUnrelated: false,
+      answer:
+        "The Data Processor must notify the Data Controller without undue delay and no later than forty-eight (48) hours after becoming aware of a confirmed Security Incident affecting Personal Data [1].",
+      passage:
+        "Legal DPA [Section 7.4 — Security Incident Notification]: Upon becoming aware of a confirmed Security Incident affecting Customer Personal Data, the Data Processor shall notify the Data Controller in writing without undue delay, and in any event within forty-eight (48) hours, providing reasonable details of the nature and scope of the incident.",
+      section: "Legal DPA • Section 7.4 (Security Incident)",
+      score: 0.95
+    };
+  }
+
+  if (qLower.includes("11.4") || qLower.includes("governs") || qLower.includes("governing law") || qLower.includes("state law")) {
+    return {
+      isUnrelated: false,
+      answer:
+        "Under Section 11.4, the Agreement is governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict-of-laws principles [1].",
+      passage:
+        "Legal MSA [Section 11.4 — Governing Law]: This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed exclusively in accordance with the internal laws of the State of Delaware, excluding its conflict-of-law rules.",
+      section: "Legal MSA • Section 11.4 (Governing Law)",
+      score: 0.96
+    };
+  }
+
+  if (qLower.includes("dataset") || qLower.includes("corpus") || qLower.includes("hotpotqa") || qLower.includes("cuad") || qLower.includes("legal")) {
+    return {
+      isUnrelated: false,
+      answer:
+        "RAGLab evaluates across two distinct domains—General Multi-Hop QA (HotpotQA) and Dense Legal Contracts (MSA/GDPR clauses & ContractNLI). The audited hard suite spans 2,060 chunks (1,030/domain) with 96 test + 64 untouched queries, alongside a 4,732-chunk real public benchmark pipeline (3,348 HotpotQA Wikipedia + 1,384 ContractNLI NDA clauses) [1].",
       passage:
         "Section 3 (Benchmarks & Split Hygiene): Evaluation spans two domains: encyclopedic multi-hop QA (HotpotQA) and dense commercial legal contracts (MSA clauses & ContractNLI). All statistical comparisons use exact two-sided McNemar tests, paired bootstrap 95% CIs (B=10,000), and Holm-Bonferroni correction, with an untouched 64-query test split (seed=20261209) frozen after design choices.",
       section: "3. Benchmark Datasets & Methodology",
@@ -339,18 +411,6 @@ function synthesizeDocAnswer(query) {
         "Section 5 (Audit & Empirical Contributions): Paired McNemar testing and a max_retries=0 vs. 2 ablation demonstrated 0/16 retry rescues from static reformulation (+71.5 to +245.0 ms overhead, p < 0.0001). Independent faithfulness validation on 50 live Ollama answers exposed 16/20 missed hallucinations under lexical overlap, motivating DeBERTa-v3 NLI verification.",
       section: "5. Empirical Audit & Contributions",
       score: 0.95
-    };
-  }
-
-  if (qLower.includes("colosseum") || qLower.includes("vespasian") || qLower.includes("turing") || qLower.includes("bletchley") || qLower.includes("penicillin")) {
-    return {
-      isUnrelated: false,
-      answer:
-        "In the HotpotQA corpus, Emperor Vespasian commissioned the Roman Colosseum in AD 72 (completed under Titus in AD 80), Alan Turing devised the Bombe at Bletchley Park, and Howard Florey and Ernst Chain purified penicillin at Oxford in 1940.",
-      passage:
-        "HotpotQA Corpus Excerpt: The Roman Colosseum (Flavian Amphitheatre) was commissioned by Emperor Vespasian in AD 72 and completed under Titus in AD 80. During WWII, Alan Turing worked at Bletchley Park where he devised the Bombe electromechanical machine. Howard Florey and Ernst Chain purified penicillin at the University of Oxford in 1940.",
-      section: "HotpotQA Benchmark Corpus",
-      score: 0.92
     };
   }
 
