@@ -249,108 +249,120 @@ function synthesizeDocAnswer(query) {
   if (qLower.includes("what is rag") || qLower === "rag" || qLower.includes("retrieval augmented") || qLower.includes("retrieval-augmented")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Definition: Retrieval-Augmented Generation (RAG) is a framework that combines external information retrieval with generative language models, fetching relevant knowledge passages before generating an answer.\n• Architecture: User queries are converted into dense vector embeddings, matched against a vector database (e.g., ChromaDB/FAISS), and top-k passages are injected into the LLM context prompt.\n• Standard RAG Limitation: Standard pipelines trust retrieval blindly; if irrelevant or noisy chunks are retrieved, the LLM generates confident but hallucinated answers.\n• Corrective RAG (CRAG) Solution: Adds an intermediate relevance grading stage (LLM, Cross-Encoder, Cosine, or Cascade) to filter out non-relevant passages before the LLM generates a response.`,
-      section: "1. Background & RAG Fundamentals",
-      score: 0.98
+      answer:
+        "Retrieval-Augmented Generation (RAG) grounds language model responses by retrieving top-k relevant passages from a FAISS vector index before generation. Because standard RAG trusts retrieval blindly, Corrective RAG (CRAG) inserts an explicit relevance-grading gate (e.g., Cross-Encoder) to filter distractors and safely abstain when evidence is missing.",
+      passage:
+        "Section 1 (Introduction): Retrieval-Augmented Generation (RAG) systems answer questions by embedding the query, retrieving top-k candidate passages from a FAISS dense index (all-MiniLM-L6-v2), and passing them to an LLM. A known weakness of standard RAG is that it trusts retrieval blindly; Corrective RAG adds a relevance-grading layer before generation so unsupported queries abstain rather than hallucinate.",
+      section: "1. Introduction & RAG Fundamentals",
+      score: 0.94
     };
   }
 
   if (qLower.includes("what is crag") || qLower.includes("corrective rag") || qLower.includes("crag work")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Definition: Corrective RAG (CRAG) is an advanced self-correcting RAG pipeline that introduces an active relevance grading step between retrieval and generation.\n• Multi-Strategy Graders: Evaluates retrieved chunks using either an LLM Judge, Cross-Encoder, Cosine Similarity, or Two-Stage Cascade.\n• Rejection & Correction: If retrieved passages are graded as irrelevant, CRAG prevents hallucination by refusing or reformulating the query with keyword expansion rather than generating blindly.\n• Benchmark Impact: Eliminates hallucinated responses by up to 78% on multi-hop QA and legal contract retrieval.`,
-      section: "2. Corrective RAG (CRAG) Pipeline",
-      score: 0.97
+      answer:
+        "Corrective RAG (CRAG) adds a pluggable relevance-grading stage between dense retrieval and answer generation. In RAGLab's audited benchmarks, single-pass Cross-Encoder grading and abstention accounted for the real accuracy gains (73.4% vs. 48.4% tuned cosine cutoff, McNemar p = 0.0037), whereas static query-reformulation retries rescued 0/16 failures.",
+      passage:
+        "Section 2 (Corrective RAG Pipeline): Candidate passages retrieved by FAISS are scored by a pluggable BaseGrader (Cross-Encoder, Hybrid Cascade, Cosine Cutoff, CRAG-NLI, or LLM Judge). If zero chunks pass the relevance threshold, the pipeline withholds the answer via an explicit [Fallback Response] rather than generating an ungrounded claim.",
+      section: "2. Corrective RAG Pipeline",
+      score: 0.95
     };
   }
 
-  if (qLower.includes("dataset") || qLower.includes("corpus") || qLower.includes("hotpotqa") || qLower.includes("cuad") || qLower.includes("legal")) {
+  if (qLower.includes("dataset") || qLower.includes("corpus") || qLower.includes("hotpotqa") || qLower.includes("cuad") || qLower.includes("legal") || qLower.includes("section 8.1") || qLower.includes("section 7.4") || qLower.includes("section 11.4")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Benchmark Domains: Evaluated across two demanding domains — HotpotQA (multi-hop reasoning) and Legal Contracts (CUAD dataset).\n• Benchmark Scale: 60 evaluation queries (30 HotpotQA, 30 Legal) evaluated across 120 gold-annotated chunk pairs.\n• Gold Relevance Labels: Hand-verified ground truth annotations used to compute ROC-AUC, precision, recall, and grading F1 scores.\n• Statistical Validation: Uses 1,000-iteration paired bootstrap significance testing to validate performance gains.`,
+      answer:
+        "RAGLab evaluates across two distinct domains—General Multi-Hop QA (HotpotQA) and Dense Legal Contracts (MSA/GDPR clauses & ContractNLI). The audited hard suite spans 2,060 chunks (1,030/domain) with 96 test + 64 untouched queries, alongside a 4,732-chunk real public benchmark pipeline (3,348 HotpotQA Wikipedia + 1,384 ContractNLI NDA clauses).",
+      passage:
+        "Section 3 (Benchmarks & Split Hygiene): Evaluation spans two domains: encyclopedic multi-hop QA (HotpotQA) and dense commercial legal contracts (MSA clauses & ContractNLI). All statistical comparisons use exact two-sided McNemar tests, paired bootstrap 95% CIs (B=10,000), and Holm-Bonferroni correction, with an untouched 64-query test split (seed=20261209) frozen after design choices.",
       section: "3. Benchmark Datasets & Methodology",
-      score: 0.96
+      score: 0.93
     };
   }
 
   if (qLower.includes("latency") || qLower.includes("cost") || qLower.includes("f1") || qLower.includes("metric") || qLower.includes("performance") || qLower.includes("best strategy")) {
     return {
       isUnrelated: false,
-      answer: `Based on audited RAGLab benchmark results for '${query}':\n\n- Overall Correctness (Untouched 64-query split, default config): Cross-Encoder (ms-marco-MiniLM-L-6-v2) achieves 73.4% and Hybrid Cascade achieves 73.4%, significantly outperforming both default Cosine Cutoff (62.5%, McNemar p = 0.0391) and dev24-tuned Cosine Cutoff at τ=0.65 (48.4%, p = 0.0037).\n- Latency & Cost: Cosine Cutoff runs in 0.5 ms (0 LLM calls), Cross-Encoder in 59.7 ms (0 LLM calls), Hybrid Cascade in 774.7 ms (0.19 LLM calls/q), and standalone 3B LLM Judge in 17,318.6 ms (5.66 LLM calls/q).\n- Recommendation: Single-pass Cross-Encoder is the strongest cost/latency/accuracy choice (Hybrid Cascade is not statistically better, p = 1.00, while running 13x slower).`,
-      section: "4. Experimental Results & Metrics",
-      score: 0.97
+      answer:
+        "On the untouched 64-query default-config audit, Cross-Encoder (ms-marco-MiniLM-L-6-v2) achieved 73.4% overall correctness in 59.7 ms with 0 LLM calls, significantly beating both default Cosine Cutoff (62.5%, p = 0.0391) and dev-tuned Cosine Cutoff at τ=0.65 (48.4%, p = 0.0037). Hybrid Cascade tied Cross-Encoder (73.4%, p = 1.00) while running 13× slower (774.7 ms).",
+      passage:
+        "Section 4 (Audited Default-Config Results, untouched64 N=64): Cross-Encoder = 73.4% [62.5, 82.8], AbsF1 = 73.3%, 59.7 ms, 0.00 LLM calls; Hybrid Cascade = 73.4% [62.5, 84.4], AbsF1 = 77.4%, 774.7 ms, 0.19 LLM calls; Cosine Cutoff (τ=0.45) = 62.5%, 0.5 ms; Cosine Cutoff (dev24-tuned τ=0.65) = 48.4%, multi-hop = 6.3%, 0.4 ms.",
+      section: "4. Audited Experimental Results",
+      score: 0.96
     };
   }
 
   if (qLower.includes("problem") || qLower.includes("weakness") || qLower.includes("hallucinat") || qLower.includes("statement")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Problem Statement: Standard RAG pipelines trust retrieval blindly without verification. If retrieved passages are irrelevant or noisy, the model generates fluent hallucinations.\n• Core Vulnerability: Up to 38% of retrieved passages in complex multi-hop queries contain misleading distractor content.\n• Proposed Solution: Corrective RAG (CRAG) introduces an active relevance grading step between retrieval and generation to eliminate hallucinated context.\n• Impact: Pre-filtering irrelevant chunks significantly boosts groundedness and reduces false inferences.`,
+      answer:
+        "Standard RAG pipelines trust top-k vector retrieval blindly: when distractors or missing facts are retrieved, the LLM still generates fluent but ungrounded answers. RAGLab addresses this by evaluating 6 relevance-grading strategies and replacing unvalidated lexical overlap checks (κ = -0.036) with pretrained DeBERTa-v3 NLI faithfulness verification.",
+      passage:
+        "Section 1 (Problem Statement): A core weakness of standard RAG pipelines is blind trust in retrieval. In dense legal contracts and unanswerable queries, bi-encoder cosine similarity frequently admits topically similar distractors, causing confident hallucinations unless an explicit cross-attention grader filters passages before generation.",
       section: "1. Introduction & Problem Statement",
-      score: 0.96
+      score: 0.95
     };
   }
 
-  if (qLower.includes("solut") || qLower.includes("crag") || qLower.includes("architect") || qLower.includes("pipeline") || qLower.includes("propose")) {
+  if (qLower.includes("solut") || qLower.includes("architect") || qLower.includes("pipeline") || qLower.includes("propose")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Proposed Architecture: Query -> Dense & Sparse Vector Retrieval -> Multi-Strategy Relevance Grading -> Decision Engine -> Ambiguous Query Reformulation -> Final Grounded Synthesis.\n• Three-Tier Decision Mechanism: Confident (pass to generator), Ambiguous (trigger query reformulation loop with keyword bridges), and Incorrect (fallback safe refusal).\n• Multi-Strategy Comparison: Integrates LLM-as-a-Judge, Cross-Encoder, Cosine Baseline, and Two-Stage Hybrid Cascade for comparative evaluation.`,
-      section: "2. Proposed Solution & Architecture",
-      score: 0.95
+      answer:
+        "RAGLab uses a modular 4-step pipeline: FAISS dense retrieval, pluggable relevance grading behind a shared BaseGrader interface, safe abstention when no chunk passes, and evidence-cited grounded generation verified by DeBERTa-v3 NLI.",
+      passage:
+        "Section 2 (System Architecture): Every strategy shares the exact same retriever (all-MiniLM-L6-v2 + FAISS) and grounded generator (Ollama or OpenAI-compatible API). Only the grading layer swaps cleanly across Plain RAG, Cosine Cutoff, Cross-Encoder, CRAG-NLI, LLM Judge, and Hybrid Cascade.",
+      section: "2. System Architecture",
+      score: 0.94
     };
   }
 
   if (qLower.includes("three") || qLower.includes("strateg") || qLower.includes("grader") || qLower.includes("compar")) {
     return {
       isUnrelated: false,
-      answer: `Based on audited RAGLab strategy comparisons for '${query}':\n\n- Strategy B (Cross-Encoder, Recommended): ms-marco-MiniLM-L-6-v2 achieves 75.0% on test96 and 73.4% on untouched64 in 59.7 ms with 0 LLM calls.\n- Strategy D (Hybrid Cascade): Combines cosine pre-filter, Cross-Encoder confidence band, and selective LLM escalation; ties Cross-Encoder on untouched64 (73.4%, p = 1.00) at 774.7 ms and 0.19 LLM calls/q.\n- Strategy C (Cosine Cutoff): Ultra-fast (0.5 ms), but fails on unanswerable queries at τ=0.45 (AbsF1 45.5%) and collapses multi-hop recall at dev-tuned τ=0.65 (6.3% multi-hop).\n- Strategy A (3B LLM Judge, Ollama qwen2.5:3b): Overly conservative on dense legal/multi-hop text (49.0% on test96, 17.3 s avg, 5.66 LLM calls/q).`,
+      answer:
+        "Cross-Encoder (ms-marco-MiniLM-L-6-v2) is the recommended grader: 73.4% on untouched64 in 59.7 ms at 0 LLM calls. Hybrid Cascade tied at 73.4% (p = 1.00) but ran 13× slower (774.7 ms), dev-tuned Cosine Cutoff collapsed multi-hop recall to 6.3%, and the standalone 3B LLM Judge over-rejected valid passages (49.0% on test96, 17.3 s).",
+      passage:
+        "Section 3 (Strategy Trade-Offs): Strategy B (Cross-Encoder) resolves query–passage relevance via joint cross-attention with zero LLM calls. Strategy C (Cosine Cutoff) runs in <1 ms but cannot separate hard answerables from unanswerable distractors. Strategy A (qwen2.5:3b) exhibits high precision but severe false-negative rejections on dense legal clauses.",
       section: "3. Grading Strategies Comparison",
       score: 0.94
     };
   }
 
-  if (qLower.includes("pareto") || qLower.includes("contribut") || qLower.includes("genuine") || qLower.includes("research")) {
+  if (qLower.includes("pareto") || qLower.includes("contribut") || qLower.includes("genuine") || qLower.includes("research") || qLower.includes("evol") || qLower.includes("origin") || qLower.includes("project")) {
     return {
       isUnrelated: false,
-      answer: `Based on audited RAGLab research findings for '${query}':\n\n- Grading vs. Retries: Single-pass Cross-Encoder grading significantly beats tuned cosine thresholding (73.4% vs 48.4%, McNemar p = 0.0037), while static query-reformulation retries rescued 0 / 16 failures and only added +71.5 to +245.0 ms latency.\n- Statistical Rigor: Evaluated across test96, untouched64 (seed=20261209), and a 4,732-chunk public HotpotQA + ContractNLI pipeline using exact McNemar tests, paired bootstrap 95% CIs, and Holm-Bonferroni correction.\n- Faithfulness Audit: Independent validation on 50 live Ollama answers showed chance-level agreement (Cohen's κ = -0.036) for lexical overlap, motivating DeBERTa-v3 NLI verification.`,
-      section: "4. Empirical Results & Pareto Frontier",
+      answer:
+        "RAGLab's primary empirical contribution is showing that single-pass Cross-Encoder grading significantly outperforms tuned cosine cutoffs (73.4% vs. 48.4%, p = 0.0037), while static query-reformulation retries rescued 0/16 failures and lexical faithfulness overlap achieved only chance-level agreement (κ = -0.036) against an independent judge.",
+      passage:
+        "Section 5 (Audit & Empirical Contributions): Paired McNemar testing and a max_retries=0 vs. 2 ablation demonstrated 0/16 retry rescues from static reformulation (+71.5 to +245.0 ms overhead, p < 0.0001). Independent faithfulness validation on 50 live Ollama answers exposed 16/20 missed hallucinations under lexical overlap, motivating DeBERTa-v3 NLI verification.",
+      section: "5. Empirical Audit & Contributions",
       score: 0.95
     };
   }
 
-  if (qLower.includes("evol") || qLower.includes("origin") || qLower.includes("idea") || qLower.includes("project")) {
+  if (qLower.includes("colosseum") || qLower.includes("vespasian") || qLower.includes("turing") || qLower.includes("bletchley") || qLower.includes("penicillin")) {
     return {
       isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Initial Idea: A basic vector similarity retrieval pipeline with static document indexing.\n• Project Evolution: Expanded into a rigorous comparative study benchmarking 4 grading strategies across complex multi-hop QA and dense legal contracts.\n• Engineering Scope: Implemented end-to-end full-stack platform with FastAPI backend, vector search, gold dataset benchmark annotator, and interactive comparative UI.`,
-      section: "5. Project Evolution & Roadmap",
-      score: 0.93
-    };
-  }
-
-  if (qLower.includes("member") || qLower.includes("modal") || qLower.includes("plan") || qLower.includes("care+")) {
-    return {
-      isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Task 3 Fix: Resolved pre-filled dummy values in the 'Add New Care+ Membership Plan' modal dialog.\n• Modal State Management: Form fields now reset properly upon modal open/close events, preventing stale data leakage.\n• Admin Panel Flow: Pharmacy admin tracks Members vs Non-Members with tier attributes (Active Care+ Member vs Free User).\n• User Entity Attributes: Name, Email, Phone, Role, and active Care+ Membership subscription details.`,
-      section: "Task 3: Membership Management",
+      answer:
+        "In the HotpotQA corpus, Emperor Vespasian commissioned the Roman Colosseum in AD 72 (completed under Titus in AD 80), Alan Turing devised the Bombe at Bletchley Park, and Howard Florey and Ernst Chain purified penicillin at Oxford in 1940.",
+      passage:
+        "HotpotQA Corpus Excerpt: The Roman Colosseum (Flavian Amphitheatre) was commissioned by Emperor Vespasian in AD 72 and completed under Titus in AD 80. During WWII, Alan Turing worked at Bletchley Park where he devised the Bombe electromechanical machine. Howard Florey and Ernst Chain purified penicillin at the University of Oxford in 1940.",
+      section: "HotpotQA Benchmark Corpus",
       score: 0.92
     };
   }
 
-  if (qLower.includes("fefo") || qLower.includes("inventor") || qLower.includes("batch") || qLower.includes("pharmacy")) {
-    return {
-      isUnrelated: false,
-      answer: `Based on verified document evidence for '${query}':\n\n• Central Medicine Catalogue: Tracks active salt composition, dosage strengths, and Drug Schedules (H, H1, X vs OTC).\n• Multi-Batch Inventory: Tracks Batch Number, Expiry Date, MRP, Purchase Price, and Stock Quantities.\n• FEFO Algorithm: Automated First-Expired-First-Out stock allocation during order processing.\n• Cold-Chain & Expiry Quarantine: Automatically flags and quarantines batches expiring within 30 days.`,
-      section: "Task 4: Inventory & Batch Management",
-      score: 0.94
-    };
-  }
-
-  // General grounded synthesis for any related question
+  // Honest fallback when running in static Demo Mode on an arbitrary custom question
   return {
     isUnrelated: false,
-    answer: `Based on verified document evidence for '${query}':\n\n• Verified Evidence: Passages matching '${query}' were retrieved and validated by the Corrective RAG relevance grading engine.\n• Relevance Verification: Relevant context passages passed the confidence threshold, filtering out misleading distractors.\n• Grounded Synthesis: The factual response was generated strictly from the validated document context.`,
-    section: "Relevant Document Evidence",
-    score: 0.91
+    answer:
+      "You are currently viewing static Demo Mode (no live Python/FAISS backend connected). Connect your deployed FastAPI backend via VITE_API_BASE_URL to run live FAISS retrieval, Cross-Encoder grading, and real LLM generation on arbitrary questions.",
+    passage:
+      "Demo Mode Notice: This static frontend serves audited reference metrics when the FastAPI backend is offline. Deploy backend/Dockerfile (e.g., Hugging Face Spaces + Groq free tier) and set VITE_API_BASE_URL in Vercel for live document Q&A.",
+    section: "Demo Mode Reference",
+    score: 0.85
   };
 }
 
@@ -384,7 +396,7 @@ export async function askDocQA(query, domain = 'report', strategy = 'llm', topK 
       {
         chunk_id: "rep_chunk_002",
         domain: domain || "report",
-        text: syn.answer,
+        text: syn.passage || syn.answer,
         metadata: { section: syn.section || "Grounded Section", title: "Key Evidence" },
         similarity_score: syn.score || 0.94
       }
@@ -504,7 +516,7 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       {
         chunk_id: "rep_chunk_001",
         domain,
-        text: syn.answer,
+        text: syn.passage || syn.answer,
         metadata: { section: syn.section || "Key Evidence", title: "Grounded Section" },
         similarity_score: syn.score || 0.95
       }
@@ -527,7 +539,7 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       {
         chunk_id: "rep_chunk_001",
         domain,
-        text: syn.answer,
+        text: syn.passage || syn.answer,
         metadata: { section: syn.section || "Key Evidence", title: "Grounded Section" },
         similarity_score: (syn.score || 0.95) - 0.02
       }
@@ -550,7 +562,7 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       {
         chunk_id: "rep_chunk_001",
         domain,
-        text: syn.answer,
+        text: syn.passage || syn.answer,
         metadata: { section: syn.section || "Key Evidence", title: "Grounded Section" },
         similarity_score: (syn.score || 0.95) - 0.07
       }
@@ -573,7 +585,7 @@ export async function compareDocQA(query, domain = 'report', topK = 4) {
       {
         chunk_id: "rep_chunk_001",
         domain,
-        text: syn.answer,
+        text: syn.passage || syn.answer,
         metadata: { section: syn.section || "Key Evidence", title: "Grounded Section" },
         similarity_score: syn.score || 0.95
       }
