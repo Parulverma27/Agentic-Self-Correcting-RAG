@@ -15,7 +15,8 @@ import {
   ThumbsUp,
   ThumbsDown,
   FileText,
-  Columns3
+  Columns3,
+  X
 } from 'lucide-react';
 import {
   compareDocQA,
@@ -164,13 +165,14 @@ const INITIAL_RESULTS = {
 
 export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
   const fileInputRef = useRef(null);
+  const queryInputRef = useRef(null);
 
   const [docDomain, setDocDomain] = useState('report');
   const [activeDoc, setActiveDoc] = useState(PRESET_SOURCES[0].docName);
   const [docChunksCount, setDocChunksCount] = useState(PRESET_SOURCES[0].chunks);
 
   const [selectedStrategy, setSelectedStrategy] = useState(initialStrategy);
-  const [query, setQuery] = useState(PRESET_SOURCES[0].samples[0]);
+  const [query, setQuery] = useState('');
   const [resultTab, setResultTab] = useState('answer'); // 'answer' | 'speed' | 'compare'
   const [metricMode, setMetricMode] = useState('total'); // 'total' | 'grading'
   const [chartScale, setChartScale] = useState('log'); // 'log' | 'linear'
@@ -194,9 +196,9 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
     setDocDomain(preset.id);
     setActiveDoc(preset.docName);
     setDocChunksCount(preset.chunks);
-    setQuery(preset.samples[0]);
+    setQuery('');
     setStatusBanner(null);
-    handleAsk(preset.samples[0], preset.id);
+    queryInputRef.current?.focus();
   };
 
   const handleAsk = async (qText = query, domainOverride = docDomain) => {
@@ -547,21 +549,58 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
               }}
             >
               <div className="responsive-input-row" style={{ marginBottom: '10px' }}>
-                <input
-                  id="docqa-query-input"
-                  type="text"
-                  className="form-control"
-                  style={{ flex: 1, minWidth: 0, padding: '11px 14px', fontSize: '14px', borderRadius: '10px' }}
-                  placeholder={`Ask a question about ${activeDoc}...`}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
+                <div style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>
+                  <input
+                    ref={queryInputRef}
+                    id="docqa-query-input"
+                    type="text"
+                    className="form-control"
+                    style={{
+                      width: '100%',
+                      minWidth: 0,
+                      padding: query ? '11px 38px 11px 14px' : '11px 14px',
+                      fontSize: '14px',
+                      borderRadius: '10px'
+                    }}
+                    placeholder={`Ask a question about ${activeDoc}...`}
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      aria-label="Clear question"
+                      title="Clear question"
+                      onClick={() => {
+                        setQuery('');
+                        queryInputRef.current?.focus();
+                      }}
+                      style={{
+                        position: 'absolute',
+                        right: '10px',
+                        width: '24px',
+                        height: '24px',
+                        borderRadius: '9999px',
+                        border: 'none',
+                        background: '#e2e8f0',
+                        color: '#475569',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        padding: 0
+                      }}
+                    >
+                      <X size={13} strokeWidth={2.5} />
+                    </button>
+                  )}
+                </div>
                 <button
                   id="btn-docqa-submit"
                   type="submit"
                   className="btn-primary"
                   style={{ padding: '11px 22px', borderRadius: '10px' }}
-                  disabled={isLoading}
+                  disabled={isLoading || !query.trim()}
                 >
                   {isLoading ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
                   <span>{isLoading ? 'Running...' : 'Ask'}</span>
