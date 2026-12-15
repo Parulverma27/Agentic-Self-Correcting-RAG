@@ -29,5 +29,7 @@ with gr.Blocks(title="RAGLab Corrective RAG API") as status_ui:
 app = gr.mount_gradio_app(fastapi_app, status_ui, path="/")
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", "7860"))
+    # HF Spaces (including ZeroGPU) routes traffic to 7860; do not read PORT
+    # because ZeroGPU's internal proxy may already bind PORT (e.g. 7861).
+    port = int(os.getenv("GRADIO_SERVER_PORT", "7860"))
     uvicorn.run(app, host="0.0.0.0", port=port)
