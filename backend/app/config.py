@@ -43,8 +43,12 @@ class Settings(BaseModel):
     RETRY_SCORE_MARGIN: float = float(os.getenv("RETRY_SCORE_MARGIN", "0.15"))
 
     # Pluggable LLM Provider (local Ollama or any OpenAI-compatible API: Groq, Gemini, OpenRouter)
-    LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "ollama")  # "ollama" | "openai_compatible"
-    LLM_API_BASE: str = os.getenv("LLM_API_BASE", "https://api.groq.com/openai/v1")
+    LLM_PROVIDER: str = (
+        "openai_compatible"
+        if os.getenv("LLM_PROVIDER", "ollama").strip().lower() in ("openai_compatible", "openai_compat", "openai", "groq")
+        else os.getenv("LLM_PROVIDER", "ollama").strip().lower()
+    )
+    LLM_API_BASE: str = os.getenv("LLM_API_BASE") or os.getenv("LLM_BASE_URL") or "https://api.groq.com/openai/v1"
     LLM_API_KEY: str = os.getenv("LLM_API_KEY", "")
     LLM_MODEL: str = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
 
