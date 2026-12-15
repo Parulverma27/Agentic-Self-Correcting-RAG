@@ -231,7 +231,8 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
           type: 'success',
           msg: `Indexed "${file.name}" (${count} chunks). Type a question on the right to test it.`
         });
-        setQuery(`Summarize the key findings in ${file.name}`);
+        setQuery('');
+        queryInputRef.current?.focus();
       } else {
         setStatusBanner({
           type: 'error',

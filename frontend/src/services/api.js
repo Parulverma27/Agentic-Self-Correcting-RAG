@@ -2,8 +2,93 @@
 import { demoPresetResponses, initialGoldLabels, recentResultsData } from '../data/mockData';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const HAS_LIVE_API =
+  Boolean(BASE_URL) ||
+  (typeof window !== 'undefined' &&
+    ['localhost', '127.0.0.1'].includes(window.location.hostname));
+
+// In-memory browser store so uploaded .txt/.md files & pasted text are genuinely searchable in Demo Mode
+let localCustomChunks = [];
+
+function chunkTextLocally(docName, rawText) {
+  const cleaned = (rawText || '').replace(/\r\n/g, '\n').trim();
+  if (!cleaned) return [];
+  const rawParas = cleaned
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 15);
+  const blocks = rawParas.length > 0 ? rawParas : [cleaned];
+
+  const chunks = [];
+  blocks.forEach((para) => {
+    if (para.length <= 500) {
+      chunks.push(para);
+    } else {
+      for (let i = 0; i < para.length; i += 450) {
+        const slice = para.slice(i, i + 500).trim();
+        if (slice.length > 15) chunks.push(slice);
+      }
+    }
+  });
+
+  return chunks.map((text, idx) => ({
+    chunk_id: `custom_chunk_${String(idx + 1).padStart(3, '0')}`,
+    domain: 'custom_doc',
+    text,
+    metadata: { section: `${docName} • Passage ${idx + 1}`, title: docName }
+  }));
+}
+
+function queryLocalCustomDoc(query, topK = 4) {
+  const stop = new Set(['what', 'is', 'the', 'a', 'an', 'of', 'in', 'to', 'for', 'and', 'or', 'on', 'at', 'by', 'with', 'how', 'does', 'do', 'are', 'was', 'were', 'who', 'when', 'where', 'why', 'which', 'about', 'from', 'this', 'that', 'it']);
+  const tokens = (query || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((t) => t.length > 2 && !stop.has(t));
+
+  if (localCustomChunks.length === 0) return null;
+
+  const scored = localCustomChunks.map((chunk) => {
+    const lower = chunk.text.toLowerCase();
+    let hits = 0;
+    tokens.forEach((tok) => {
+      if (lower.includes(tok)) hits += 1;
+    });
+    const overlap = tokens.length > 0 ? hits / tokens.length : 0;
+    const score = Math.min(0.97, +(overlap * 0.85 + (hits > 0 ? 0.12 : 0.04)).toFixed(2));
+    return { ...chunk, similarity_score: score, hits };
+  });
+
+  scored.sort((a, b) => b.similarity_score - a.similarity_score);
+  const top = scored.slice(0, topK);
+  const best = top[0];
+
+  if (!best || best.hits === 0 || best.similarity_score < 0.35) {
+    return {
+      isUnrelated: true,
+      answer:
+        'I could not find supporting evidence for this question in your uploaded document. The relevance grader abstained to prevent hallucination.',
+      chunks: []
+    };
+  }
+
+  const kept = top.filter((c) => c.hits > 0 && c.similarity_score >= 0.35).slice(0, 2);
+  const snippet = kept[0].text.length > 360 ? `${kept[0].text.slice(0, 360)}...` : kept[0].text;
+  return {
+    isUnrelated: false,
+    answer: `Based on your uploaded document (${kept[0].metadata.title}) [1]: ${snippet}`,
+    passage: kept[0].text,
+    section: kept[0].metadata.section,
+    score: kept[0].similarity_score,
+    chunks: kept
+  };
+}
 
 export async function checkBackendHealth() {
+  if (!HAS_LIVE_API) {
+    return { status: 'offline', error: 'Static demo mode' };
+  }
   try {
     const res = await fetch(`${BASE_URL}/api/health`, { method: 'GET' });
     if (!res.ok) throw new Error('Backend offline');
@@ -14,11 +99,13 @@ export async function checkBackendHealth() {
 }
 
 export async function fetchGraders() {
-  try {
-    const res = await fetch(`${BASE_URL}/api/graders`);
-    if (res.ok) return await res.json();
-  } catch {
-    // fallback
+  if (HAS_LIVE_API) {
+    try {
+      const res = await fetch(`${BASE_URL}/api/graders`);
+      if (res.ok) return await res.json();
+    } catch {
+      // fallback
+    }
   }
   return {
     strategies: [
@@ -478,65 +565,78 @@ export async function askDocQA(query, domain = 'report', strategy = 'llm', topK 
 }
 
 export async function uploadCustomDoc(docName, docText, domain = 'custom_doc') {
-  try {
-    const res = await fetch(`${BASE_URL}/api/doc-qa/upload`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        doc_name: docName,
-        doc_text: docText,
-        domain
-      })
-    });
-    if (res.ok) {
-      return await res.json();
+  if (HAS_LIVE_API) {
+    try {
+      const res = await fetch(`${BASE_URL}/api/doc-qa/upload`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          doc_name: docName,
+          doc_text: docText,
+          domain
+        })
+      });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch {
+      // Local fallback
     }
-  } catch {
-    // Local fallback
   }
 
-  const paragraphs = docText.split("\n\n").filter(p => p.trim().length > 20);
-  const chunkCount = Math.max(1, paragraphs.length);
+  localCustomChunks = chunkTextLocally(docName, docText);
+  const chunkCount = Math.max(1, localCustomChunks.length);
   return {
     status: "success",
     domain,
     doc_name: docName,
     chunks_indexed: chunkCount,
-    message: `Document '${docName}' indexed with ${chunkCount} chunks.`
+    message: `Document '${docName}' indexed in browser with ${chunkCount} chunks.`
   };
 }
 
 export async function uploadCustomDocFile(file, domain = 'custom_doc') {
-  try {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('domain', domain);
+  if (HAS_LIVE_API) {
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('domain', domain);
 
-    const res = await fetch(`${BASE_URL}/api/doc-qa/upload-file`, {
-      method: 'POST',
-      body: formData
-    });
-    if (res.ok) {
-      return await res.json();
+      const res = await fetch(`${BASE_URL}/api/doc-qa/upload-file`, {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch {
+      // Local fallback
     }
-  } catch {
-    // Local fallback
+  }
+
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (ext === 'pdf' || ext === 'docx') {
+    return {
+      status: 'error',
+      detail: `Binary .${ext.toUpperCase()} parsing requires the live FastAPI backend. In browser Demo Mode, please upload a .txt or .md file, or click "+ Paste raw text instead".`
+    };
   }
 
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = async (evt) => {
-      const text = typeof evt.target?.result === 'string' ? evt.target.result : 'Uploaded Document Content';
+      const text = typeof evt.target?.result === 'string' ? evt.target.result : '';
+      if (!text.trim()) {
+        resolve({ status: 'error', detail: 'The selected file is empty.' });
+        return;
+      }
       const fallbackRes = await uploadCustomDoc(file.name, text, domain);
       resolve(fallbackRes);
     };
     reader.onerror = () => {
       resolve({
-        status: "success",
-        domain,
-        doc_name: file.name,
-        chunks_indexed: 4,
-        message: `Indexed ${file.name}`
+        status: 'error',
+        detail: 'Could not read the selected file in browser.'
       });
     };
     reader.readAsText(file);
@@ -544,24 +644,27 @@ export async function uploadCustomDocFile(file, domain = 'custom_doc') {
 }
 
 export async function compareDocQA(query, domain = 'report', topK = 4) {
-  try {
-    const res = await fetch(`${BASE_URL}/api/doc-qa/compare`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query,
-        domain,
-        top_k: topK
-      })
-    });
-    if (res.ok) {
-      return await res.json();
+  if (HAS_LIVE_API) {
+    try {
+      const res = await fetch(`${BASE_URL}/api/doc-qa/compare`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query,
+          domain,
+          top_k: topK
+        })
+      });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch {
+      // Intelligent fallback below
     }
-  } catch {
-    // Intelligent fallback below
   }
 
-  const syn = synthesizeDocAnswer(query);
+  const customSyn = domain === 'custom_doc' ? queryLocalCustomDoc(query, topK) : null;
+  const syn = customSyn || synthesizeDocAnswer(query);
 
   const llmStrategy = {
     query,
@@ -733,17 +836,22 @@ export async function listWorkspaceDocuments(workspace = 'custom_doc') {
 }
 
 export async function uploadWorkspaceFile(file, workspace = 'custom_doc') {
-  try {
-    const form = new FormData();
-    form.append('file', file);
-    form.append('workspace', workspace);
-    const res = await fetch(`${BASE_URL}/api/workspaces/upload`, { method: 'POST', body: form });
-    if (res.ok) return await res.json();
-    const err = await res.json().catch(() => ({}));
-    return { status: 'error', detail: err.detail || `Upload failed (HTTP ${res.status})` };
-  } catch {
-    return await uploadCustomDocFile(file, workspace);
+  if (HAS_LIVE_API) {
+    try {
+      const form = new FormData();
+      form.append('file', file);
+      form.append('workspace', workspace);
+      const res = await fetch(`${BASE_URL}/api/workspaces/upload`, { method: 'POST', body: form });
+      if (res.ok) return await res.json();
+      if (res.status !== 404) {
+        const err = await res.json().catch(() => ({}));
+        return { status: 'error', detail: err.detail || `Upload failed (HTTP ${res.status})` };
+      }
+    } catch {
+      // fall through to browser-side indexing
+    }
   }
+  return await uploadCustomDocFile(file, workspace);
 }
 
 export async function deleteWorkspaceDocument(docId) {
