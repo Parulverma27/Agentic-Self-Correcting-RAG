@@ -132,30 +132,32 @@ export default function DashboardView({ onNavigate }) {
             <h3 className="card-heading">Empirical Comparison Matrix (Live Results)</h3>
           </div>
 
-          <table className="custom-table" id="recent-results-table">
-            <thead>
-              <tr>
-                <th>Strategy</th>
-                <th>Domain</th>
-                <th>Ans EM ↑</th>
-                <th>Grade F1 ↑</th>
-                <th>Latency ↓</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recentRows.map((row, index) => (
-                <tr key={index}>
-                  <td style={{ fontWeight: 500 }}>{row.strategy}</td>
-                  <td>
-                    <span className="badge-pill badge-domain">{row.domain}</span>
-                  </td>
-                  <td className="mono-num">{row.em.toFixed(1)}</td>
-                  <td className="mono-num">{row.f1.toFixed(1)}</td>
-                  <td className="mono-num" style={{ color: '#2563eb' }}>{row.latency}</td>
+          <div className="table-scroll-wrap">
+            <table className="custom-table" id="recent-results-table">
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>Domain</th>
+                  <th>Ans EM ↑</th>
+                  <th>Grade F1 ↑</th>
+                  <th>Latency ↓</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {recentRows.map((row, index) => (
+                  <tr key={index}>
+                    <td style={{ fontWeight: 500 }}>{row.strategy}</td>
+                    <td>
+                      <span className="badge-pill badge-domain">{row.domain}</span>
+                    </td>
+                    <td className="mono-num">{row.em.toFixed(1)}</td>
+                    <td className="mono-num">{row.f1.toFixed(1)}</td>
+                    <td className="mono-num" style={{ color: '#2563eb' }}>{row.latency}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div style={{ marginTop: '16px' }}>
             <button

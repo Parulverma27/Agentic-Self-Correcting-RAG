@@ -41,6 +41,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(getInitialTab);
   const [searchQuery, setSearchQuery] = useState('');
   const [notificationMsg, setNotificationMsg] = useState(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -94,8 +95,20 @@ export default function App() {
 
   return (
     <div className="app-layout">
+      {/* Mobile Sidebar Backdrop */}
+      <div
+        className={`sidebar-backdrop ${isSidebarOpen ? 'open' : ''}`}
+        onClick={() => setIsSidebarOpen(false)}
+        aria-hidden="true"
+      />
+
       {/* Sidebar Navigation */}
-      <Sidebar activeTab={activeTab} setActiveTab={handleTabChange} />
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={handleTabChange}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
 
       {/* Main Workspace */}
       <div className="main-wrapper">
@@ -103,6 +116,7 @@ export default function App() {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           onNotificationClick={handleNotificationClick}
+          onMenuClick={() => setIsSidebarOpen(true)}
         />
 
         {/* Floating notification toast if bell clicked */}

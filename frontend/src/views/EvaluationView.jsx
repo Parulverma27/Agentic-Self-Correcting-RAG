@@ -115,7 +115,7 @@ export default function EvaluationView({ onComplete }) {
             </div>
 
             {/* Grid of Inputs: Top-K and Max Retries */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '18px' }}>
+            <div className="grid-2" style={{ gap: '16px', marginBottom: '18px' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label">Top-k Retrieval</label>
                 <input

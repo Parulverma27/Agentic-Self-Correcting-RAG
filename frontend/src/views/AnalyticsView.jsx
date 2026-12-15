@@ -79,7 +79,7 @@ export default function AnalyticsView() {
       </div>
 
       {/* 3 Top Highlight Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '18px', marginBottom: '24px' }}>
+      <div className="grid-3" style={{ marginBottom: '24px' }}>
         {/* Card 1: Accuracy Leader */}
         <div className="card-panel" style={{ borderTop: '3px solid #10b981' }}>
           <div style={{ fontSize: '12px', fontWeight: 600, color: '#059669', marginBottom: '4px' }}>
@@ -155,7 +155,7 @@ export default function AnalyticsView() {
       )}
 
       {activeTab === 'Domain Analysis' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+        <div className="grid-2">
           <div className="card-panel">
             <h3 className="card-heading" style={{ marginBottom: '12px' }}>
               Domain 1: HotpotQA (General Multi-Hop Knowledge)

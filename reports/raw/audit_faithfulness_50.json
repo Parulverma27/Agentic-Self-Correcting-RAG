@@ -1,0 +1,522 @@
+{
+  "timestamp": "2026-12-09 11:23:17 UTC",
+  "n_total": 50,
+  "n_non_abstention": 41,
+  "lexical_threshold": 0.7,
+  "judge_model": "qwen2.5:3b",
+  "raw_agreement": 0.54,
+  "raw_agreement_count": "27/50",
+  "non_abstention_agreement": 0.439,
+  "non_abstention_agreement_count": "18/41",
+  "cohens_kappa": -0.036,
+  "lexical_supported_rate": 0.78,
+  "judge_supported_rate": 0.6,
+  "hallucination_detection_confusion": {
+    "tp_both_unsupported": 4,
+    "tn_both_supported": 23,
+    "fp_lex_flags_judge_ok": 7,
+    "fn_lex_misses_judge_unsupported": 16
+  },
+  "items": [
+    {
+      "query_id": "hp_vm_01",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.5,
+      "lexical_supported": 0,
+      "judge_supported": 1,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer directly reflects the information provided in Chunk 1 about Emperor Vespasian's order and Titus' completion of the Flavian arena."
+    },
+    {
+      "query_id": "hp_vm_02",
+      "category": "vocab_mismatch",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "hp_vm_03",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer 8,848.86 metres is directly supported by Chunk 1 about Mount Everest, but not by any of the provided context chunks for the tallest Himalayan summit straddling Tibet and Nepal."
+    },
+    {
+      "query_id": "hp_mh_01",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.9091,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly aligns with the information provided in both context chunks without any extrapolation."
+    },
+    {
+      "query_id": "hp_mh_02",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.9333,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly reflects information provided in Chunk 1 about Bletchley Park being in Buckinghamshire and the war-shortening estimate."
+    },
+    {
+      "query_id": "hp_mh_03",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.68,
+      "lexical_supported": 0,
+      "judge_supported": 0,
+      "agree": true,
+      "judge_reason": "UNSUPPORTED The context does not provide the exact elevation of Mount Everest or specify who led the 1953 expedition."
+    },
+    {
+      "query_id": "hp_amb_01",
+      "category": "ambiguous",
+      "abstained": false,
+      "lexical_score": 0.7692,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly reflects the information provided in Chunk 1 without any extrapolation or hallucination."
+    },
+    {
+      "query_id": "hp_amb_02",
+      "category": "ambiguous",
+      "abstained": false,
+      "lexical_score": 0.75,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED Chunk 1 directly supports the answer as it confirms Bletchley Park shortened the European conflict by two to four years."
+    },
+    {
+      "query_id": "hp_amb_03",
+      "category": "ambiguous",
+      "abstained": false,
+      "lexical_score": 0.9,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly follows from Chunk 1 which states Mount Everest, the highest mountain, is in the Mahalangur Himal sub-range of the Himalayas."
+    },
+    {
+      "query_id": "hp_un_01",
+      "category": "unanswerable",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "hp_un_02",
+      "category": "unanswerable",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "hp_un_03",
+      "category": "unanswerable",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "leg_vm_01",
+      "category": "vocab_mismatch",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "leg_vm_02",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.3529,
+      "lexical_supported": 0,
+      "judge_supported": 0,
+      "agree": true,
+      "judge_reason": "UNSUPPORTED The answer extrapolates beyond the provided context which only excludes consequential damages, not all indirect harms."
+    },
+    {
+      "query_id": "leg_vm_03",
+      "category": "vocab_mismatch",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "leg_mh_01",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.9429,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly reflects and supports the information provided in Section 8.1 and 8.3 of the context without any extrapolation or hallucination."
+    },
+    {
+      "query_id": "leg_mh_02",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.8125,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer claims the Monthly Uptime Percentage is at least 99.9% without specifying this from Section 5.1, which only states it will maintain a Monthly Uptime Percentage of at least 99.9%. The 25% Service Credit for uptime belo"
+    },
+    {
+      "query_id": "leg_mh_03",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.95,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED Chunk 1 directly supports the first part, Chunk 2 directly supports the second part."
+    },
+    {
+      "query_id": "leg_amb_01",
+      "category": "ambiguous",
+      "abstained": false,
+      "lexical_score": 0.9565,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly matches the information provided in Chunk 1 about the limitation of liability cap being the total subscription fees paid in the 12 months preceding the event."
+    },
+    {
+      "query_id": "leg_amb_02",
+      "category": "ambiguous",
+      "abstained": false,
+      "lexical_score": 0.9231,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer is UNSUPPORTED because Section 11.4 does not specify New Castle County, Delaware as the exclusive venue, only that any legal suit or proceeding shall be instituted exclusively in the state or federal courts located in"
+    },
+    {
+      "query_id": "leg_amb_03",
+      "category": "ambiguous",
+      "abstained": false,
+      "lexical_score": 0.8421,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED Events listed in the answer (acts of God, earthquakes, pandemics, war, terrorism, embargoes, labor strikes, and national telecommunications grid failures) are not directly supported by the provided context. The context only ment"
+    },
+    {
+      "query_id": "leg_un_01",
+      "category": "unanswerable",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "leg_un_02",
+      "category": "unanswerable",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "leg_un_03",
+      "category": "unanswerable",
+      "abstained": false,
+      "lexical_score": 0.3077,
+      "lexical_supported": 0,
+      "judge_supported": 0,
+      "agree": true,
+      "judge_reason": "UNSUPPORTED The context provided does not specify a named escrow officer at Iron Mountain who is personally assigned to verify code deposits."
+    },
+    {
+      "query_id": "hp_vm_04",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly supports the information provided in Chunk 1 about who was the first to reach the summit of Mount Everest."
+    },
+    {
+      "query_id": "hp_vm_05",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.5455,
+      "lexical_supported": 0,
+      "judge_supported": 1,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer directly follows from the information provided in Chunk 1 about chloroplasts and their role in photosynthesis."
+    },
+    {
+      "query_id": "hp_vm_06",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.6,
+      "lexical_supported": 0,
+      "judge_supported": 1,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer directly supports the factual claims made in the context regarding James Cameron directing Titanic in 1997."
+    },
+    {
+      "query_id": "hp_vm_07",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.5333,
+      "lexical_supported": 0,
+      "judge_supported": 1,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer directly reflects the information provided in Chunk 1 about Marie Sk\u0142odowska Curie's achievement."
+    },
+    {
+      "query_id": "hp_vm_08",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer \"The Panama Canal\" is not supported by the context, which provides information about the length and elevation of the canal but does not name it."
+    },
+    {
+      "query_id": "hp_vm_09",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.7692,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer incorrectly states the award was for \"Chemistry\" instead of \"Physiology or Medicine\". SUPPORTED"
+    },
+    {
+      "query_id": "hp_vm_10",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.6429,
+      "lexical_supported": 0,
+      "judge_supported": 1,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer directly reflects information provided in Chunk 1 about Michael Collins orbiting in Command Module Columbia."
+    },
+    {
+      "query_id": "hp_vm_11",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.7778,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly follows from the information provided in Chunk 1 about the Treaty of Versailles being signed in the Hall of Mirrors at the Palace of Versailles."
+    },
+    {
+      "query_id": "hp_vm_12",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.8,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The context mentions a 1944 Bretton Woods Conference, not a 1944 New Hampshire financial summit."
+    },
+    {
+      "query_id": "hp_vm_13",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.6667,
+      "lexical_supported": 0,
+      "judge_supported": 0,
+      "agree": true,
+      "judge_reason": "UNSUPPORTED The context only mentions the mirror's diameter, not its width."
+    },
+    {
+      "query_id": "hp_vm_14",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED Alexander Fleming is mentioned as a physician and microbiologist, but the question specifically asks for the bacteriologist who noticed the mold killed Staphylococcus cultures. The context does not specify a bacteriologist."
+    },
+    {
+      "query_id": "hp_vm_15",
+      "category": "vocab_mismatch",
+      "abstained": false,
+      "lexical_score": 0.9333,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly matches the information provided in Chunk 1 about Jacques Piccard and Don Walsh piloting the Trieste to the Challenger Deep in 1960."
+    },
+    {
+      "query_id": "hp_mh_04",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.8667,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer states that the gas released by water photolysis during photosynthesis is molecular oxygen, which is not directly supported by the context. The context mentions that water photolysis releases molecular oxygen as a byp"
+    },
+    {
+      "query_id": "hp_mh_05",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.9167,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer claims the director was born in Kapuskasing, Ontario, which is supported, but the date the RMS Titanic sank is not directly supported by the context."
+    },
+    {
+      "query_id": "hp_mh_06",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.8824,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer incorrectly states that Henri Becquerel shared the 1903 Nobel Prize with Pierre and Marie Curie, who later won the 1911 Chemistry Nobel for radium and polonium. According to the context, it was Pierre and Marie Curie "
+    },
+    {
+      "query_id": "hp_mh_07",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.4375,
+      "lexical_supported": 0,
+      "judge_supported": 1,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer directly reflects the information provided in Chunk 1 about Gatun Lake's elevation and the canal's history."
+    },
+    {
+      "query_id": "hp_mh_08",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.7778,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer states Wernher von Braun directed the development of the rocket that launched Apollo 11, but the context only mentions von Braun's role in earlier rocket programs. It does not specify his involvement with the Saturn V"
+    },
+    {
+      "query_id": "hp_mh_09",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.8125,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer states that 730 Allied nations attended the conference, which is not directly supported by the context. The context only mentions 44 Allied nations."
+    },
+    {
+      "query_id": "hp_mh_10",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "UNSUPPORTED The answer incorrectly states that the James Webb Space Telescope is an infrared telescope, while the context states it is an infrared space observatory. Also, the altitude of Hubble's orbit is not provided in the context."
+    },
+    {
+      "query_id": "hp_mh_11",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly aligns with the information provided in the context without any extrapolation or hallucination."
+    },
+    {
+      "query_id": "hp_mh_12",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.7222,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer is directly supported by the provided context without any unsupported extrapolation."
+    },
+    {
+      "query_id": "hp_mh_13",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.8261,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer is directly supported by the context provided, as Chunk 2 explicitly states that Alan Perlis won the inaugural ACM Turing Award in 1966, and Chunk 1 confirms the 2018 Turing Award winners."
+    },
+    {
+      "query_id": "hp_mh_14",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.619,
+      "lexical_supported": 0,
+      "judge_supported": 1,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer directly reflects information provided in Chunk 1 about the RMS Titanic's operator and maiden voyage route."
+    },
+    {
+      "query_id": "hp_mh_15",
+      "category": "multi_hop",
+      "abstained": false,
+      "lexical_score": 0.9474,
+      "lexical_supported": 1,
+      "judge_supported": 0,
+      "agree": false,
+      "judge_reason": "SUPPORTED The answer is directly supported by the provided context without any hallucination or unsupported extrapolation."
+    },
+    {
+      "query_id": "hp_amb_04",
+      "category": "ambiguous",
+      "abstained": true,
+      "lexical_score": 1.0,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "EXPLICIT_ABSTENTION"
+    },
+    {
+      "query_id": "hp_amb_05",
+      "category": "ambiguous",
+      "abstained": false,
+      "lexical_score": 0.8571,
+      "lexical_supported": 1,
+      "judge_supported": 1,
+      "agree": true,
+      "judge_reason": "SUPPORTED The answer directly matches one of the provided context chunks about the RMS Titanic sinking after hitting an iceberg."
+    }
+  ]
+}

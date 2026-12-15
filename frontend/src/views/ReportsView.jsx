@@ -106,7 +106,7 @@ ${statRows}
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '55% 45%', gap: '22px' }}>
+      <div className="grid-split-55-45">
         {/* Left Column: Download Card */}
         <div>
           <div className="card-panel" style={{ padding: '28px' }}>

@@ -258,7 +258,7 @@ export default function ResultsView() {
       </div>
 
       {/* 2 Charts Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px', marginBottom: '24px' }}>
+      <div className="grid-2" style={{ gap: '22px', marginBottom: '24px' }}>
         {/* Comparison Bar Chart */}
         <div className="card-panel" id="chart-panel-em">
           <div className="card-header-row" style={{ marginBottom: '12px' }}>
@@ -431,7 +431,7 @@ export default function ResultsView() {
           <h3 className="card-heading">Full Comparison Matrix (Strategy × Domain)</h3>
           <span className="pill-badge blue">N = {report?.total_gold_pairs || 120} Gold Query-Chunk Pairs</span>
         </div>
-        <div className="table-container">
+        <div className="table-container table-scroll-wrap">
           <table className="data-table">
             <thead>
               <tr>
@@ -494,7 +494,7 @@ export default function ResultsView() {
           <h3 className="card-heading">Statistical Significance Validation (Paired t-Test, Holm-Bonferroni & 2,000-Iter Bootstrap)</h3>
           <span className="pill-badge green">α = 0.05</span>
         </div>
-        <div className="table-container">
+        <div className="table-container table-scroll-wrap">
           <table className="data-table">
             <thead>
               <tr>

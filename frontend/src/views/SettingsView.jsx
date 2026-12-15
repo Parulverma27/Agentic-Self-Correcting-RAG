@@ -31,10 +31,10 @@ export default function SettingsView() {
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: '24px' }}>
+      <div className="grid-settings">
         {/* Settings Left Subnav */}
         <div className="card-panel" style={{ padding: '12px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
             {subNavs.map((item) => {
               const Icon = item.icon;
               const isActive = activeSubNav === item.id;

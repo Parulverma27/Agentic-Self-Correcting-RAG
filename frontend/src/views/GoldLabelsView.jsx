@@ -68,10 +68,10 @@ export default function GoldLabelsView() {
 
       <div className="card-panel">
         {/* Filter & Search Bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', gap: '16px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flex: 1 }}>
-            <div className="search-container" style={{ width: '280px' }}>
-              <Search size={16} color="#94a3b8" />
+        <div className="toolbar-wrap" style={{ justifyContent: 'space-between', marginBottom: '18px' }}>
+          <div className="toolbar-wrap" style={{ flex: 1, minWidth: 0 }}>
+            <div className="search-container" style={{ flex: '1 1 220px', maxWidth: '320px', width: '100%' }}>
+              <Search size={16} color="#94a3b8" style={{ flexShrink: 0 }} />
               <input
                 type="text"
                 className="search-input"
@@ -83,7 +83,7 @@ export default function GoldLabelsView() {
 
             <select
               className="form-control"
-              style={{ width: '160px', padding: '8px 12px', fontSize: '13px' }}
+              style={{ width: '160px', maxWidth: '100%', padding: '8px 12px', fontSize: '13px' }}
               value={domainFilter}
               onChange={(e) => setDomainFilter(e.target.value)}
             >
@@ -105,7 +105,8 @@ export default function GoldLabelsView() {
         </div>
 
         {/* Labels Table */}
-        <table className="custom-table" id="gold-labels-table">
+        <div className="table-scroll-wrap">
+          <table className="custom-table" id="gold-labels-table">
           <thead>
             <tr>
               <th style={{ width: '42%' }}>Query</th>
@@ -144,6 +145,7 @@ export default function GoldLabelsView() {
             ))}
           </tbody>
         </table>
+        </div>
 
         {/* Footer with Legend and Load More / Manage Labels */}
         <div
@@ -220,7 +222,7 @@ export default function GoldLabelsView() {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
+              <div className="grid-2" style={{ gap: '14px', marginBottom: '14px' }}>
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label">Chunk ID</label>
                   <input

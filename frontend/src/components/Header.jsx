@@ -1,20 +1,32 @@
 import React from 'react';
-import { Search, Bell, User } from 'lucide-react';
+import { Search, Bell, User, Menu } from 'lucide-react';
 
-export default function Header({ searchQuery, setSearchQuery, onNotificationClick }) {
+export default function Header({ searchQuery, setSearchQuery, onNotificationClick, onMenuClick }) {
   return (
     <header className="top-header">
-      {/* Global Search */}
-      <div className="search-container">
-        <Search size={17} color="#94a3b8" />
-        <input
-          id="global-search-input"
-          type="text"
-          className="search-input"
-          placeholder="Search anything..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+      <div className="header-left-group">
+        {onMenuClick && (
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={onMenuClick}
+            aria-label="Open navigation menu"
+          >
+            <Menu size={20} />
+          </button>
+        )}
+        {/* Global Search */}
+        <div className="search-container">
+          <Search size={17} color="#94a3b8" style={{ flexShrink: 0 }} />
+          <input
+            id="global-search-input"
+            type="text"
+            className="search-input"
+            placeholder="Search anything..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
       </div>
 
       {/* Header Actions */}

@@ -11,10 +11,11 @@ import {
   FileCheck,
   Settings,
   FlaskConical,
-  GraduationCap
+  GraduationCap,
+  X
 } from 'lucide-react';
 
-export default function Sidebar({ activeTab, setActiveTab }) {
+export default function Sidebar({ activeTab, setActiveTab, isOpen = false, onClose }) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'documents', label: 'Documents', icon: FileText },
@@ -29,7 +30,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
   ];
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
       <div>
         {/* Brand Logo Header */}
         <div className="sidebar-logo-area">
@@ -40,6 +41,16 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             <div className="logo-text-title">RAGLab</div>
             <div className="logo-text-subtitle">Comparative Analysis</div>
           </div>
+          {onClose && (
+            <button
+              type="button"
+              className="sidebar-close-btn"
+              onClick={onClose}
+              aria-label="Close navigation menu"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
 
         {/* Navigation List */}
@@ -52,7 +63,10 @@ export default function Sidebar({ activeTab, setActiveTab }) {
                 key={item.id}
                 id={`nav-${item.id}`}
                 className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  if (onClose) onClose();
+                }}
               >
                 <Icon size={17} strokeWidth={isActive ? 2.2 : 1.9} />
                 <span>{item.label}</span>

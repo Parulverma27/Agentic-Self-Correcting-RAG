@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import {
-  FileText,
   UploadCloud,
   Send,
   Sparkles,
   Box,
   Target,
   CheckCircle2,
-  XCircle,
   Clock,
   Zap,
   BarChart3,
@@ -23,7 +21,6 @@ import {
   AlertCircle
 } from 'lucide-react';
 import {
-  askDocQA,
   compareDocQA,
   uploadCustomDoc,
   uploadCustomDocFile
@@ -296,7 +293,6 @@ export default function DocQAView() {
   );
 
   const fastestStrategy = [...metrics].sort((a, b) => a.totalLatency - b.totalLatency)[0];
-  const slowestStrategy = [...metrics].sort((a, b) => b.totalLatency - a.totalLatency)[0];
   const crossSpeedupVsLlm = (
     metrics.find((m) => m.id === 'llm').totalLatency /
     Math.max(1, metrics.find((m) => m.id === 'cross_encoder').totalLatency)
@@ -361,8 +357,8 @@ export default function DocQAView() {
               <BookOpen size={24} strokeWidth={2.2} />
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', wordBreak: 'break-word' }}>
                   {activeDoc}
                 </h3>
                 <span className="badge-pill badge-relevant" style={{ fontSize: '11px', padding: '2px 8px' }}>
@@ -443,7 +439,7 @@ export default function DocQAView() {
 
       {/* Strategy Selection Area */}
       <div className="card-panel" style={{ padding: '18px 22px', marginBottom: '22px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
           <div>
             <span style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#0f172a' }}>
               Step 1: Select Relevance-Grading Strategy
@@ -457,7 +453,7 @@ export default function DocQAView() {
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px' }}>
+        <div className="grid-3" style={{ gap: '14px' }}>
           {/* Strategy A: LLM */}
           <button
             type="button"
@@ -566,7 +562,7 @@ export default function DocQAView() {
       </div>
 
       {/* Main Grid: Left Q&A, Right Retrieved Chunks */}
-      <div style={{ display: 'grid', gridTemplateColumns: '62% 38%', gap: '22px', marginBottom: '24px' }}>
+      <div className="grid-split-62-38" style={{ marginBottom: '24px' }}>
         {/* Left Column: Ask Console & Generated Answer */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Ask Input Console */}
@@ -580,12 +576,12 @@ export default function DocQAView() {
                 handleAsk(query, selectedStrategy);
               }}
             >
-              <div style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
+              <div className="responsive-input-row" style={{ marginBottom: '12px' }}>
                 <input
                   id="docqa-query-input"
                   type="text"
                   className="form-control"
-                  style={{ flex: 1, padding: '12px 16px', fontSize: '14px', borderRadius: '10px' }}
+                  style={{ flex: 1, minWidth: 0, padding: '12px 16px', fontSize: '14px', borderRadius: '10px' }}
                   placeholder={`Ask questions about ${activeDoc}...`}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -594,7 +590,7 @@ export default function DocQAView() {
                   id="btn-docqa-submit"
                   type="submit"
                   className="btn-primary"
-                  style={{ padding: '0 24px', borderRadius: '10px', background: '#2563eb', fontWeight: 600 }}
+                  style={{ padding: '12px 24px', borderRadius: '10px', background: '#2563eb', fontWeight: 600 }}
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -1008,7 +1004,7 @@ export default function DocQAView() {
         </div>
 
         {/* Analytical KPI Cards Below Graph */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px' }}>
+        <div className="stats-grid-4" style={{ gap: '14px', marginBottom: 0 }}>
           {/* Card 1: Selected Strategy Time */}
           <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#64748b', fontSize: '11.5px', marginBottom: '4px' }}>

@@ -8,3 +8,4 @@ sentence-transformers>=2.7.0
 faiss-cpu>=1.8.0
 pytest>=8.0.0
 anyio>=4.0.0
+datasets>=2.18.0

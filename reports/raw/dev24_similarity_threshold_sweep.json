@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-12-09 12:44:34 UTC",
+  "split": "dev",
+  "n": 24,
+  "config": {
+    "max_retries": 0,
+    "enable_rrf_rerank": false
+  },
+  "best_threshold": 0.65,
+  "best_dev_metrics": {
+    "threshold": 0.65,
+    "overall_correctness": 0.5833,
+    "answer_correctness": 0.4444,
+    "abstention_precision": 0.4615,
+    "abstention_recall": 1.0,
+    "abstention_f1": 0.6316
+  },
+  "sweep": [
+    {
+      "threshold": 0.35,
+      "overall_correctness": 0.4583,
+      "answer_correctness": 0.6111,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "abstention_f1": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "overall_correctness": 0.4583,
+      "answer_correctness": 0.6111,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "abstention_f1": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "overall_correctness": 0.4583,
+      "answer_correctness": 0.6111,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "abstention_f1": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "overall_correctness": 0.4583,
+      "answer_correctness": 0.5,
+      "abstention_precision": 0.5,
+      "abstention_recall": 0.3333,
+      "abstention_f1": 0.4
+    },
+    {
+      "threshold": 0.55,
+      "overall_correctness": 0.5,
+      "answer_correctness": 0.4444,
+      "abstention_precision": 0.4444,
+      "abstention_recall": 0.6667,
+      "abstention_f1": 0.5333
+    },
+    {
+      "threshold": 0.6,
+      "overall_correctness": 0.5417,
+      "answer_correctness": 0.4444,
+      "abstention_precision": 0.4167,
+      "abstention_recall": 0.8333,
+      "abstention_f1": 0.5556
+    },
+    {
+      "threshold": 0.65,
+      "overall_correctness": 0.5833,
+      "answer_correctness": 0.4444,
+      "abstention_precision": 0.4615,
+      "abstention_recall": 1.0,
+      "abstention_f1": 0.6316
+    },
+    {
+      "threshold": 0.7,
+      "overall_correctness": 0.375,
+      "answer_correctness": 0.1667,
+      "abstention_precision": 0.3333,
+      "abstention_recall": 1.0,
+      "abstention_f1": 0.5
+    },
+    {
+      "threshold": 0.75,
+      "overall_correctness": 0.3333,
+      "answer_correctness": 0.1111,
+      "abstention_precision": 0.3,
+      "abstention_recall": 1.0,
+      "abstention_f1": 0.4615
+    },
+    {
+      "threshold": 0.8,
+      "overall_correctness": 0.25,
+      "answer_correctness": 0.0,
+      "abstention_precision": 0.2609,
+      "abstention_recall": 1.0,
+      "abstention_f1": 0.4138
+    }
+  ]
+}

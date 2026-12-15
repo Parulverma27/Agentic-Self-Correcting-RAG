@@ -131,7 +131,8 @@ def apply_holm_bonferroni(
 ) -> List[StatisticalComparison]:
     """
     Applies Holm-Bonferroni step-down multiple-testing correction across a family of comparisons.
-    Updates p_value_holm and appends adjusted p-value note to interpretation.
+    Updates p_value_holm, sets statistically_significant based on p_value_holm < alpha,
+    and updates interpretation with the Holm-adjusted p-value.
     """
     m = len(comparisons)
     if m == 0:
@@ -143,5 +144,11 @@ def apply_holm_bonferroni(
         adj_p = min(1.0, comp.p_value * (m - rank))
         running_max = max(running_max, adj_p)
         comp.p_value_holm = round(running_max, 5)
-        comp.statistically_significant = bool(comp.p_value < alpha)
+        comp.statistically_significant = bool(comp.p_value_holm < alpha)
+        status_note = (
+            f"Holm-Bonferroni adjusted p_holm={comp.p_value_holm:.5f} "
+            f"({'<' if comp.statistically_significant else '>='} {alpha}; "
+            f"{'significant' if comp.statistically_significant else 'not significant'} after FWER correction)."
+        )
+        comp.interpretation = f"{comp.interpretation} {status_note}"
     return comparisons

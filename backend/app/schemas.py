@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 
 # Domain type definition
 DomainType = Literal["hotpotqa", "legal"]
-StrategyType = Literal["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade"]
+StrategyType = Literal["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade", "plain_rag", "crag_nli"]
 
 
 class DocumentChunk(BaseModel):
@@ -131,6 +131,9 @@ class StrategyMetrics(BaseModel):
     avg_generation_latency_ms: Optional[float] = None
     avg_total_latency_ms: float
     avg_llm_calls_per_query: float
+
+    # 95% Bootstrap Confidence Intervals [lower, upper] for every reported metric
+    metric_ci_95: Dict[str, List[float]] = Field(default_factory=dict)
 
 
 class StatisticalComparison(BaseModel):
