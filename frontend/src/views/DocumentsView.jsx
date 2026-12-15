@@ -88,9 +88,9 @@ export default function DocumentsView({ onNavigateToDataset }) {
       </div>
 
       {/* Main Grid: Left Upload & Table, Right Dataset Info */}
-      <div style={{ display: 'grid', gridTemplateColumns: '66% 34%', gap: '22px' }}>
+      <div className="grid-split-66-34">
         {/* Left Column */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           {/* Upload Dropzone */}
           <div
             className="upload-dropzone"
@@ -124,66 +124,68 @@ export default function DocumentsView({ onNavigateToDataset }) {
               <h3 className="card-heading">Uploaded Documents</h3>
             </div>
 
-            <table className="custom-table" id="uploaded-docs-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Size</th>
-                  <th>Domain</th>
-                  <th>Uploaded</th>
-                  <th style={{ textAlign: 'right' }}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {documents.map((doc) => (
-                  <tr key={doc.id}>
-                    <td>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <FileText size={16} color="#64748b" />
-                        <span style={{ fontWeight: 600, color: '#1e293b' }}>{doc.name}</span>
-                      </div>
-                    </td>
-                    <td className="mono-num" style={{ color: '#64748b' }}>{doc.size}</td>
-                    <td>
-                      <span className="badge-pill badge-domain">{doc.domain}</span>
-                    </td>
-                    <td style={{ color: '#64748b', fontSize: '12.5px' }}>{doc.date}</td>
-                    <td style={{ textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', gap: '6px' }}>
-                        <button
-                          title="Preview document"
-                          style={{
-                            background: '#f1f5f9',
-                            border: 'none',
-                            borderRadius: '6px',
-                            padding: '6px',
-                            cursor: 'pointer',
-                            color: '#475569'
-                          }}
-                          onClick={() => setPreviewDoc(doc)}
-                        >
-                          <Eye size={14} />
-                        </button>
-                        <button
-                          title="Delete"
-                          style={{
-                            background: '#fee2e2',
-                            border: 'none',
-                            borderRadius: '6px',
-                            padding: '6px',
-                            cursor: 'pointer',
-                            color: '#b91c1c'
-                          }}
-                          onClick={() => handleDelete(doc.id)}
-                        >
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
-                    </td>
+            <div className="table-scroll-wrap">
+              <table className="custom-table" id="uploaded-docs-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Domain</th>
+                    <th>Uploaded</th>
+                    <th style={{ textAlign: 'right' }}>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {documents.map((doc) => (
+                    <tr key={doc.id}>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <FileText size={16} color="#64748b" />
+                          <span style={{ fontWeight: 600, color: '#1e293b' }}>{doc.name}</span>
+                        </div>
+                      </td>
+                      <td className="mono-num" style={{ color: '#64748b' }}>{doc.size}</td>
+                      <td>
+                        <span className="badge-pill badge-domain">{doc.domain}</span>
+                      </td>
+                      <td style={{ color: '#64748b', fontSize: '12.5px' }}>{doc.date}</td>
+                      <td style={{ textAlign: 'right' }}>
+                        <div style={{ display: 'inline-flex', gap: '6px' }}>
+                          <button
+                            title="Preview document"
+                            style={{
+                              background: '#f1f5f9',
+                              border: 'none',
+                              borderRadius: '6px',
+                              padding: '6px',
+                              cursor: 'pointer',
+                              color: '#475569'
+                            }}
+                            onClick={() => setPreviewDoc(doc)}
+                          >
+                            <Eye size={14} />
+                          </button>
+                          <button
+                            title="Delete"
+                            style={{
+                              background: '#fee2e2',
+                              border: 'none',
+                              borderRadius: '6px',
+                              padding: '6px',
+                              cursor: 'pointer',
+                              color: '#b91c1c'
+                            }}
+                            onClick={() => handleDelete(doc.id)}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
             <div style={{ marginTop: '16px', fontSize: '12px', color: '#94a3b8' }}>
               Showing 1-{documents.length} of {documents.length} documents

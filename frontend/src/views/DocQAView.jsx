@@ -183,8 +183,8 @@ export default function DocQAView() {
               <BookOpen size={24} strokeWidth={2.2} />
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', wordBreak: 'break-word' }}>
                   {activeDoc}
                 </h3>
                 <span className="badge-pill badge-relevant" style={{ fontSize: '11px', padding: '2px 8px' }}>
@@ -259,12 +259,12 @@ export default function DocQAView() {
       </div>
 
       {/* Main Grid: Left Q&A and Strategy, Right Pipeline Trace */}
-      <div style={{ display: 'grid', gridTemplateColumns: '62% 38%', gap: '22px' }}>
+      <div className="grid-split-62-38">
         {/* Left Column: Ask Question & Grounded Answer */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', minWidth: 0 }}>
           {/* Strategy Selector Toggle */}
           <div className="card-panel" style={{ padding: '16px 20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
               <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#64748b' }}>
                 Select Relevance Grading Grader
               </span>
@@ -273,7 +273,7 @@ export default function DocQAView() {
               </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+            <div className="grid-3" style={{ gap: '10px' }}>
               {/* Option A: LLM */}
               <button
                 type="button"
@@ -347,12 +347,12 @@ export default function DocQAView() {
                 handleAsk(query);
               }}
             >
-              <div style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
+              <div className="responsive-input-row" style={{ marginBottom: '12px' }}>
                 <input
                   id="docqa-query-input"
                   type="text"
                   className="form-control"
-                  style={{ flex: 1, padding: '12px 16px', fontSize: '14px', borderRadius: '10px' }}
+                  style={{ flex: 1, minWidth: 0, padding: '12px 16px', fontSize: '14px', borderRadius: '10px' }}
                   placeholder="Ask a question about the uploaded document..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -361,7 +361,7 @@ export default function DocQAView() {
                   id="btn-docqa-submit"
                   type="submit"
                   className="btn-primary"
-                  style={{ padding: '0 22px', borderRadius: '10px' }}
+                  style={{ padding: '12px 22px', borderRadius: '10px' }}
                   disabled={isLoading}
                 >
                   {isLoading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}

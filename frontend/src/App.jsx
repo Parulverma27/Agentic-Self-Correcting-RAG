@@ -18,6 +18,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
   const [notificationMsg, setNotificationMsg] = useState(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const handleNotificationClick = () => {
     setNotificationMsg('All 3 relevance-grading models initialized and benchmark ready.');
@@ -53,8 +54,20 @@ export default function App() {
 
   return (
     <div className="app-layout">
+      {/* Mobile Sidebar Backdrop */}
+      <div
+        className={`sidebar-backdrop ${isSidebarOpen ? 'open' : ''}`}
+        onClick={() => setIsSidebarOpen(false)}
+        aria-hidden="true"
+      />
+
       {/* Sidebar Navigation */}
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
 
       {/* Main Workspace */}
       <div className="main-wrapper">
@@ -62,6 +75,7 @@ export default function App() {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           onNotificationClick={handleNotificationClick}
+          onMenuClick={() => setIsSidebarOpen(true)}
         />
 
         {/* Floating notification toast if bell clicked */}

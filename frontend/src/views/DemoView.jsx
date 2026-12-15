@@ -52,7 +52,7 @@ export default function DemoView() {
             e.preventDefault();
             handleExecuteQuery(query, domain);
           }}
-          style={{ display: 'flex', gap: '10px' }}
+          className="responsive-input-row"
         >
           <select
             id="demo-domain-select"
@@ -68,7 +68,7 @@ export default function DemoView() {
             id="demo-query-input"
             type="text"
             className="form-control"
-            style={{ flex: 1, padding: '12px 18px', fontSize: '14px' }}
+            style={{ flex: 1, minWidth: 0, padding: '12px 18px', fontSize: '14px' }}
             placeholder="Ask a question..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -77,7 +77,7 @@ export default function DemoView() {
             id="btn-send-demo-query"
             type="submit"
             className="btn-primary"
-            style={{ padding: '0 22px', borderRadius: '10px' }}
+            style={{ padding: '12px 22px', borderRadius: '10px' }}
             disabled={isLoading}
           >
             {isLoading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
@@ -125,7 +125,7 @@ export default function DemoView() {
       </div>
 
       {/* 3 Side-by-side Strategy Columns */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '18px', marginBottom: '22px' }}>
+      <div className="grid-3" style={{ marginBottom: '22px' }}>
         {/* Strategy 1: LLM-prompt Judge */}
         <div
           className="card-panel"
