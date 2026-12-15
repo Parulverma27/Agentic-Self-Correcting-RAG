@@ -1,0 +1,160 @@
+"""
+Pluggable Async LLM Client for RAGLab.
+Supports:
+  1. Local Ollama (`LLM_PROVIDER=ollama`, `/api/generate`)
+  2. Any OpenAI-compatible Chat Completions API (`LLM_PROVIDER=openai_compatible`,
+     e.g., Groq free tier, Gemini OpenAI endpoint, OpenRouter, Together, vLLM)
+Provides both non-streaming `complete()` and async token generator `stream_tokens()`.
+"""
+import json
+from typing import AsyncGenerator, Optional, Tuple
+import httpx
+
+from app.config import settings
+from app.utils import logger
+
+
+def active_provider_info() -> dict:
+    if settings.LLM_PROVIDER == "openai_compatible" and settings.LLM_API_KEY:
+        return {
+            "provider": "openai_compatible",
+            "model": settings.LLM_MODEL,
+            "api_base": settings.LLM_API_BASE,
+            "configured": True,
+        }
+    return {
+        "provider": "ollama",
+        "model": settings.OLLAMA_GEN_MODEL,
+        "api_base": settings.OLLAMA_BASE_URL,
+        "configured": True,
+    }
+
+
+def _build_openai_request(prompt: str, max_tokens: int, stream: bool) -> Tuple[str, dict, dict]:
+    url = f"{settings.LLM_API_BASE.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {settings.LLM_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    body = {
+        "model": settings.LLM_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.0,
+        "max_tokens": max_tokens,
+        "stream": stream,
+    }
+    return url, headers, body
+
+
+def _build_ollama_request(prompt: str, model: str, max_tokens: int, stream: bool) -> Tuple[str, dict, dict]:
+    url = f"{settings.OLLAMA_BASE_URL.rstrip('/')}/api/generate"
+    headers = {"Content-Type": "application/json"}
+    body = {
+        "model": model,
+        "prompt": prompt,
+        "stream": stream,
+        "keep_alive": "15m",
+        "options": {
+            "temperature": 0.0,
+            "num_predict": max_tokens,
+            "num_ctx": settings.OLLAMA_NUM_CTX,
+        },
+    }
+    return url, headers, body
+
+
+async def complete_prompt(
+    prompt: str,
+    max_tokens: Optional[int] = None,
+    model_override: Optional[str] = None,
+) -> Optional[str]:
+    """Executes a single non-streaming LLM completion against the active provider."""
+    max_tok = max_tokens or settings.OLLAMA_GEN_MAX_TOKENS
+    timeout = httpx.Timeout(
+        connect=settings.OLLAMA_CONNECT_TIMEOUT,
+        read=settings.OLLAMA_READ_TIMEOUT,
+        write=5.0,
+        pool=settings.OLLAMA_CONNECT_TIMEOUT,
+    )
+
+    use_openai = settings.LLM_PROVIDER == "openai_compatible" and bool(settings.LLM_API_KEY)
+    if use_openai:
+        url, headers, body = _build_openai_request(prompt, max_tok, stream=False)
+    else:
+        url, headers, body = _build_ollama_request(
+            prompt, model_override or settings.OLLAMA_GEN_MODEL, max_tok, stream=False
+        )
+
+    try:
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            resp = await client.post(url, headers=headers, json=body)
+            if resp.status_code != 200:
+                logger.warning("LLM provider (%s) returned HTTP %s", settings.LLM_PROVIDER, resp.status_code)
+                return None
+            data = resp.json()
+            if use_openai:
+                choices = data.get("choices") or []
+                if choices:
+                    return (choices[0].get("message", {}).get("content") or "").strip()
+                return None
+            return (data.get("response") or "").strip()
+    except httpx.HTTPError as exc:
+        logger.warning("LLM provider (%s) request failed: %s", settings.LLM_PROVIDER, exc)
+        return None
+
+
+async def stream_prompt_tokens(
+    prompt: str,
+    max_tokens: Optional[int] = None,
+    model_override: Optional[str] = None,
+) -> AsyncGenerator[str, None]:
+    """Streams generated text deltas from Ollama or an OpenAI-compatible API."""
+    max_tok = max_tokens or settings.OLLAMA_GEN_MAX_TOKENS
+    timeout = httpx.Timeout(
+        connect=settings.OLLAMA_CONNECT_TIMEOUT,
+        read=settings.OLLAMA_READ_TIMEOUT,
+        write=5.0,
+        pool=settings.OLLAMA_CONNECT_TIMEOUT,
+    )
+
+    use_openai = settings.LLM_PROVIDER == "openai_compatible" and bool(settings.LLM_API_KEY)
+    if use_openai:
+        url, headers, body = _build_openai_request(prompt, max_tok, stream=True)
+    else:
+        url, headers, body = _build_ollama_request(
+            prompt, model_override or settings.OLLAMA_GEN_MODEL, max_tok, stream=True
+        )
+
+    try:
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            async with client.stream("POST", url, headers=headers, json=body) as resp:
+                if resp.status_code != 200:
+                    return
+                async for line in resp.aiter_lines():
+                    if not line:
+                        continue
+                    if use_openai:
+                        if not line.startswith("data:"):
+                            continue
+                        payload = line[5:].strip()
+                        if payload == "[DONE]":
+                            break
+                        try:
+                            chunk = json.loads(payload)
+                            delta = (chunk.get("choices") or [{}])[0].get("delta", {}).get("content")
+                            if delta:
+                                yield delta
+                        except json.JSONDecodeError:
+                            continue
+                    else:
+                        try:
+                            chunk = json.loads(line)
+                            tok = chunk.get("response")
+                            if tok:
+                                yield tok
+                            if chunk.get("done"):
+                                break
+                        except json.JSONDecodeError:
+                            continue
+    except httpx.HTTPError as exc:
+        logger.warning("LLM stream (%s) failed: %s", settings.LLM_PROVIDER, exc)

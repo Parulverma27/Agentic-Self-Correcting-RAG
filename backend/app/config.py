@@ -42,6 +42,12 @@ class Settings(BaseModel):
     FAITHFULNESS_MIN_SCORE: float = float(os.getenv("FAITHFULNESS_MIN_SCORE", "0.70"))
     RETRY_SCORE_MARGIN: float = float(os.getenv("RETRY_SCORE_MARGIN", "0.15"))
 
+    # Pluggable LLM Provider (local Ollama or any OpenAI-compatible API: Groq, Gemini, OpenRouter)
+    LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "ollama")  # "ollama" | "openai_compatible"
+    LLM_API_BASE: str = os.getenv("LLM_API_BASE", "https://api.groq.com/openai/v1")
+    LLM_API_KEY: str = os.getenv("LLM_API_KEY", "")
+    LLM_MODEL: str = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+
     # Local Models & Ollama Timeouts (env-driven)
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     OLLAMA_LLM_MODEL: str = os.getenv("OLLAMA_LLM_MODEL", "qwen2.5:3b")

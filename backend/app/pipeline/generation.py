@@ -412,9 +412,10 @@ class ResponseGenerator:
             )
             return fallback, 0, 0.0
 
-        live_flag = settings.USE_LIVE_OLLAMA_GENERATION if use_live_ollama is None else use_live_ollama
+        cloud_active = settings.LLM_PROVIDER == "openai_compatible" and bool(settings.LLM_API_KEY)
+        live_flag = (settings.USE_LIVE_OLLAMA_GENERATION or cloud_active) if use_live_ollama is None else use_live_ollama
         t0 = time.perf_counter()
-        gen_model = settings.OLLAMA_GEN_MODEL or self.model
+        gen_model = settings.LLM_MODEL if cloud_active else (settings.OLLAMA_GEN_MODEL or self.model)
         prompt_style = settings.GENERATION_PROMPT_STYLE
         chunk_ids = [c.chunk_id for c in relevant_chunks]
         cache = _load_gen_cache()
@@ -425,6 +426,7 @@ class ResponseGenerator:
             return str(entry["answer"]), 1, float(entry.get("latency_ms", 0.0))
 
         if live_flag:
+            from app.pipeline.llm_client import complete_prompt
             prompt = build_grounded_prompt(
                 query=query,
                 relevant_chunks=relevant_chunks,
@@ -432,39 +434,12 @@ class ResponseGenerator:
                 style=prompt_style,
                 max_context_chars=settings.GENERATION_MAX_CONTEXT_CHARS,
             )
-            try:
-                timeout = httpx.Timeout(
-                    connect=settings.OLLAMA_CONNECT_TIMEOUT,
-                    read=settings.OLLAMA_READ_TIMEOUT,
-                    write=5.0,
-                    pool=settings.OLLAMA_CONNECT_TIMEOUT
-                )
-                async with httpx.AsyncClient(timeout=timeout) as client:
-                    resp = await client.post(
-                        self.ollama_url,
-                        json={
-                            "model": gen_model,
-                            "prompt": prompt,
-                            "stream": False,
-                            "keep_alive": "15m",
-                            "options": {
-                                "temperature": 0.0,
-                                "num_predict": settings.OLLAMA_GEN_MAX_TOKENS,
-                                "num_ctx": settings.OLLAMA_NUM_CTX
-                            }
-                        }
-                    )
-                    if resp.status_code == 200:
-                        ans = resp.json().get("response", "").strip()
-                        elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
-                        if ans:
-                            cache[key] = {"answer": ans, "latency_ms": elapsed}
-                            save_gen_cache()
-                            return ans, 1, elapsed
-                    else:
-                        logger.warning("Ollama generation returned HTTP %s", resp.status_code)
-            except httpx.HTTPError as exc:
-                logger.warning("Ollama generation HTTP request failed (%s); falling back to extractive synthesis", exc)
+            ans = await complete_prompt(prompt, max_tokens=settings.OLLAMA_GEN_MAX_TOKENS, model_override=gen_model)
+            elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
+            if ans:
+                cache[key] = {"answer": ans, "latency_ms": elapsed}
+                save_gen_cache()
+                return ans, 1, elapsed
 
         # Deterministic extractive synthesis: 0 LLM calls
         final_text = self._extractive_synthesis(query, relevant_chunks)
