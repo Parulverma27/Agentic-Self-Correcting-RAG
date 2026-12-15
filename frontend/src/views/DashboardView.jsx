@@ -11,40 +11,81 @@ import {
   Search,
   ShieldCheck,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  XCircle,
+  FlaskConical
 } from 'lucide-react';
 import { initialStats, auditedDefaultResults } from '../data/mockData';
 
 const PIPELINE_STEPS = [
   {
     num: '01',
-    title: 'Retrieve Top-k Chunks',
-    desc: 'FAISS dense search (all-MiniLM-L6-v2) pulls candidate passages from HotpotQA or Legal corpora.',
+    title: 'Search Your Documents',
+    desc: 'Your question is matched against uploaded files or benchmark datasets using FAISS vector search to pull the top candidate paragraphs.',
     icon: Search,
     color: '#2563eb',
     bg: '#eff6ff'
   },
   {
     num: '02',
-    title: 'Grade Relevance',
-    desc: 'A pluggable grader (Cross-Encoder, Hybrid Cascade, Cosine, LLM, or CRAG-NLI) scores each chunk.',
+    title: 'Check Each Paragraph',
+    desc: 'A pluggable relevance grader (Cross-Encoder, Cosine Cutoff, LLM Judge, Cascade, or CRAG-NLI) scores whether each paragraph actually answers the question.',
     icon: SlidersHorizontal,
     color: '#7c3aed',
     bg: '#f3e8ff'
   },
   {
     num: '03',
-    title: 'Abstain or Proceed',
-    desc: 'If no chunk passes grading, safely abstain to prevent hallucination instead of guessing.',
+    title: 'Keep Proof or Abstain',
+    desc: 'Irrelevant paragraphs are dropped. If no solid evidence remains, the system refuses to guess (abstains) instead of inventing an answer.',
     icon: ShieldCheck,
     color: '#059669',
     bg: '#ecfdf5'
   },
   {
     num: '04',
-    title: 'Grounded Generation',
-    desc: 'Generate a cited answer from accepted chunks only, with DeBERTa-v3 NLI faithfulness checks.',
+    title: 'Generate Cited Answer',
+    desc: 'An answer is written strictly from the verified passages with [1], [2] source citations and checked for faithfulness via DeBERTa-v3 NLI.',
     icon: CheckCircle2,
+    color: '#d97706',
+    bg: '#fffbeb'
+  }
+];
+
+const APP_TOUR = [
+  {
+    tab: 'playground',
+    title: 'Live Playground',
+    desc: 'Upload your own PDF, DOCX, or TXT file (or pick a built-in dataset), ask a question, and compare grader answers and speed side by side.',
+    cta: 'Open Playground',
+    icon: Play,
+    color: '#2563eb',
+    bg: '#eff6ff'
+  },
+  {
+    tab: 'strategies',
+    title: '6 Grading Strategies',
+    desc: 'Understand how each relevance grader works — from sub-millisecond cosine cutoffs to Cross-Encoders, Hybrid Cascade, and LLM judges.',
+    cta: 'Explore Strategies',
+    icon: SlidersHorizontal,
+    color: '#7c3aed',
+    bg: '#f3e8ff'
+  },
+  {
+    tab: 'benchmarks',
+    title: 'Benchmarks & Audit',
+    desc: 'Inspect our leakage-free accuracy tables, McNemar statistical significance tests, retry rescue audit, and gold relevance dataset.',
+    cta: 'View Benchmarks',
+    icon: BarChart3,
+    color: '#059669',
+    bg: '#ecfdf5'
+  },
+  {
+    tab: 'evaluation',
+    title: 'Run Live Evaluation',
+    desc: 'Trigger a fresh end-to-end benchmark run against the FastAPI backend across HotpotQA and Legal Contract corpora.',
+    cta: 'Run Evaluation',
+    icon: FlaskConical,
     color: '#d97706',
     bg: '#fffbeb'
   }
@@ -53,7 +94,7 @@ const PIPELINE_STEPS = [
 export default function DashboardView({ onNavigate }) {
   return (
     <div className="dashboard-view">
-      {/* Hero Banner */}
+      {/* Section 1: Plain-English Hero Banner */}
       <div className="hero-banner">
         <div className="hero-left" style={{ maxWidth: '100%' }}>
           <span
@@ -64,23 +105,24 @@ export default function DashboardView({ onNavigate }) {
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
               color: '#4338ca',
-              background: 'rgba(255,255,255,0.75)',
+              background: 'rgba(255,255,255,0.82)',
               border: '1px solid #c7d2fe',
-              padding: '4px 10px',
+              padding: '4px 12px',
               borderRadius: '9999px',
               marginBottom: '12px'
             }}
           >
-            Empirical Corrective RAG Benchmark • 100% Local & Reproducible
+            Document Q&amp;A &amp; Corrective RAG Benchmark
           </span>
           <h1 className="hero-title">
-            Which Relevance Grader Actually Works in Corrective RAG?
+            Stop AI Hallucinations Before Answer Generation
           </h1>
-          <p className="hero-desc" style={{ maxWidth: '720px' }}>
-            Standard RAG trusts retrieval blindly. RAGLab isolates the relevance-grading layer across{' '}
-            <strong>6 interchangeable strategies</strong>, audits whether iterative retries actually rescue
-            failures, and validates faithfulness with pretrained DeBERTa NLI — backed by paired McNemar
-            tests and 95% bootstrap confidence intervals.
+          <p className="hero-desc" style={{ maxWidth: '760px' }}>
+            <strong>RAGLab</strong> is a verifiable Document Q&amp;A workbench and research benchmark for{' '}
+            <strong>Corrective RAG</strong> — an AI pipeline that checks whether retrieved passages actually
+            answer your question <em>before</em> generating a response. Upload any PDF, DOCX, or TXT file to
+            test <strong>6 relevance-grading methods</strong> side by side, or explore our statistically
+            audited study across <strong>HotpotQA</strong> and <strong>Legal Contracts</strong>.
           </p>
           <div className="toolbar-wrap">
             <button
@@ -90,7 +132,7 @@ export default function DashboardView({ onNavigate }) {
               onClick={() => onNavigate('playground')}
             >
               <Play size={16} />
-              <span>Open Live Playground</span>
+              <span>Try Live Playground</span>
             </button>
             <button
               type="button"
@@ -103,19 +145,84 @@ export default function DashboardView({ onNavigate }) {
               onClick={() => onNavigate('benchmarks')}
             >
               <BarChart3 size={16} />
-              <span>View Audited Benchmarks</span>
+              <span>Explore Benchmark Results</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* 4-Step How It Works Strip */}
+      {/* Section 2: Problem vs. Solution (Concrete Side-by-Side Example) */}
+      <div className="card-panel" style={{ marginBottom: '24px' }}>
+        <div style={{ marginBottom: '16px' }}>
+          <h3 className="card-heading">Why Does This Project Matter? (Standard RAG vs. Corrective RAG)</h3>
+          <p style={{ fontSize: '13px', color: '#64748b', marginTop: '3px' }}>
+            Standard RAG systems blindly trust whatever search returns. Adding a relevance-grading gate stops wrong answers before the AI starts writing.
+          </p>
+        </div>
+
+        <div className="grid-2" style={{ gap: '16px' }}>
+          {/* Standard RAG Problem */}
+          <div
+            style={{
+              background: '#fef2f2',
+              border: '1px solid #fecaca',
+              borderRadius: '12px',
+              padding: '18px'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#991b1b', fontWeight: 700, fontSize: '14px', marginBottom: '10px' }}>
+              <XCircle size={18} />
+              <span>Standard RAG (The Problem)</span>
+            </div>
+            <div style={{ fontSize: '12.5px', color: '#7f1d1d', display: 'flex', flexDirection: 'column', gap: '8px', lineHeight: 1.55 }}>
+              <div>
+                <strong>User asks:</strong> &ldquo;What is the refund policy for annual enterprise plans?&rdquo;{' '}
+                <em>(not mentioned in the uploaded contract)</em>
+              </div>
+              <div>
+                <strong>What happens:</strong> Vector search still returns a loosely related billing paragraph and hands it straight to the LLM.
+              </div>
+              <div style={{ background: 'rgba(255,255,255,0.75)', border: '1px solid #fca5a5', borderRadius: '8px', padding: '10px 12px', color: '#991b1b' }}>
+                <strong>Result:</strong> The AI confidently invents a fake 30-day refund policy (<strong>Hallucination</strong>).
+              </div>
+            </div>
+          </div>
+
+          {/* Corrective RAG Solution */}
+          <div
+            style={{
+              background: '#ecfdf5',
+              border: '1px solid #a7f3d0',
+              borderRadius: '12px',
+              padding: '18px'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#065f46', fontWeight: 700, fontSize: '14px', marginBottom: '10px' }}>
+              <CheckCircle2 size={18} />
+              <span>Corrective RAG — RAGLab (Our Solution)</span>
+            </div>
+            <div style={{ fontSize: '12.5px', color: '#064e3b', display: 'flex', flexDirection: 'column', gap: '8px', lineHeight: 1.55 }}>
+              <div>
+                <strong>Same question:</strong> &ldquo;What is the refund policy for annual enterprise plans?&rdquo;
+              </div>
+              <div>
+                <strong>Step 2 Grader checks the passage:</strong> Our Cross-Encoder scores the billing chunk <strong>0.14 (Irrelevant)</strong> and filters it out.
+              </div>
+              <div style={{ background: 'rgba(255,255,255,0.8)', border: '1px solid #6ee7b7', borderRadius: '8px', padding: '10px 12px', color: '#065f46' }}>
+                <strong>Result:</strong> RAGLab safely <strong>abstains</strong> instead of guessing — or returns a <strong>[1] cited answer</strong> when verified proof exists.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Section 3: 4-Step How It Works Strip */}
       <div className="card-panel" style={{ marginBottom: '24px' }}>
         <div className="card-header-row" style={{ marginBottom: '14px' }}>
           <div>
             <h3 className="card-heading">How Corrective RAG Works (4-Step Pipeline)</h3>
             <p style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
-              Every strategy shares the exact same retriever and generator — only Step 2 changes.
+              Every strategy uses the exact same retriever and generator — only Step 2 (the relevance grader) changes so comparisons are fair.
             </p>
           </div>
           <button
@@ -179,14 +286,72 @@ export default function DashboardView({ onNavigate }) {
         </div>
       </div>
 
-      {/* 4 Audited KPI Cards */}
+      {/* Section 4: What You Can Do in RAGLab (4 Interactive Guide Cards) */}
+      <div style={{ marginBottom: '24px' }}>
+        <div style={{ marginBottom: '12px' }}>
+          <h3 className="card-heading">What You Can Do in RAGLab</h3>
+          <p style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
+            Click any workspace below to test your own documents or inspect the research data.
+          </p>
+        </div>
+        <div className="stats-grid-4" style={{ marginBottom: 0 }}>
+          {APP_TOUR.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.tab}
+                type="button"
+                className="overview-guide-card"
+                onClick={() => onNavigate(item.tab)}
+              >
+                <div>
+                  <div
+                    style={{
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      background: item.bg,
+                      color: item.color,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginBottom: '12px'
+                    }}
+                  >
+                    <Icon size={19} />
+                  </div>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>
+                    {item.title}
+                  </div>
+                  <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.55 }}>{item.desc}</p>
+                </div>
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    color: item.color
+                  }}
+                >
+                  <span>{item.cta}</span>
+                  <ArrowRight size={14} />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Section 5: 4 Audited KPI Cards */}
       <div className="stats-grid-4">
         <div className="stat-card" id="stat-card-domains">
           <div className="stat-icon-wrapper" style={{ backgroundColor: '#f3e8ff', color: '#7c3aed' }}>
             <Layers size={22} strokeWidth={2.2} />
           </div>
           <div className="stat-info">
-            <span className="stat-label">Domains & Corpora</span>
+            <span className="stat-label">Document Domains</span>
             <span className="stat-value">{initialStats.domains}</span>
             <span className="stat-subtext">{initialStats.domainsText}</span>
           </div>
@@ -197,7 +362,7 @@ export default function DashboardView({ onNavigate }) {
             <Cpu size={22} strokeWidth={2.2} />
           </div>
           <div className="stat-info">
-            <span className="stat-label">Grading Baselines</span>
+            <span className="stat-label">Grading Strategies</span>
             <span className="stat-value">{initialStats.strategies}</span>
             <span className="stat-subtext">{initialStats.strategiesText}</span>
           </div>
@@ -208,7 +373,7 @@ export default function DashboardView({ onNavigate }) {
             <Database size={22} strokeWidth={2.2} />
           </div>
           <div className="stat-info">
-            <span className="stat-label">Audited Hard Queries</span>
+            <span className="stat-label">Test Queries Audited</span>
             <span className="stat-value">{initialStats.queries}</span>
             <span className="stat-subtext">{initialStats.queriesText}</span>
           </div>
@@ -226,14 +391,14 @@ export default function DashboardView({ onNavigate }) {
         </div>
       </div>
 
-      {/* Dashboard 2-Column Split: Untouched64 Table + 3 Honest Findings */}
+      {/* Dashboard 2-Column Split: Untouched64 Table + 3 Verified Findings */}
       <div className="dashboard-grid">
         <div className="card-panel" id="recent-results-panel">
           <div className="card-header-row">
             <div>
-              <h3 className="card-heading">Untouched 64-Query Audit Results (Default Config)</h3>
+              <h3 className="card-heading">Blind Test Results (64 Unseen Queries)</h3>
               <p style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
-                One-time evaluation with zero tuning leakage (max_retries=0, 2,060-chunk hard corpus)
+                Evaluated once on unseen questions (2,060-chunk hard corpus, zero threshold tuning leakage)
               </p>
             </div>
             <button
@@ -257,9 +422,9 @@ export default function DashboardView({ onNavigate }) {
               <thead>
                 <tr>
                   <th>Strategy</th>
-                  <th>Overall Corr</th>
+                  <th>Answer Accuracy</th>
                   <th>Abstention F1</th>
-                  <th>Latency</th>
+                  <th>Speed</th>
                   <th>LLM Calls</th>
                 </tr>
               </thead>
@@ -280,40 +445,38 @@ export default function DashboardView({ onNavigate }) {
           </div>
         </div>
 
-        {/* 3 Honest Key Takeaways */}
+        {/* 3 Verified Findings in Plain English */}
         <div className="card-panel" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <h3 className="card-heading">3 Verified Findings</h3>
+          <h3 className="card-heading">3 Verified Research Findings</h3>
 
           <div style={{ padding: '12px 14px', borderRadius: '10px', background: '#ecfdf5', border: '1px solid #a7f3d0' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '13px', color: '#065f46', marginBottom: '4px' }}>
               <CheckCircle2 size={16} />
-              <span>Cross-Encoder Beats Tuned Cosine</span>
+              <span>Small Cross-Encoder Wins on Accuracy &amp; Cost</span>
             </div>
             <p style={{ fontSize: '12px', color: '#047857', lineHeight: 1.5 }}>
-              <strong>73.4% vs 48.4%</strong> on untouched64 (McNemar p = 0.0037) in <strong>59.7 ms</strong> at{' '}
-              <strong>0 LLM calls</strong>. Hybrid Cascade tied (p = 1.00) while running 13× slower.
+              Scored <strong>73.4% vs 48.4%</strong> against tuned Cosine Cutoff (McNemar p = 0.0037) in{' '}
+              <strong>59.7 ms</strong> with <strong>0 LLM calls</strong>, tying Hybrid Cascade while running 13× faster.
             </p>
           </div>
 
           <div style={{ padding: '12px 14px', borderRadius: '10px', background: '#fffbeb', border: '1px solid #fde68a' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '13px', color: '#92400e', marginBottom: '4px' }}>
               <AlertTriangle size={16} />
-              <span>Static Retries Rescued 0 / 16 Failures</span>
+              <span>Automatic Retries Rescued 0 / 16 Failures</span>
             </div>
             <p style={{ fontSize: '12px', color: '#b45309', lineHeight: 1.5 }}>
-              Enabling retries only added +71–245 ms latency (p &lt; 0.0001). Default is now{' '}
-              <code>max_retries=0</code>; single-pass grading &amp; abstention does the real work.
+              Retrying failed searches with query rewrites added +71–245 ms latency (p &lt; 0.0001) without fixing a single failure — proving single-pass grading &amp; abstention does the real work.
             </p>
           </div>
 
           <div style={{ padding: '12px 14px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #bfdbfe' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '13px', color: '#1e40af', marginBottom: '4px' }}>
               <ShieldCheck size={16} />
-              <span>Lexical Overlap Fails → DeBERTa NLI</span>
+              <span>Word-Overlap Faithfulness Fails → DeBERTa NLI</span>
             </div>
             <p style={{ fontSize: '12px', color: '#1d4ed8', lineHeight: 1.5 }}>
-              Lexical faithfulness had chance-level agreement (<strong>κ = −0.036</strong>, 54% raw) vs. an
-              independent judge on 50 answers, motivating our pretrained DeBERTa-v3 NLI verifier.
+              Simple word-overlap checks missed <strong>16 / 20</strong> hallucinations (κ = −0.036, 54% raw agreement vs. judge), so RAGLab uses a pretrained <strong>DeBERTa-v3 NLI</strong> verifier instead.
             </p>
           </div>
         </div>
