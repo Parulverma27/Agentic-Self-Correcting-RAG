@@ -4,20 +4,27 @@ import {
   Zap,
   TrendingUp,
   DollarSign,
-  RefreshCw
+  RefreshCw,
+  Download
 } from 'lucide-react';
 import {
-  comparisonMetrics
+  comparisonMetrics,
+  auditedDefaultResults,
+  retryHonestyData,
+  faithfulnessAuditData
 } from '../data/mockData';
 import { fetchLatestEvaluation, runEvaluationApi } from '../services/api';
+import GoldLabelsView from './GoldLabelsView';
 
 const STRATEGY_LABELS = {
   llm: 'Strategy A: LLM-prompt Judge',
   cross_encoder: 'Strategy B: Cross-Encoder / NLI',
-  similarity_threshold: 'Strategy C: Similarity Threshold'
+  similarity_threshold: 'Strategy C: Similarity Threshold',
+  hybrid_cascade: 'Strategy D: Hybrid Cascade'
 };
 
 export default function ResultsView() {
+  const [sectionTab, setSectionTab] = useState('benchmarks'); // 'benchmarks' | 'audit' | 'gold'
   const [activeSubTab, setActiveSubTab] = useState('Overview');
   const [domainFilter, setDomainFilter] = useState('All Domains');
   const [hoveredBar, setHoveredBar] = useState(null);
@@ -134,28 +141,251 @@ export default function ResultsView() {
       ? 'Correction Loop Retry Rate (%)'
       : 'Grading F1 Score Against Gold Set (%)';
 
+  const handleExportAuditJson = () => {
+    const payload = {
+      exported_at: new Date().toISOString(),
+      default_config: { enable_hybrid_rrf_rerank: false, max_reformulation_retries: 0 },
+      audited_default_results: auditedDefaultResults,
+      retry_honesty_ablation: retryHonestyData,
+      faithfulness_audit: faithfulnessAuditData
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'raglab_audited_benchmarks.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="results-view">
-      {/* Title Header */}
-      <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
+      {/* Title Header + Export */}
+      <div className="toolbar-wrap" style={{ justifyContent: 'space-between', marginBottom: '18px' }}>
         <div>
-          <h2 className="section-title">Results & Statistical Comparison</h2>
+          <h2 className="section-title">Benchmarks &amp; Evaluation Audit</h2>
           <p className="section-subtitle">
-            Empirical Strategy × Domain comparison across 120 hand-labelled gold pairs with paired t-test & 2,000-iteration bootstrap validation.
+            Audited accuracy, dev-tuned cosine comparisons, self-correction retry honesty, and gold relevance labels.
           </p>
         </div>
-        <button
-          className="btn-primary"
-          onClick={handleRefresh}
-          disabled={isRefreshing}
-          style={{ padding: '8px 14px', fontSize: '12.5px', display: 'flex', alignItems: 'center', gap: '6px' }}
-        >
-          <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
-          <span>{isRefreshing ? 'Re-evaluating...' : 'Re-run Evaluation'}</span>
-        </button>
+        <div className="toolbar-wrap" style={{ gap: '8px' }}>
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ background: '#ffffff', color: '#1e293b', border: '1px solid #cbd5e1', padding: '8px 14px', fontSize: '12.5px' }}
+            onClick={handleExportAuditJson}
+          >
+            <Download size={14} />
+            <span>Export JSON</span>
+          </button>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            style={{ padding: '8px 14px', fontSize: '12.5px' }}
+          >
+            <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
+            <span>{isRefreshing ? 'Re-evaluating...' : 'Re-run Evaluation'}</span>
+          </button>
+        </div>
       </div>
 
-      {/* Tabs and Domain Dropdown Filter */}
+      {/* Top 3-Section Switch */}
+      <div
+        style={{
+          display: 'inline-flex',
+          flexWrap: 'wrap',
+          background: '#f1f5f9',
+          padding: '4px',
+          borderRadius: '10px',
+          border: '1px solid #e2e8f0',
+          gap: '4px',
+          marginBottom: '22px'
+        }}
+      >
+        {[
+          { id: 'benchmarks', label: 'Strategy Benchmarks' },
+          { id: 'audit', label: 'Self-Correction & Faithfulness Audit' },
+          { id: 'gold', label: 'Gold Dataset (120 Pairs)' }
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setSectionTab(item.id)}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '8px',
+              border: 'none',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              background: sectionTab === item.id ? '#ffffff' : 'transparent',
+              color: sectionTab === item.id ? '#2563eb' : '#64748b',
+              boxShadow: sectionTab === item.id ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'
+            }}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {sectionTab === 'gold' && <GoldLabelsView />}
+
+      {sectionTab === 'audit' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="card-panel">
+            <div className="card-header-row">
+              <div>
+                <h3 className="card-heading">Self-Correction Honesty: Retries Off (0) vs. On (2)</h3>
+                <p style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                  Isolating what static query-reformulation retries actually contribute across test96 and untouched64.
+                </p>
+              </div>
+              <span className="pill-badge amber">0 / 16 Failures Rescued</span>
+            </div>
+            <div className="table-scroll-wrap">
+              <table className="custom-table">
+                <thead>
+                  <tr>
+                    <th>Dataset</th>
+                    <th>Strategy</th>
+                    <th>max_retries=0</th>
+                    <th>max_retries=2</th>
+                    <th>Retry Rescued</th>
+                    <th>Latency Impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {retryHonestyData.map((r, i) => (
+                    <tr key={i}>
+                      <td style={{ fontWeight: 600 }}>{r.split}</td>
+                      <td>{r.strategy}</td>
+                      <td className="mono-num">{r.corrOff}</td>
+                      <td className="mono-num">{r.corrOn}</td>
+                      <td className="mono-num" style={{ color: '#dc2626', fontWeight: 700 }}>{r.rescued}</td>
+                      <td className="mono-num" style={{ color: '#64748b' }}>{r.latDelta}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="card-panel">
+            <div className="card-header-row">
+              <div>
+                <h3 className="card-heading">Independent Faithfulness Validation (N = {faithfulnessAuditData.nTotal} Live Ollama Answers)</h3>
+                <p style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                  {faithfulnessAuditData.status}
+                </p>
+              </div>
+              <span className="pill-badge amber">Lexical Gate: Experimental, Unvalidated</span>
+            </div>
+            <div className="stats-grid-4" style={{ marginBottom: 0 }}>
+              <div className="stat-card">
+                <div className="stat-info">
+                  <span className="stat-label">Raw Agreement</span>
+                  <span className="stat-value" style={{ fontSize: '20px' }}>{faithfulnessAuditData.rawAgreement}</span>
+                  <span className="stat-subtext">Non-abstention: {faithfulnessAuditData.nonAbstentionAgreement}</span>
+                </div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-info">
+                  <span className="stat-label">Cohen&apos;s Kappa (κ)</span>
+                  <span className="stat-value" style={{ fontSize: '20px', color: '#dc2626' }}>{faithfulnessAuditData.cohensKappa}</span>
+                  <span className="stat-subtext">Chance-level agreement</span>
+                </div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-info">
+                  <span className="stat-label">Missed Hallucinations</span>
+                  <span className="stat-value" style={{ fontSize: '20px', color: '#dc2626' }}>{faithfulnessAuditData.missedHallucinations}</span>
+                  <span className="stat-subtext">Lexical overlap FN vs. LLM judge</span>
+                </div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-info">
+                  <span className="stat-label">Upgraded Verifier</span>
+                  <span className="stat-value" style={{ fontSize: '18px', color: '#059669' }}>DeBERTa-v3 NLI</span>
+                  <span className="stat-subtext">Entailment vs. contradiction scoring</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="card-panel">
+            <h3 className="card-heading" style={{ marginBottom: '12px' }}>Plain-English Metric Guide</h3>
+            <div className="grid-3">
+              <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontWeight: 700, fontSize: '13px', marginBottom: '4px' }}>Abstention F1</div>
+                <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5 }}>
+                  Measures how accurately the system withholds an answer on unanswerable questions without rejecting answerable ones.
+                </p>
+              </div>
+              <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontWeight: 700, fontSize: '13px', marginBottom: '4px' }}>Exact McNemar p-Value</div>
+                <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5 }}>
+                  Tests whether two graders differ significantly on the exact same queries (p &lt; 0.05 means unlikely due to chance).
+                </p>
+              </div>
+              <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontWeight: 700, fontSize: '13px', marginBottom: '4px' }}>Cohen&apos;s Kappa (κ)</div>
+                <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5 }}>
+                  Agreement above random chance (1.0 = perfect, 0.0 = random). κ = −0.036 proved lexical token overlap is unreliable.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {sectionTab === 'benchmarks' && (
+        <>
+          {/* Audited Default-Config Table (Untouched64) */}
+          <div className="card-panel" style={{ marginBottom: '24px' }}>
+            <div className="card-header-row">
+              <div>
+                <h3 className="card-heading">Audited Default Config: Untouched64 (One-Time Run, N = 64)</h3>
+                <p style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                  Includes dev24-tuned Cosine Cutoff (τ = 0.65) proving the Cross-Encoder gap survives threshold tuning.
+                </p>
+              </div>
+              <span className="pill-badge green">Zero Leakage Split</span>
+            </div>
+            <div className="table-scroll-wrap">
+              <table className="custom-table">
+                <thead>
+                  <tr>
+                    <th>Strategy</th>
+                    <th>Overall Corr [95% CI]</th>
+                    <th>Multi-Hop</th>
+                    <th>Abstention F1</th>
+                    <th>Avg Lat</th>
+                    <th>LLM Calls</th>
+                    <th>Audit Verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {auditedDefaultResults.untouched64.map((r) => (
+                    <tr key={r.strategy}>
+                      <td style={{ fontWeight: 600 }}>{r.strategy}</td>
+                      <td className="mono-num" style={{ fontWeight: 700 }}>
+                        {r.corr.toFixed(1)}% <span style={{ color: '#94a3b8', fontWeight: 400 }}>{r.ci}</span>
+                      </td>
+                      <td className="mono-num">{r.multiHop.toFixed(1)}%</td>
+                      <td className="mono-num">{r.absF1.toFixed(1)}%</td>
+                      <td className="mono-num" style={{ color: '#2563eb' }}>{r.latency}</td>
+                      <td className="mono-num">{r.llmCalls}</td>
+                      <td style={{ fontSize: '12px', color: '#475569' }}>{r.verdict}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Tabs and Domain Dropdown Filter */}
       <div
         style={{
           display: 'flex',
@@ -556,6 +786,8 @@ export default function ResultsView() {
           </table>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

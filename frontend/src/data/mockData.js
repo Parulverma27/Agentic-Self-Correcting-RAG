@@ -3,13 +3,50 @@
 
 export const initialStats = {
   domains: 2,
-  domainsText: "HotpotQA & Legal (200 Chunks)",
-  strategies: 4,
-  strategiesText: "LLM | Cross-Encoder | Cosine | Hybrid Cascade",
-  queries: "60",
-  queriesText: "30 per domain (120 gold pairs)",
-  completed: "100%",
-  completedText: "ROC-AUC & Paired Stats Validated"
+  domainsText: "HotpotQA & Legal (2,060 hard + 4,732 public chunks)",
+  strategies: 6,
+  strategiesText: "Cross-Encoder | Hybrid | Cosine | LLM | Plain | NLI",
+  queries: "160",
+  queriesText: "96 test + 64 untouched audit (+ 530 public)",
+  completed: "59.7 ms",
+  completedText: "Cross-Encoder avg latency (0 LLM calls)"
+};
+
+export const auditedDefaultResults = {
+  test96: [
+    { strategy: "Cross-Encoder (MiniLM-L-6-v2)", corr: 75.0, ci: "[66.7, 83.3]", multiHop: 58.3, absF1: 86.4, latency: "59.5 ms", llmCalls: "0.00", verdict: "Recommended (p=0.0003 vs tuned cosine)" },
+    { strategy: "Hybrid Cascade", corr: 78.1, ci: "[69.8, 85.4]", multiHop: 58.3, absF1: 89.4, latency: "640.2 ms", llmCalls: "0.17", verdict: "Not sig vs CE (p=0.25)" },
+    { strategy: "Cosine Cutoff (default τ=0.45)", corr: 63.5, ci: "[54.2, 72.9]", multiHop: 66.7, absF1: 40.0, latency: "0.4 ms", llmCalls: "0.00", verdict: "Baseline (p=0.0127 vs CE)" },
+    { strategy: "Cosine Cutoff (dev24-tuned τ=0.65)", corr: 53.1, ci: "[42.7, 62.5]", multiHop: 20.8, absF1: 61.1, latency: "0.4 ms", llmCalls: "0.00", verdict: "Collapses multi-hop (p=0.0003 vs CE)" },
+    { strategy: "LLM Judge (qwen2.5:3b)", corr: 49.0, ci: "[38.5, 58.3]", multiHop: 4.2, absF1: 50.0, latency: "17,318.6 ms", llmCalls: "5.66", verdict: "3B over-rejects valid passages" }
+  ],
+  untouched64: [
+    { strategy: "Cross-Encoder (MiniLM-L-6-v2)", corr: 73.4, ci: "[62.5, 82.8]", multiHop: 56.3, absF1: 73.3, latency: "59.7 ms", llmCalls: "0.00", verdict: "Recommended (p=0.0037 vs tuned cosine)" },
+    { strategy: "Hybrid Cascade", corr: 73.4, ci: "[62.5, 84.4]", multiHop: 56.3, absF1: 77.4, latency: "774.7 ms", llmCalls: "0.19", verdict: "Tied with CE (p=1.00), 13× slower" },
+    { strategy: "Cosine Cutoff (default τ=0.45)", corr: 62.5, ci: "[51.6, 73.5]", multiHop: 62.5, absF1: 45.5, latency: "0.5 ms", llmCalls: "0.00", verdict: "Baseline (p=0.0391 vs CE)" },
+    { strategy: "Cosine Cutoff (dev24-tuned τ=0.65)", corr: 48.4, ci: "[35.9, 60.9]", multiHop: 6.3, absF1: 55.6, latency: "0.4 ms", llmCalls: "0.00", verdict: "Collapses multi-hop (p=0.0037 vs CE)" }
+  ]
+};
+
+export const retryHonestyData = [
+  { split: "test96 (N=96)", strategy: "Hybrid Cascade", corrOff: "81.3%", corrOn: "81.3%", rescued: "0 / 8 (0.0%)", latDelta: "+90.2 ms (p<0.0001)" },
+  { split: "test96 (N=96)", strategy: "Cross-Encoder", corrOff: "78.1%", corrOn: "78.1%", rescued: "0 / 8 (0.0%)", latDelta: "+71.5 ms (p<0.0001)" },
+  { split: "test96 (N=96)", strategy: "Cosine Cutoff", corrOff: "64.6%", corrOn: "60.4%", rescued: "0 / 7 (0.0%)", latDelta: "+8.0 ms (AbsF1 dropped)" },
+  { split: "untouched64 (N=64)", strategy: "Hybrid Cascade", corrOff: "75.0%", corrOn: "75.0%", rescued: "0 / 8 (0.0%)", latDelta: "+245.0 ms (p<0.0001)" },
+  { split: "untouched64 (N=64)", strategy: "Cross-Encoder", corrOff: "75.0%", corrOn: "75.0%", rescued: "0 / 7 (0.0%)", latDelta: "+92.8 ms (p<0.0001)" },
+  { split: "untouched64 (N=64)", strategy: "Cosine Cutoff", corrOff: "67.2%", corrOn: "60.9%", rescued: "0 / 6 (0.0%)", latDelta: "+21.3 ms (AbsF1 dropped)" }
+];
+
+export const faithfulnessAuditData = {
+  nTotal: 50,
+  nNonAbstention: 41,
+  rawAgreement: "27 / 50 (54.0%)",
+  nonAbstentionAgreement: "18 / 41 (43.9%)",
+  cohensKappa: "-0.0360",
+  lexicalSupportedRate: "78.0%",
+  judgeSupportedRate: "60.0%",
+  missedHallucinations: "16 / 20 (80%)",
+  status: "Lexical gate marked experimental, unvalidated — DeBERTa-v3 NLI verifier added"
 };
 
 export const recentResultsData = [
@@ -57,62 +94,26 @@ export const datasetInfoList = [
 
 export const gradingStrategies = [
   {
-    id: "llm",
-    code: "Strategy A",
-    name: "LLM-Prompt Judge",
-    theme: "green",
+    id: "cross_encoder",
+    code: "Recommended",
+    name: "Cross-Encoder (ms-marco-MiniLM)",
+    theme: "purple",
     badgeBg: "#ecfdf5",
     badgeBorder: "#a7f3d0",
     badgeColor: "#059669",
-    btnColor: "#059669",
-    features: [
-      { text: "Prompts local Ollama (qwen2.5:3b) for yes/no relevance", positive: true },
-      { text: "Highest specificity against lexical-trap distractors", positive: true },
-      { text: "Requires 1 LLM call per candidate chunk (~2.5-3.5s/call on CPU)", positive: false }
-    ],
-    threshold: 0.50,
-    model: "Ollama (qwen2.5:3b)",
-    latencyDesc: "High (~2,500–3,500 ms per chunk on local CPU)"
-  },
-  {
-    id: "cross_encoder",
-    code: "Strategy B",
-    name: "Cross-Encoder / NLI",
-    theme: "purple",
-    badgeBg: "#f3e8ff",
-    badgeBorder: "#d8b4fe",
-    badgeColor: "#7c3aed",
     btnColor: "#7c3aed",
     features: [
-      { text: "Pretrained MS MARCO Cross-Encoder (joint query-passage attention)", positive: true },
-      { text: "Zero LLM grading calls; ~15 ms per chunk on CPU", positive: true },
-      { text: "Strong Pareto balance of grading F1 and speed", positive: true }
+      { text: "Joint query–passage cross-attention; 0 LLM calls", positive: true },
+      { text: "73.4% on untouched64 (p=0.0037 vs tuned cosine) in 59.7 ms", positive: true },
+      { text: "Batched PyTorch inference cut latency by 14.4% (p<0.0001)", positive: true }
     ],
     threshold: 0.50,
     model: "cross-encoder/ms-marco-MiniLM-L-6-v2",
-    latencyDesc: "Low (~10–25 ms per chunk on CPU)"
-  },
-  {
-    id: "similarity_threshold",
-    code: "Strategy C",
-    name: "Similarity Threshold",
-    theme: "blue",
-    badgeBg: "#eff6ff",
-    badgeBorder: "#bfdbfe",
-    badgeColor: "#2563eb",
-    btnColor: "#2563eb",
-    features: [
-      { text: "Thresholds raw all-MiniLM-L6-v2 FAISS cosine similarity", positive: true },
-      { text: "Zero grading inference overhead (< 0.1 ms)", positive: true },
-      { text: "Vulnerable to boilerplate false positives in dense legal text", positive: false }
-    ],
-    threshold: 0.45,
-    model: "SentenceTransformer (all-MiniLM-L6-v2) + FAISS",
-    latencyDesc: "Negligible (< 0.1 ms)"
+    latencyDesc: "59.7 ms avg (0 LLM calls)"
   },
   {
     id: "hybrid_cascade",
-    code: "Strategy D (Proposed)",
+    code: "Strategy D",
     name: "Uncertainty-Gated Hybrid Cascade",
     theme: "purple",
     badgeBg: "#fef3c7",
@@ -120,13 +121,85 @@ export const gradingStrategies = [
     badgeColor: "#d97706",
     btnColor: "#d97706",
     features: [
-      { text: "Stage 1 Cosine Gate (<0.30) + Stage 2 Cross-Encoder (>=0.65 / <=0.35)", positive: true },
-      { text: "Escalates ONLY ambiguous chunks (0.35 < s_B < 0.65) to LLM Judge", positive: true },
-      { text: "Highest Grading F1 (88.2% HP) & Answer F1 at 5.7x lower LLM cost", positive: true }
+      { text: "Cosine gate (<0.30) + Cross-Encoder band + selective LLM escalation", positive: true },
+      { text: "Highest Abstention F1 (89.4% test96, 77.4% untouched64)", positive: true },
+      { text: "Not statistically better than Cross-Encoder (p=0.25–1.00) & 13× slower", positive: false }
     ],
     threshold: 0.50,
-    model: "Cosine Gate + ms-marco-MiniLM-L-6-v2 + Selective qwen2.5:3b",
-    latencyDesc: "Adaptive (~90–120 ms/chunk avg; 80%+ resolved in 0 LLM calls)"
+    model: "Cosine + MiniLM-L-6-v2 + Selective qwen2.5:3b",
+    latencyDesc: "640–775 ms avg (0.17–0.19 LLM calls/q)"
+  },
+  {
+    id: "similarity_threshold",
+    code: "Baseline",
+    name: "Dense Cosine Cutoff",
+    theme: "blue",
+    badgeBg: "#eff6ff",
+    badgeBorder: "#bfdbfe",
+    badgeColor: "#2563eb",
+    btnColor: "#2563eb",
+    features: [
+      { text: "Thresholds raw all-MiniLM-L6-v2 FAISS cosine similarity (<1 ms)", positive: true },
+      { text: "At τ=0.45 misses unanswerables (AbsF1 40–45%)", positive: false },
+      { text: "At dev-tuned τ=0.65 collapses multi-hop correctness to 6.3–20.8%", positive: false }
+    ],
+    threshold: 0.45,
+    model: "all-MiniLM-L6-v2 + FAISS",
+    latencyDesc: "0.4–0.5 ms avg (0 LLM calls)"
+  },
+  {
+    id: "llm",
+    code: "Strategy A",
+    name: "LLM-Prompt Judge (3B / 7B)",
+    theme: "green",
+    badgeBg: "#fef2f2",
+    badgeBorder: "#fecaca",
+    badgeColor: "#dc2626",
+    btnColor: "#059669",
+    features: [
+      { text: "Prompts local Ollama (qwen2.5:3b / 7b) with zero-shot or 2-shot prompt", positive: true },
+      { text: "Chunk pooling cut 3B latency 41.0% (29.4s → 17.3s, p<0.0001)", positive: true },
+      { text: "3B judge over-rejects valid dense legal & multi-hop passages (49.0% corr)", positive: false }
+    ],
+    threshold: 0.50,
+    model: "Ollama (qwen2.5:3b / qwen2.5:7b)",
+    latencyDesc: "17.3 s avg on CPU (5.66 LLM calls/q)"
+  },
+  {
+    id: "crag_nli",
+    code: "Public Baseline",
+    name: "CRAG-NLI Evaluator (DeBERTa-v3)",
+    theme: "purple",
+    badgeBg: "#f3e8ff",
+    badgeBorder: "#d8b4fe",
+    badgeColor: "#7c3aed",
+    btnColor: "#7c3aed",
+    features: [
+      { text: "Reproduces Yan et al. (2024) pretrained NLI relevance scoring", positive: true },
+      { text: "Batched cross-encoder/nli-deberta-v3-small inference (0 LLM calls)", positive: true },
+      { text: "Requires dev-split threshold calibration for interrogative QA", positive: false }
+    ],
+    threshold: 0.50,
+    model: "cross-encoder/nli-deberta-v3-small",
+    latencyDesc: "Batched CPU / GPU (0 LLM calls)"
+  },
+  {
+    id: "plain_rag",
+    code: "No-Grader Control",
+    name: "Plain RAG (No Grading)",
+    theme: "blue",
+    badgeBg: "#f1f5f9",
+    badgeBorder: "#cbd5e1",
+    badgeColor: "#475569",
+    btnColor: "#475569",
+    features: [
+      { text: "Passes all top-k retrieved chunks directly to generation (0 ms)", positive: true },
+      { text: "Never abstains on unanswerable queries (0% abstention recall)", positive: false },
+      { text: "Control baseline isolating what relevance grading actually contributes", positive: true }
+    ],
+    threshold: 0.0,
+    model: "Direct FAISS Top-k",
+    latencyDesc: "0.0 ms grading overhead"
   }
 ];
 

@@ -1,34 +1,49 @@
 import React from 'react';
 import {
   LayoutDashboard,
-  FileText,
-  FileQuestion,
-  Database,
+  Play,
   SlidersHorizontal,
-  PlayCircle,
-  BarChart2,
-  Terminal,
-  FileCheck,
-  Settings,
+  BarChart3,
   FlaskConical,
   GraduationCap,
+  Cpu,
   X
 } from 'lucide-react';
 
-export default function Sidebar({ activeTab, setActiveTab, isOpen = false, onClose }) {
-  const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'documents', label: 'Documents', icon: FileText },
-    { id: 'docqa', label: 'Doc Q&A', icon: FileQuestion },
-    { id: 'datasets', label: 'Datasets', icon: Database },
-    { id: 'strategies', label: 'Grading Strategies', icon: SlidersHorizontal },
-    { id: 'evaluation', label: 'Evaluation', icon: PlayCircle },
-    { id: 'results', label: 'Results', icon: BarChart2 },
-    { id: 'demo', label: 'Demo', icon: Terminal },
-    { id: 'reports', label: 'Reports', icon: FileCheck },
-    { id: 'settings', label: 'Settings', icon: Settings },
-  ];
+const NAV_ITEMS = [
+  {
+    id: 'overview',
+    label: 'Overview',
+    subtitle: 'Pipeline & key findings',
+    icon: LayoutDashboard
+  },
+  {
+    id: 'playground',
+    label: 'Live Playground',
+    subtitle: 'Doc Q&A & strategy compare',
+    icon: Play
+  },
+  {
+    id: 'strategies',
+    label: 'Strategies',
+    subtitle: 'How the 6 graders work',
+    icon: SlidersHorizontal
+  },
+  {
+    id: 'benchmarks',
+    label: 'Benchmarks & Audit',
+    subtitle: 'Results, retries & gold data',
+    icon: BarChart3
+  },
+  {
+    id: 'evaluation',
+    label: 'Run Evaluation',
+    subtitle: 'Live backend benchmark',
+    icon: Cpu
+  }
+];
 
+export default function Sidebar({ activeTab, setActiveTab, isOpen = false, onClose }) {
   return (
     <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
       <div>
@@ -39,7 +54,7 @@ export default function Sidebar({ activeTab, setActiveTab, isOpen = false, onClo
           </div>
           <div>
             <div className="logo-text-title">RAGLab</div>
-            <div className="logo-text-subtitle">Comparative Analysis</div>
+            <div className="logo-text-subtitle">Corrective RAG Benchmark</div>
           </div>
           {onClose && (
             <button
@@ -54,22 +69,36 @@ export default function Sidebar({ activeTab, setActiveTab, isOpen = false, onClo
         </div>
 
         {/* Navigation List */}
-        <nav className="sidebar-nav">
-          {navItems.map((item) => {
+        <nav className="sidebar-nav" aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 id={`nav-${item.id}`}
+                type="button"
                 className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
+                style={{ alignItems: 'flex-start', paddingTop: '11px', paddingBottom: '11px' }}
                 onClick={() => {
                   setActiveTab(item.id);
                   if (onClose) onClose();
                 }}
               >
-                <Icon size={17} strokeWidth={isActive ? 2.2 : 1.9} />
-                <span>{item.label}</span>
+                <Icon size={17} strokeWidth={isActive ? 2.2 : 1.9} style={{ marginTop: '2px', flexShrink: 0 }} />
+                <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left', lineHeight: 1.25 }}>
+                  <span>{item.label}</span>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 400,
+                      color: isActive ? 'rgba(255,255,255,0.78)' : '#64748b',
+                      marginTop: '2px'
+                    }}
+                  >
+                    {item.subtitle}
+                  </span>
+                </div>
               </button>
             );
           })}
@@ -80,10 +109,10 @@ export default function Sidebar({ activeTab, setActiveTab, isOpen = false, onClo
       <div className="sidebar-project-card">
         <div className="sidebar-project-label">
           <GraduationCap size={14} />
-          <span>Research Project</span>
+          <span>Empirical Study</span>
         </div>
         <p className="sidebar-project-desc">
-          Comparative Evaluation of Relevance-Grading Strategies in Corrective RAG Systems
+          Controlled evaluation of relevance-grading strategies, self-correction retries, and NLI faithfulness in CRAG.
         </p>
       </div>
     </aside>

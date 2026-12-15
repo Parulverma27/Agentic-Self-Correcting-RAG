@@ -52,7 +52,8 @@ export default function StrategiesView() {
 
   const getStrategyIcon = (id) => {
     if (id === 'llm') return Sparkles;
-    if (id === 'cross_encoder') return Box;
+    if (id === 'cross_encoder' || id === 'crag_nli') return Box;
+    if (id === 'hybrid_cascade') return Sliders;
     return Target;
   };
 
@@ -60,9 +61,9 @@ export default function StrategiesView() {
     <div className="strategies-view">
       {/* Header */}
       <div className="section-header">
-        <h2 className="section-title">Grading Strategies</h2>
+        <h2 className="section-title">Relevance-Grading Strategies &amp; Baselines (6)</h2>
         <p className="section-subtitle">
-          Configure and understand the three strategies used for relevance grading.
+          Every grader plugs into the exact same retrieval and generation pipeline — compare speed, LLM cost, and audited verdicts below.
         </p>
       </div>
 

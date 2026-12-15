@@ -25,8 +25,10 @@ import {
   uploadCustomDoc,
   uploadCustomDocFile
 } from '../services/api';
+import DemoView from './DemoView';
 
 export default function DocQAView() {
+  const [playgroundMode, setPlaygroundMode] = useState('docqa'); // 'docqa' | 'compare'
   const [activeDoc, setActiveDoc] = useState('Extended_RAG_Grading_Comparison_Report.docx');
   const [docDomain, setDocDomain] = useState('report');
   const [docChunksCount, setDocChunksCount] = useState(9);
@@ -300,13 +302,65 @@ export default function DocQAView() {
 
   return (
     <div className="docqa-view">
-      {/* Header */}
-      <div className="section-header">
-        <h2 className="section-title">Document Q&A & Strategy Timing Benchmark</h2>
-        <p className="section-subtitle">
-          Upload any document, select a relevance-grading strategy to generate grounded answers, and view live execution time benchmarks across all strategies.
-        </p>
+      {/* Unified Live Playground Mode Switch */}
+      <div className="toolbar-wrap" style={{ justifyContent: 'space-between', marginBottom: '20px' }}>
+        <div>
+          <h2 className="section-title">Live Playground</h2>
+          <p className="section-subtitle">
+            Upload your own document for grounded Q&amp;A, or compare all relevance graders side-by-side on HotpotQA and Legal queries.
+          </p>
+        </div>
+        <div
+          style={{
+            display: 'inline-flex',
+            background: '#f1f5f9',
+            padding: '4px',
+            borderRadius: '10px',
+            border: '1px solid #e2e8f0',
+            gap: '4px'
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setPlaygroundMode('docqa')}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '8px',
+              border: 'none',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              background: playgroundMode === 'docqa' ? '#ffffff' : 'transparent',
+              color: playgroundMode === 'docqa' ? '#2563eb' : '#64748b',
+              boxShadow: playgroundMode === 'docqa' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'
+            }}
+          >
+            Document Q&amp;A &amp; Upload
+          </button>
+          <button
+            type="button"
+            onClick={() => setPlaygroundMode('compare')}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '8px',
+              border: 'none',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              background: playgroundMode === 'compare' ? '#ffffff' : 'transparent',
+              color: playgroundMode === 'compare' ? '#2563eb' : '#64748b',
+              boxShadow: playgroundMode === 'compare' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'
+            }}
+          >
+            Side-by-Side Compare
+          </button>
+        </div>
       </div>
+
+      {playgroundMode === 'compare' ? (
+        <DemoView />
+      ) : (
+        <>
 
       {/* Global Upload Notification Banner */}
       {uploadStatus && (
@@ -1166,6 +1220,8 @@ export default function DocQAView() {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
