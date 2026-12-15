@@ -1042,6 +1042,13 @@ html, body {
   gap: 22px;
 }
 
+.grid-split-35-65 {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
 .grid-split-55-45 {
   display: grid;
   grid-template-columns: minmax(0, 55%) minmax(0, 45%);
@@ -1138,6 +1145,7 @@ html, body {
   .dashboard-grid,
   .grid-split-62-38,
   .grid-split-66-34,
+  .grid-split-35-65,
   .grid-split-55-45,
   .grid-settings {
     grid-template-columns: minmax(0, 1fr);
