@@ -162,14 +162,14 @@ const INITIAL_RESULTS = {
   }
 };
 
-export default function DocQAView() {
+export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
   const fileInputRef = useRef(null);
 
   const [docDomain, setDocDomain] = useState('report');
   const [activeDoc, setActiveDoc] = useState(PRESET_SOURCES[0].docName);
   const [docChunksCount, setDocChunksCount] = useState(PRESET_SOURCES[0].chunks);
 
-  const [selectedStrategy, setSelectedStrategy] = useState('cross_encoder');
+  const [selectedStrategy, setSelectedStrategy] = useState(initialStrategy);
   const [query, setQuery] = useState(PRESET_SOURCES[0].samples[0]);
   const [resultTab, setResultTab] = useState('answer'); // 'answer' | 'speed' | 'compare'
   const [metricMode, setMetricMode] = useState('total'); // 'total' | 'grading'

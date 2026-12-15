@@ -36,6 +36,7 @@ export default function App() {
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [backendOnline, setBackendOnline] = useState(false);
+  const [playgroundStrategy, setPlaygroundStrategy] = useState('cross_encoder');
 
   useEffect(() => {
     checkBackendHealth().then((res) => {
@@ -57,14 +58,19 @@ export default function App() {
     }
   };
 
+  const handleTryStrategy = (strategyId) => {
+    setPlaygroundStrategy(strategyId);
+    handleTabChange('playground');
+  };
+
   const renderActiveView = () => {
     switch (activeTab) {
       case 'overview':
         return <DashboardView onNavigate={handleTabChange} />;
       case 'playground':
-        return <DocQAView />;
+        return <DocQAView initialStrategy={playgroundStrategy} />;
       case 'strategies':
-        return <StrategiesView />;
+        return <StrategiesView onTryStrategy={handleTryStrategy} onNavigate={handleTabChange} />;
       case 'benchmarks':
         return <ResultsView />;
       case 'evaluation':
