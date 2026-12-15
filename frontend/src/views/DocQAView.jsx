@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   UploadCloud,
   Send,
@@ -22,6 +22,7 @@ import {
   compareDocQA,
   uploadCustomDoc,
   uploadWorkspaceFile,
+  listWorkspaceDocuments,
   submitAnswerFeedback
 } from '../services/api';
 
@@ -188,6 +189,21 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
   const [feedbackGiven, setFeedbackGiven] = useState(null);
 
   const [allStrategyResults, setAllStrategyResults] = useState(INITIAL_RESULTS);
+
+  useEffect(() => {
+    let active = true;
+    listWorkspaceDocuments('custom_doc').then((res) => {
+      if (!active || !res || !Array.isArray(res.documents) || res.documents.length === 0) return;
+      const latest = res.documents[0];
+      const totalChunks = res.documents.reduce((acc, d) => acc + (d.chunk_count || 0), 0);
+      setDocDomain('custom_doc');
+      setActiveDoc(latest.filename || 'Uploaded Document');
+      setDocChunksCount(totalChunks || latest.chunk_count || 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const activePreset = PRESET_SOURCES.find((p) => p.id === docDomain) || PRESET_SOURCES[0];
   const currentResult = allStrategyResults[selectedStrategy] || allStrategyResults.cross_encoder;
@@ -742,10 +758,28 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className="badge-pill badge-relevant" style={{ fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <CheckCircle2 size={12} />
-                      <span>Grounded</span>
-                    </span>
+                    {(currentResult.used_chunks?.length || 0) > 0 ? (
+                      <span className="badge-pill badge-relevant" style={{ fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <CheckCircle2 size={12} />
+                        <span>Grounded</span>
+                      </span>
+                    ) : (
+                      <span
+                        className="badge-pill"
+                        style={{
+                          fontSize: '11px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          background: '#fffbeb',
+                          color: '#b45309',
+                          border: '1px solid #fde68a'
+                        }}
+                      >
+                        <AlertCircle size={12} />
+                        <span>Abstained</span>
+                      </span>
+                    )}
                     <button
                       type="button"
                       title="Mark answer helpful"

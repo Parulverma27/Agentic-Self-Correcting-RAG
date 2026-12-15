@@ -144,6 +144,26 @@ class CRAGPipeline:
             else:
                 relevant_chunks = graded_relevant
 
+            # For user-uploaded documents (custom_doc), broad overview/summary queries
+            # naturally score lower (~0.25-0.45) on MS-MARCO cross-encoders than narrow
+            # factoid queries. Keep top matching passages on custom_doc without touching
+            # audited benchmark domains (hotpotqa/legal).
+            if domain == "custom_doc" and not relevant_chunks and candidate_chunks and grading_results:
+                q_low = query.lower()
+                is_summary_q = any(
+                    kw in q_low
+                    for kw in ("summary", "summarize", "summarise", "overview", "about", "highlights", "key points", "profile")
+                )
+                scored_pairs = sorted(
+                    zip(candidate_chunks, grading_results),
+                    key=lambda x: x[1].score,
+                    reverse=True,
+                )
+                if is_summary_q and scored_pairs[0][1].score >= 0.05:
+                    relevant_chunks = [c for c, _ in scored_pairs[:2]]
+                elif scored_pairs[0][1].score >= 0.25:
+                    relevant_chunks = [c for c, r in scored_pairs if r.score >= 0.25]
+
             trace.append(PipelineTraceStep(
                 step=f"Grading Phase {attempt + 1}",
                 details={
@@ -208,9 +228,16 @@ class CRAGPipeline:
         total_llm_calls += gen_llm_calls
 
         # Post-generation faithfulness gate:
-        # - 'lexical': EXPERIMENTAL, UNVALIDATED (kappa=-0.036 vs LLM judge)
+        # - 'lexical': EXPERIMENTAL, UNVALIDATED (kappa=-0.036 vs LLM judge) — skip
+        #   overwriting live cloud LLM answers since paraphrasing fails lexical overlap.
         # - 'nli': pretrained DeBERTa NLI entailment verifier (Phase 2)
-        if settings.ENABLE_FAITHFULNESS_CHECK and relevant_chunks:
+        cloud_active = settings.LLM_PROVIDER == "openai_compatible" and bool(settings.LLM_API_KEY)
+        run_faith_gate = (
+            settings.ENABLE_FAITHFULNESS_CHECK
+            and relevant_chunks
+            and (settings.FAITHFULNESS_METHOD == "nli" or not cloud_active)
+        )
+        if run_faith_gate:
             from app.evaluation.hard_eval import compute_faithfulness, is_abstention
             chunk_texts = [c.text for c in relevant_chunks]
             if settings.FAITHFULNESS_METHOD == "nli":

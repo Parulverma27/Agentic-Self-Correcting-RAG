@@ -48,9 +48,9 @@ class Settings(BaseModel):
         if os.getenv("LLM_PROVIDER", "ollama").strip().lower() in ("openai_compatible", "openai_compat", "openai", "groq")
         else os.getenv("LLM_PROVIDER", "ollama").strip().lower()
     )
-    LLM_API_BASE: str = os.getenv("LLM_API_BASE") or os.getenv("LLM_BASE_URL") or "https://api.groq.com/openai/v1"
-    LLM_API_KEY: str = os.getenv("LLM_API_KEY", "")
-    LLM_MODEL: str = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+    LLM_API_BASE: str = (os.getenv("LLM_API_BASE") or os.getenv("LLM_BASE_URL") or "https://api.groq.com/openai/v1").strip()
+    LLM_API_KEY: str = os.getenv("LLM_API_KEY", "").strip()
+    LLM_MODEL: str = os.getenv("LLM_MODEL", "llama-3.1-8b-instant").strip()
 
     # Local Models & Ollama Timeouts (env-driven)
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
@@ -62,7 +62,7 @@ class Settings(BaseModel):
     OLLAMA_CONNECT_TIMEOUT: float = float(os.getenv("OLLAMA_CONNECT_TIMEOUT", "2.0"))
     OLLAMA_READ_TIMEOUT: float = float(os.getenv("OLLAMA_READ_TIMEOUT", "45.0"))
     OLLAMA_NUM_CTX: int = int(os.getenv("OLLAMA_NUM_CTX", "2048"))
-    OLLAMA_GEN_MAX_TOKENS: int = int(os.getenv("OLLAMA_GEN_MAX_TOKENS", "128"))
+    OLLAMA_GEN_MAX_TOKENS: int = int(os.getenv("OLLAMA_GEN_MAX_TOKENS", "256"))
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
     CROSS_ENCODER_MODEL: str = os.getenv("CROSS_ENCODER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
     NLI_MODEL: str = os.getenv("NLI_MODEL", "cross-encoder/nli-deberta-v3-small")

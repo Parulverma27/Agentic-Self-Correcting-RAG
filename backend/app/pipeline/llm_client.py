@@ -33,8 +33,9 @@ def active_provider_info() -> dict:
 def _build_openai_request(prompt: str, max_tokens: int, stream: bool) -> Tuple[str, dict, dict]:
     url = f"{settings.LLM_API_BASE.rstrip('/')}/chat/completions"
     headers = {
-        "Authorization": f"Bearer {settings.LLM_API_KEY}",
+        "Authorization": f"Bearer {settings.LLM_API_KEY.strip()}",
         "Content-Type": "application/json",
+        "User-Agent": "RAGLab/2.1",
     }
     body = {
         "model": settings.LLM_MODEL,
@@ -70,14 +71,14 @@ async def complete_prompt(
 ) -> Optional[str]:
     """Executes a single non-streaming LLM completion against the active provider."""
     max_tok = max_tokens or settings.OLLAMA_GEN_MAX_TOKENS
-    timeout = httpx.Timeout(
-        connect=settings.OLLAMA_CONNECT_TIMEOUT,
-        read=settings.OLLAMA_READ_TIMEOUT,
-        write=5.0,
-        pool=settings.OLLAMA_CONNECT_TIMEOUT,
-    )
-
     use_openai = settings.LLM_PROVIDER == "openai_compatible" and bool(settings.LLM_API_KEY)
+    connect_t = 10.0 if use_openai else settings.OLLAMA_CONNECT_TIMEOUT
+    timeout = httpx.Timeout(
+        connect=connect_t,
+        read=settings.OLLAMA_READ_TIMEOUT,
+        write=10.0,
+        pool=connect_t,
+    )
     if use_openai:
         url, headers, body = _build_openai_request(prompt, max_tok, stream=False)
     else:
@@ -89,7 +90,7 @@ async def complete_prompt(
         async with httpx.AsyncClient(timeout=timeout) as client:
             resp = await client.post(url, headers=headers, json=body)
             if resp.status_code != 200:
-                logger.warning("LLM provider (%s) returned HTTP %s", settings.LLM_PROVIDER, resp.status_code)
+                logger.warning("LLM provider (%s) returned HTTP %s: %s", settings.LLM_PROVIDER, resp.status_code, resp.text[:300])
                 return None
             data = resp.json()
             if use_openai:
@@ -110,14 +111,14 @@ async def stream_prompt_tokens(
 ) -> AsyncGenerator[str, None]:
     """Streams generated text deltas from Ollama or an OpenAI-compatible API."""
     max_tok = max_tokens or settings.OLLAMA_GEN_MAX_TOKENS
-    timeout = httpx.Timeout(
-        connect=settings.OLLAMA_CONNECT_TIMEOUT,
-        read=settings.OLLAMA_READ_TIMEOUT,
-        write=5.0,
-        pool=settings.OLLAMA_CONNECT_TIMEOUT,
-    )
-
     use_openai = settings.LLM_PROVIDER == "openai_compatible" and bool(settings.LLM_API_KEY)
+    connect_t = 10.0 if use_openai else settings.OLLAMA_CONNECT_TIMEOUT
+    timeout = httpx.Timeout(
+        connect=connect_t,
+        read=settings.OLLAMA_READ_TIMEOUT,
+        write=10.0,
+        pool=connect_t,
+    )
     if use_openai:
         url, headers, body = _build_openai_request(prompt, max_tok, stream=True)
     else:
