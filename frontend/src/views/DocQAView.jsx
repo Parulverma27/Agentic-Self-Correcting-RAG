@@ -45,6 +45,7 @@ export default function DocQAView() {
   const [uploadStatus, setUploadStatus] = useState(null);
   const [copied, setCopied] = useState(false);
   const [feedbackGiven, setFeedbackGiven] = useState(null); // 'up' | 'down' | null
+  const [chartScale, setChartScale] = useState('log'); // 'log' | 'linear'
   const [customText, setCustomText] = useState('');
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [metricMode, setMetricMode] = useState('total'); // 'total' | 'grading'
@@ -954,177 +955,253 @@ export default function DocQAView() {
             </p>
           </div>
 
-          {/* Metric Switcher Toggle */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#f1f5f9', padding: '4px', borderRadius: '8px' }}>
-            <button
-              type="button"
-              style={{
-                background: metricMode === 'total' ? '#2563eb' : 'transparent',
-                color: metricMode === 'total' ? '#ffffff' : '#475569',
-                border: 'none',
-                padding: '6px 14px',
-                borderRadius: '6px',
-                fontSize: '12px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-              onClick={() => setMetricMode('total')}
-            >
-              <Clock size={13} />
-              <span>Total Response Time (ms)</span>
-            </button>
-            <button
-              type="button"
-              style={{
-                background: metricMode === 'grading' ? '#2563eb' : 'transparent',
-                color: metricMode === 'grading' ? '#ffffff' : '#475569',
-                border: 'none',
-                padding: '6px 14px',
-                borderRadius: '6px',
-                fontSize: '12px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-              onClick={() => setMetricMode('grading')}
-            >
-              <Target size={13} />
-              <span>Grading Step Latency (ms)</span>
-            </button>
+          {/* Metric & Scale Switcher Toggles */}
+          <div className="toolbar-wrap" style={{ gap: '8px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#f1f5f9', padding: '4px', borderRadius: '8px' }}>
+              <button
+                type="button"
+                style={{
+                  background: metricMode === 'total' ? '#2563eb' : 'transparent',
+                  color: metricMode === 'total' ? '#ffffff' : '#475569',
+                  border: 'none',
+                  padding: '6px 12px',
+                  borderRadius: '6px',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+                onClick={() => setMetricMode('total')}
+              >
+                <Clock size={13} />
+                <span>Total Response</span>
+              </button>
+              <button
+                type="button"
+                style={{
+                  background: metricMode === 'grading' ? '#2563eb' : 'transparent',
+                  color: metricMode === 'grading' ? '#ffffff' : '#475569',
+                  border: 'none',
+                  padding: '6px 12px',
+                  borderRadius: '6px',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+                onClick={() => setMetricMode('grading')}
+              >
+                <Target size={13} />
+                <span>Grading Only</span>
+              </button>
+            </div>
+
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#f1f5f9', padding: '4px', borderRadius: '8px' }}>
+              <button
+                type="button"
+                style={{
+                  background: chartScale === 'log' ? '#0f172a' : 'transparent',
+                  color: chartScale === 'log' ? '#ffffff' : '#475569',
+                  border: 'none',
+                  padding: '6px 10px',
+                  borderRadius: '6px',
+                  fontSize: '11.5px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+                onClick={() => setChartScale('log')}
+              >
+                Log Scale
+              </button>
+              <button
+                type="button"
+                style={{
+                  background: chartScale === 'linear' ? '#0f172a' : 'transparent',
+                  color: chartScale === 'linear' ? '#ffffff' : '#475569',
+                  border: 'none',
+                  padding: '6px 10px',
+                  borderRadius: '6px',
+                  fontSize: '11.5px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+                onClick={() => setChartScale('linear')}
+              >
+                Linear
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Visual Graph Area (Interactive High-Fidelity SVG Bar Chart) */}
-        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '24px 20px', marginBottom: '20px' }}>
-          <div style={{ width: '100%', height: '220px', position: 'relative' }}>
-            <svg width="100%" height="100%" viewBox="0 0 700 220" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="llmGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#10b981" />
-                  <stop offset="100%" stopColor="#059669" />
-                </linearGradient>
-                <linearGradient id="crossGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" />
-                  <stop offset="100%" stopColor="#6d28d9" />
-                </linearGradient>
-                <linearGradient id="simGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3b82f6" />
-                  <stop offset="100%" stopColor="#1d4ed8" />
-                </linearGradient>
-              </defs>
+        {/* Clean Responsive Horizontal Bar Chart (Zero SVG Text Distortion) */}
+        <div
+          style={{
+            background: '#f8fafc',
+            border: '1px solid #e2e8f0',
+            borderRadius: '14px',
+            padding: '20px 22px',
+            marginBottom: '20px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '14px'
+          }}
+        >
+          {(() => {
+            const llmRefVal = Math.max(
+              1,
+              metricMode === 'total'
+                ? (metrics.find((x) => x.id === 'llm')?.totalLatency || maxMetricValue)
+                : (metrics.find((x) => x.id === 'llm')?.gradingLatency || maxMetricValue)
+            );
+            const logMax = Math.log10(Math.max(maxMetricValue, 10) + 1);
+            const ordered = [...metrics].sort((a, b) => {
+              const va = metricMode === 'total' ? a.totalLatency : a.gradingLatency;
+              const vb = metricMode === 'total' ? b.totalLatency : b.gradingLatency;
+              return va - vb;
+            });
 
-              {/* Grid Background Horizontal Lines */}
-              <line x1="60" y1="30" x2="680" y2="30" stroke="#e2e8f0" strokeDasharray="3 3" />
-              <line x1="60" y1="80" x2="680" y2="80" stroke="#e2e8f0" strokeDasharray="3 3" />
-              <line x1="60" y1="130" x2="680" y2="130" stroke="#e2e8f0" strokeDasharray="3 3" />
-              <line x1="60" y1="180" x2="680" y2="180" stroke="#cbd5e1" strokeWidth="1.5" />
+            return ordered.map((m) => {
+              const val = metricMode === 'total' ? m.totalLatency : m.gradingLatency;
+              const pct =
+                chartScale === 'log'
+                  ? Math.max(6, Math.min(100, (Math.log10(Math.max(val, 0.1) + 1) / logMax) * 100))
+                  : Math.max(2.5, Math.min(100, (val / maxMetricValue) * 100));
+              const isSelected = selectedStrategy === m.id;
+              const speedup = val > 0 && val < llmRefVal ? llmRefVal / val : null;
+              const formattedVal =
+                val >= 1000
+                  ? `${val.toLocaleString(undefined, { maximumFractionDigits: 1 })} ms (${(val / 1000).toFixed(2)} s)`
+                  : `${val.toFixed(1)} ms`;
 
-              {/* Y Axis Labels */}
-              <text x="50" y="34" fill="#94a3b8" fontSize="10" textAnchor="end">{maxMetricValue}ms</text>
-              <text x="50" y="84" fill="#94a3b8" fontSize="10" textAnchor="end">{Math.round(maxMetricValue * 0.66)}ms</text>
-              <text x="50" y="134" fill="#94a3b8" fontSize="10" textAnchor="end">{Math.round(maxMetricValue * 0.33)}ms</text>
-              <text x="50" y="184" fill="#94a3b8" fontSize="10" textAnchor="end">0ms</text>
-
-              {/* Bars for Each Strategy */}
-              {metrics.map((m, idx) => {
-                const val = metricMode === 'total' ? m.totalLatency : m.gradingLatency;
-                // Height in SVG pixels (max bar height 140px)
-                const barHeight = Math.max(8, (val / maxMetricValue) * 140);
-                const barY = 180 - barHeight;
-                // Position X coordinates
-                const barWidth = 110;
-                const barX = 110 + idx * 200;
-                const isSelected = selectedStrategy === m.id;
-                const gradientId = m.id === 'llm' ? 'url(#llmGradient)' : m.id === 'cross_encoder' ? 'url(#crossGradient)' : 'url(#simGradient)';
-
-                return (
-                  <g key={m.id}>
-                    {/* Highlight outline if selected strategy */}
-                    {isSelected && (
-                      <rect
-                        x={barX - 6}
-                        y={barY - 6}
-                        width={barWidth + 12}
-                        height={barHeight + 12}
-                        rx="10"
-                        fill="none"
-                        stroke="#0f172a"
-                        strokeWidth="2"
-                        strokeDasharray="4 4"
+              return (
+                <div
+                  key={m.id}
+                  onClick={() => handleStrategyChange(m.id)}
+                  style={{
+                    background: '#ffffff',
+                    border: isSelected ? `1.5px solid ${m.color}` : '1px solid #e2e8f0',
+                    borderRadius: '11px',
+                    padding: '13px 16px',
+                    cursor: 'pointer',
+                    boxShadow: isSelected ? `0 4px 14px -2px ${m.color}26` : '0 1px 2px rgba(15,23,42,0.03)',
+                    transition: 'all 0.2s ease'
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: '8px',
+                      marginBottom: '9px'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <span
+                        style={{
+                          width: '10px',
+                          height: '10px',
+                          borderRadius: '3px',
+                          background: m.color,
+                          display: 'inline-block',
+                          flexShrink: 0
+                        }}
                       />
-                    )}
+                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a' }}>
+                        {m.shortName}
+                      </span>
+                      {isSelected && (
+                        <span
+                          style={{
+                            fontSize: '10.5px',
+                            fontWeight: 700,
+                            padding: '2px 8px',
+                            borderRadius: '9999px',
+                            background: m.bgColor,
+                            color: m.darkColor,
+                            border: `1px solid ${m.borderColor}`
+                          }}
+                        >
+                          Selected
+                        </span>
+                      )}
+                      {speedup && speedup >= 1.5 && (
+                        <span
+                          style={{
+                            fontSize: '10.5px',
+                            fontWeight: 600,
+                            padding: '2px 8px',
+                            borderRadius: '9999px',
+                            background: '#f1f5f9',
+                            color: '#475569'
+                          }}
+                        >
+                          {speedup >= 100 ? `${Math.round(speedup)}×` : `${speedup.toFixed(1)}×`} faster than LLM
+                        </span>
+                      )}
+                    </div>
 
-                    {/* Main Bar */}
-                    <rect
-                      x={barX}
-                      y={barY}
-                      width={barWidth}
-                      height={barHeight}
-                      rx="8"
-                      fill={gradientId}
-                      style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}
-                      onClick={() => handleStrategyChange(m.id)}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <span style={{ fontSize: '11.5px', color: '#64748b' }}>
+                        {m.llmCalls} LLM calls
+                      </span>
+                      <span className="mono-num" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0f172a' }}>
+                        {formattedVal}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Horizontal Progress Track */}
+                  <div
+                    style={{
+                      width: '100%',
+                      height: '12px',
+                      background: '#f1f5f9',
+                      borderRadius: '9999px',
+                      overflow: 'hidden'
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: `${pct}%`,
+                        height: '100%',
+                        borderRadius: '9999px',
+                        background: `linear-gradient(90deg, ${m.color}, ${m.darkColor})`,
+                        transition: 'width 0.35s cubic-bezier(0.4, 0, 0.2, 1)'
+                      }}
                     />
+                  </div>
+                </div>
+              );
+            });
+          })()}
 
-                    {/* Value text above bar */}
-                    <text
-                      x={barX + barWidth / 2}
-                      y={barY - 12}
-                      fill="#0f172a"
-                      fontSize="12.5"
-                      fontWeight="800"
-                      textAnchor="middle"
-                    >
-                      {val} ms
-                    </text>
-
-                    {/* Selected badge if active */}
-                    {isSelected && (
-                      <text
-                        x={barX + barWidth / 2}
-                        y={barY - 26}
-                        fill="#2563eb"
-                        fontSize="10"
-                        fontWeight="700"
-                        textAnchor="middle"
-                      >
-                        Selected
-                      </text>
-                    )}
-
-                    {/* X-Axis Strategy Label */}
-                    <text
-                      x={barX + barWidth / 2}
-                      y="200"
-                      fill="#0f172a"
-                      fontSize="11.5"
-                      fontWeight="700"
-                      textAnchor="middle"
-                    >
-                      {m.shortName}
-                    </text>
-
-                    {/* Latency in seconds sublabel */}
-                    <text
-                      x={barX + barWidth / 2}
-                      y="214"
-                      fill="#64748b"
-                      fontSize="10"
-                      textAnchor="middle"
-                    >
-                      {(m.totalLatency / 1000).toFixed(2)}s total
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+          {/* Scale Footer Legend */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+              paddingTop: '4px',
+              fontSize: '11px',
+              color: '#94a3b8'
+            }}
+          >
+            <span>
+              {chartScale === 'log'
+                ? 'Logarithmic scale (log10) used so sub-millisecond and multi-second latencies remain clearly comparable.'
+                : 'Linear scale showing true proportional latency gap.'}
+            </span>
+            <span>Click any strategy row to inspect its answer &amp; passages</span>
           </div>
         </div>
 
