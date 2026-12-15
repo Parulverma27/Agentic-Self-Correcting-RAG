@@ -54,7 +54,7 @@ async def health_check():
         "project": settings.PROJECT_NAME,
         "version": settings.VERSION,
         "domains_indexed": list(vector_store.chunks.keys()),
-        "strategies_available": ["llm", "cross_encoder", "similarity_threshold"]
+        "strategies_available": ["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade", "plain_rag", "crag_nli"]
     }
 
 @app.get("/api/domains")
@@ -100,6 +100,14 @@ async def get_graders():
                 "cost_profile": "Zero LLM calls, Zero auxiliary inference",
                 "latency_profile": "Negligible (<1ms)",
                 "threshold": settings.SIMILARITY_THRESHOLD
+            },
+            {
+                "id": "hybrid_cascade",
+                "name": "Strategy D: Uncertainty-Gated Hybrid Cascade",
+                "description": "3-stage cascade: cosine pre-filter, Cross-Encoder confidence band, and selective LLM escalation only on uncertain chunks.",
+                "cost_profile": "Low (~0.17-0.25 LLM calls/query)",
+                "latency_profile": "Medium (~640-775ms avg)",
+                "threshold": settings.CROSS_ENCODER_THRESHOLD
             }
         ]
     }
@@ -130,7 +138,7 @@ async def compare_query_live(request: CompareQueryRequest):
     if request.domain not in vector_store.chunks:
         raise HTTPException(status_code=400, detail=f"Domain '{request.domain}' is not indexed.")
     
-    strategies: List[StrategyType] = ["llm", "cross_encoder", "similarity_threshold"]
+    strategies: List[StrategyType] = ["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade"]
     results: Dict[StrategyType, PipelineResponse] = {}
 
     for strat in strategies:
@@ -151,7 +159,7 @@ async def compare_query_live(request: CompareQueryRequest):
 @app.post("/api/eval/run", response_model=EvaluationReport)
 async def run_evaluation(
     domains: List[str] = Body(default=["hotpotqa", "legal"]),
-    strategies: List[StrategyType] = Body(default=["llm", "cross_encoder", "similarity_threshold"])
+    strategies: List[StrategyType] = Body(default=["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade"])
 ):
     """
     Runs the controlled comparative evaluation study across specified domains and grading strategies.
@@ -250,7 +258,7 @@ async def compare_doc_qa_strategies(request: DocQARequest):
     if domain not in vector_store.chunks:
         domain = "report" if "report" in vector_store.chunks else list(vector_store.chunks.keys())[0]
 
-    strategies: List[StrategyType] = ["llm", "cross_encoder", "similarity_threshold"]
+    strategies: List[StrategyType] = ["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade"]
     results: Dict[StrategyType, PipelineResponse] = {}
 
     for strat in strategies:
