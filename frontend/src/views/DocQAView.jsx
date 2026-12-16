@@ -169,6 +169,21 @@ const INITIAL_RESULTS = {
 
 const TOUR_STORAGE_KEY = 'raglab_playground_tour_done';
 
+function renderFormattedText(text) {
+  if (!text) return null;
+  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} style={{ color: '#0f172a', fontWeight: 700 }}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
 const TOUR_STEPS = [
   {
     stepLabel: 'Step 1 of 3',
@@ -892,7 +907,7 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
                     marginBottom: '14px'
                   }}
                 >
-                  {currentResult.final_answer}
+                  {renderFormattedText(currentResult.final_answer)}
                 </div>
 
                 {/* Metrics & Thumbs Feedback Row */}
@@ -1201,7 +1216,9 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
                     >
                       <div>
                         <div style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>{g.name}</div>
-                        <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>{res.final_answer}</p>
+                        <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.55, whiteSpace: 'pre-line' }}>
+                          {renderFormattedText(res.final_answer)}
+                        </p>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#64748b', paddingTop: '8px', borderTop: '1px solid #f1f5f9' }}>
                         <span className="mono-num">{res.total_latency_ms} ms</span>

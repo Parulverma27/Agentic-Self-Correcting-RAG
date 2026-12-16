@@ -1,3 +1,4 @@
+import asyncio
 import io
 import json
 import os
@@ -292,16 +293,18 @@ async def compare_doc_qa_strategies(request: DocQARequest):
         domain = "report" if "report" in vector_store.chunks else list(vector_store.chunks.keys())[0]
 
     strategies: List[StrategyType] = ["llm", "cross_encoder", "similarity_threshold", "hybrid_cascade"]
-    results: Dict[StrategyType, PipelineResponse] = {}
-
-    for strat in strategies:
-        resp = await crag_pipeline.execute(
-            query=request.query,
-            domain=domain,
-            strategy=strat,
-            top_k=request.top_k
+    responses = await asyncio.gather(
+        *(
+            crag_pipeline.execute(
+                query=request.query,
+                domain=domain,
+                strategy=strat,
+                top_k=request.top_k,
+            )
+            for strat in strategies
         )
-        results[strat] = resp
+    )
+    results: Dict[StrategyType, PipelineResponse] = dict(zip(strategies, responses))
 
     comparison_metrics = [
         {
