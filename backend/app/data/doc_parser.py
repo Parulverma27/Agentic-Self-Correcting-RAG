@@ -12,7 +12,13 @@ from typing import Any, Dict, List, Tuple
 from app.schemas import DocumentChunk
 
 _HEADING_RE = re.compile(
-    r"^(?:#{1,4}\s+.+|(?:Section|Article|Chapter)\s+\d+(?:\.\d+)*[^\n]{0,80}|[A-Z][A-Z0-9\s,&-]{4,60})$"
+    r"^(?:#{1,4}\s+.+|(?:Section|Article|Chapter)\s+\d+(?:\.\d+)*[^\n]{0,80}|[A-Z][A-Z0-9\s,&/-]{2,50})$"
+)
+
+_INLINE_SECTION_RE = re.compile(
+    r"(?:^|\n|\s)(SUMMARY|OBJECTIVE|PROFILE|EDUCATION|SKILLS|TECHNICAL SKILLS|CORE COMPETENCIES|"
+    r"EXPERIENCE|WORK EXPERIENCE|INTERNSHIPS?|PROJECTS|KEY PROJECTS|CERTIFICATIONS?|ACHIEVEMENTS?|"
+    r"AWARDS|PUBLICATIONS|RESEARCH|LANGUAGES|LEADERSHIP|EXTRACURRICULAR|REFERENCES)\b"
 )
 
 
@@ -37,7 +43,6 @@ def extract_pages_from_bytes(filename: str, raw_bytes: bytes) -> List[Tuple[int,
             import docx
             doc = docx.Document(io.BytesIO(raw_bytes))
             paras = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
-            # Approximate logical pages (~400 words/page) for DOCX citations
             pages = []
             buf: List[str] = []
             wc = 0
@@ -59,42 +64,111 @@ def extract_pages_from_bytes(filename: str, raw_bytes: bytes) -> List[Tuple[int,
     return [(1, text)] if text else []
 
 
+def _normalize_sections(page_text: str) -> str:
+    """Inserts clean paragraph breaks before known section headings and bullets in PDF text."""
+    text = page_text.replace("\r\n", "\n").replace("\r", "\n")
+    # Ensure inline ALL-CAPS section headers (common in pypdf resume extraction) start their own block
+    text = _INLINE_SECTION_RE.sub(lambda m: f"\n\n{m.group(1)}\n", text)
+    # Put bullet symbols on clean lines so bullets don't glue into one massive run-on sentence
+    text = re.sub(r"\s*([•▪◦])\s*", r"\n• ", text)
+    return text.strip()
+
+
 def _detect_heading(text: str, current_section: str) -> str:
     for line in text.splitlines()[:4]:
         s = line.strip()
-        if s and len(s) <= 90 and _HEADING_RE.match(s):
+        if s and len(s) <= 80 and _HEADING_RE.match(s):
             return s.lstrip("#").strip()
     return current_section
+
+
+def _split_into_section_blocks(page_text: str, default_section: str) -> List[Tuple[str, str]]:
+    """Splits a page into (section_name, block_text) segments at heading boundaries."""
+    normalized = _normalize_sections(page_text)
+    raw_blocks = [b.strip() for b in re.split(r"\n{2,}", normalized) if b.strip()]
+    sections: List[Tuple[str, str]] = []
+    current_sec = default_section
+
+    for block in raw_blocks:
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        first = lines[0]
+        if len(first) <= 80 and _HEADING_RE.match(first):
+            current_sec = first.lstrip("#").strip()
+            body = "\n".join(lines[1:]).strip()
+            if body:
+                sections.append((current_sec, f"{current_sec}\n{body}"))
+        else:
+            sections.append((current_sec, "\n".join(lines)))
+
+    return sections if sections else [(default_section, normalized)]
 
 
 def chunk_pages_recursive(
     filename: str,
     workspace: str,
     pages: List[Tuple[int, str]],
-    chunk_words: int = 220,
-    overlap_words: int = 40,
+    chunk_words: int = 100,
+    overlap_words: int = 20,
 ) -> List[DocumentChunk]:
     """
-    Splits extracted (page, text) pairs into overlapping sentence-aligned DocumentChunks
-    preserving filename, page number, and section heading metadata.
+    Splits extracted (page, text) pairs into focused, section-aware overlapping DocumentChunks
+    (~100 words each) preserving filename, page number, section heading, and bullet formatting.
     """
     chunks: List[DocumentChunk] = []
     doc_hash = hashlib.sha1(f"{workspace}||{filename}".encode("utf-8")).hexdigest()[:8]
-    current_section = "Introduction"
+    current_section = "Overview"
     chunk_idx = 0
 
     for page_num, page_text in pages:
-        current_section = _detect_heading(page_text, current_section)
-        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n{2,}", page_text) if s.strip()]
-        if not sentences:
-            continue
+        section_blocks = _split_into_section_blocks(page_text, current_section)
+        for sec_name, block_text in section_blocks:
+            current_section = sec_name
+            # Split within each section by newlines/bullets or sentence boundaries
+            units = [
+                u.strip()
+                for u in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z0-9•\-])", block_text)
+                if u.strip()
+            ]
+            if not units:
+                continue
 
-        buf_words: List[str] = []
-        for sent in sentences:
-            w = sent.split()
-            if len(buf_words) + len(w) > chunk_words and buf_words:
+            buf_units: List[str] = []
+            buf_wc = 0
+            for unit in units:
+                u_words = len(unit.split())
+                if buf_wc + u_words > chunk_words and buf_units:
+                    chunk_idx += 1
+                    chunk_text = "\n".join(buf_units).strip()
+                    chunks.append(
+                        DocumentChunk(
+                            chunk_id=f"doc_{doc_hash}_p{page_num}_c{chunk_idx:03d}",
+                            domain=workspace,
+                            text=chunk_text,
+                            metadata={
+                                "filename": filename,
+                                "title": filename,
+                                "page": page_num,
+                                "section": current_section,
+                                "source": f"{filename} • {current_section} (p.{page_num})",
+                            },
+                        )
+                    )
+                    # Keep a small overlap from the last unit if under overlap_words
+                    if overlap_words > 0 and buf_units:
+                        tail_words = buf_units[-1].split()[-overlap_words:]
+                        buf_units = [" ".join(tail_words)]
+                        buf_wc = len(tail_words)
+                    else:
+                        buf_units = []
+                        buf_wc = 0
+                buf_units.append(unit)
+                buf_wc += u_words
+
+            if buf_units:
                 chunk_idx += 1
-                chunk_text = " ".join(buf_words).strip()
+                chunk_text = "\n".join(buf_units).strip()
                 chunks.append(
                     DocumentChunk(
                         chunk_id=f"doc_{doc_hash}_p{page_num}_c{chunk_idx:03d}",
@@ -105,29 +179,9 @@ def chunk_pages_recursive(
                             "title": filename,
                             "page": page_num,
                             "section": current_section,
-                            "source": f"{filename} (p.{page_num})",
+                            "source": f"{filename} • {current_section} (p.{page_num})",
                         },
                     )
                 )
-                buf_words = buf_words[-overlap_words:] if overlap_words > 0 else []
-            buf_words.extend(w)
-
-        if buf_words:
-            chunk_idx += 1
-            chunk_text = " ".join(buf_words).strip()
-            chunks.append(
-                DocumentChunk(
-                    chunk_id=f"doc_{doc_hash}_p{page_num}_c{chunk_idx:03d}",
-                    domain=workspace,
-                    text=chunk_text,
-                    metadata={
-                        "filename": filename,
-                        "title": filename,
-                        "page": page_num,
-                        "section": current_section,
-                        "source": f"{filename} (p.{page_num})",
-                    },
-                )
-            )
 
     return chunks

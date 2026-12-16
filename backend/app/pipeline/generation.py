@@ -106,17 +106,18 @@ def build_grounded_prompt(
     domain_note = (
         "Be precise with contract obligations, exceptions, dates, and yes/no legal determinations."
         if domain == "legal"
-        else "Synthesize facts across chunks if the question requires multi-hop reasoning."
+        else "Answer ONLY the specific thing asked (do not copy unrelated sections like contact info or unrelated headings). Use clean bullet points if the user asks for a list (such as skills, projects, or steps)."
     )
     return (
         "You are a strictly grounded question-answering assistant.\n"
         "Rules:\n"
         "1. Answer ONLY using facts explicitly stated in the Context chunks below.\n"
-        "2. Keep the answer concise (1-2 sentences) and cite supporting chunk(s) like [Chunk 1].\n"
-        "3. Do NOT invent facts or rely on outside knowledge.\n"
-        "4. If the Context does not contain sufficient evidence to answer the question, respond strictly with:\n"
+        "2. Directly and specifically answer the user's exact question in 1-4 concise sentences or clean bullet points, citing supporting source(s) like [1], [2].\n"
+        "3. Do NOT copy unrelated parts of the chunk (e.g., if asked for skills, list only skills; if asked for summary, give only the summary).\n"
+        "4. Do NOT invent facts or rely on outside knowledge.\n"
+        "5. If the Context does not contain sufficient evidence to answer the question, respond strictly with:\n"
         "   [Fallback Response] Insufficient evidence in the provided context.\n"
-        f"5. {domain_note}\n\n"
+        f"6. {domain_note}\n\n"
         f"Context:\n{context}\n\n"
         f"Question: {query}\n\n"
         "Grounded Answer:"
@@ -357,21 +358,32 @@ class ResponseGenerator:
 
         synthesized_parts: List[str] = []
         for chunk in relevant_chunks:
-            sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", chunk.text) if s.strip()]
+            # Split on newlines, bullet separators, OR sentence boundaries so resumes/lists
+            # don't collapse into one giant unbroken paragraph.
+            sentences = [
+                s.strip()
+                for s in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z0-9•\-])", chunk.text)
+                if s.strip()
+            ]
             if not sentences:
                 continue
             scored = []
-            for s in sentences:
+            for idx, s in enumerate(sentences):
                 s_tokens = set(re.findall(r"\b[a-zA-Z0-9_-]{3,}\b", s.lower()))
                 overlap = len(q_inf.intersection(s_tokens))
-                scored.append((overlap, s))
-            scored.sort(key=lambda x: x[0], reverse=True)
-            if len(relevant_chunks) == 1 and len(scored) > 1 and scored[1][0] > 0:
-                synthesized_parts.append(f"{scored[0][1]} {scored[1][1]}")
+                scored.append((overlap, idx, s))
+            scored.sort(key=lambda x: (x[0], -x[1]), reverse=True)
+            # If the top matching line is a short heading (e.g., "SKILLS"), include the lines right under it
+            top_overlap, top_idx, top_line = scored[0]
+            if len(top_line.split()) <= 4 and top_idx + 1 < len(sentences):
+                following = sentences[top_idx + 1 : top_idx + 5]
+                synthesized_parts.append("\n".join([top_line] + following))
+            elif len(relevant_chunks) == 1 and len(scored) > 1 and scored[1][0] > 0:
+                synthesized_parts.append(f"{top_line}\n{scored[1][2]}")
             else:
-                synthesized_parts.append(scored[0][1])
+                synthesized_parts.append(top_line)
 
-        return " ".join(synthesized_parts) if synthesized_parts else relevant_chunks[0].text
+        return "\n".join(synthesized_parts) if synthesized_parts else relevant_chunks[0].text
 
     async def generate_answer(
         self,

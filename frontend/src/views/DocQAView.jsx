@@ -205,7 +205,20 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
     };
   }, []);
 
-  const activePreset = PRESET_SOURCES.find((p) => p.id === docDomain) || PRESET_SOURCES[0];
+  const activePreset =
+    docDomain === 'custom_doc'
+      ? {
+          id: 'custom_doc',
+          label: activeDoc,
+          docName: activeDoc,
+          chunks: docChunksCount,
+          samples: [
+            'Give me a concise summary of this document',
+            'What are the key skills, methods, or findings mentioned?',
+            'What is the weather forecast in Paris today?'
+          ]
+        }
+      : PRESET_SOURCES.find((p) => p.id === docDomain) || PRESET_SOURCES[0];
   const currentResult = allStrategyResults[selectedStrategy] || allStrategyResults.cross_encoder;
 
   const handleSelectPreset = (preset) => {

@@ -13,6 +13,8 @@ import httpx
 from app.config import settings
 from app.utils import logger
 
+_last_provider_diag: dict = {"status": None, "error": None}
+
 
 def active_provider_info() -> dict:
     if settings.LLM_PROVIDER == "openai_compatible" and settings.LLM_API_KEY:
@@ -21,12 +23,16 @@ def active_provider_info() -> dict:
             "model": settings.LLM_MODEL,
             "api_base": settings.LLM_API_BASE,
             "configured": True,
+            "last_status": _last_provider_diag["status"],
+            "last_error": _last_provider_diag["error"],
         }
     return {
         "provider": "ollama",
         "model": settings.OLLAMA_GEN_MODEL,
         "api_base": settings.OLLAMA_BASE_URL,
         "configured": True,
+        "last_status": _last_provider_diag["status"],
+        "last_error": _last_provider_diag["error"],
     }
 
 
@@ -89,9 +95,12 @@ async def complete_prompt(
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             resp = await client.post(url, headers=headers, json=body)
+            _last_provider_diag["status"] = resp.status_code
             if resp.status_code != 200:
+                _last_provider_diag["error"] = f"HTTP {resp.status_code}: {resp.text[:160]}"
                 logger.warning("LLM provider (%s) returned HTTP %s: %s", settings.LLM_PROVIDER, resp.status_code, resp.text[:300])
                 return None
+            _last_provider_diag["error"] = None
             data = resp.json()
             if use_openai:
                 choices = data.get("choices") or []
@@ -100,6 +109,8 @@ async def complete_prompt(
                 return None
             return (data.get("response") or "").strip()
     except httpx.HTTPError as exc:
+        _last_provider_diag["status"] = "network_error"
+        _last_provider_diag["error"] = str(exc)[:160]
         logger.warning("LLM provider (%s) request failed: %s", settings.LLM_PROVIDER, exc)
         return None
 

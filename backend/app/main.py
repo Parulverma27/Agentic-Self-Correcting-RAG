@@ -476,6 +476,12 @@ async def upload_workspace_document(
     if not chunks:
         raise HTTPException(status_code=400, detail=f"Document '{filename}' produced zero indexable chunks.")
 
+    # In single-document Playground mode (custom_doc), replace prior uploads cleanly
+    # so stale/duplicate chunks from earlier files do not mix with the new upload.
+    if workspace == "custom_doc":
+        for existing in workspace_store.list_documents(workspace="custom_doc"):
+            workspace_store.delete_document(existing["doc_id"])
+
     doc_meta = workspace_store.save_document(
         workspace=workspace,
         filename=filename,
