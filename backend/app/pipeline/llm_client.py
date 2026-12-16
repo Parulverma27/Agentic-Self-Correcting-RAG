@@ -95,6 +95,10 @@ async def complete_prompt(
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             resp = await client.post(url, headers=headers, json=body)
+            # If a deprecated Groq model ID returns 404 model_not_found, fall back to active Groq model
+            if use_openai and resp.status_code == 404 and "groq.com" in url and body.get("model") != "openai/gpt-oss-120b":
+                body["model"] = "openai/gpt-oss-120b"
+                resp = await client.post(url, headers=headers, json=body)
             _last_provider_diag["status"] = resp.status_code
             if resp.status_code != 200:
                 _last_provider_diag["error"] = f"HTTP {resp.status_code}: {resp.text[:160]}"

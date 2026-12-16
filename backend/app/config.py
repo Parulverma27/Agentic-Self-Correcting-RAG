@@ -50,7 +50,12 @@ class Settings(BaseModel):
     )
     LLM_API_BASE: str = (os.getenv("LLM_API_BASE") or os.getenv("LLM_BASE_URL") or "https://api.groq.com/openai/v1").strip()
     LLM_API_KEY: str = os.getenv("LLM_API_KEY", "").strip()
-    LLM_MODEL: str = os.getenv("LLM_MODEL", "llama-3.1-8b-instant").strip()
+    LLM_MODEL: str = (
+        "openai/gpt-oss-120b"
+        if os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip() == "llama-3.1-8b-instant"
+        and "groq.com" in (os.getenv("LLM_API_BASE") or os.getenv("LLM_BASE_URL") or "groq.com")
+        else os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
+    )
 
     # Local Models & Ollama Timeouts (env-driven)
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
