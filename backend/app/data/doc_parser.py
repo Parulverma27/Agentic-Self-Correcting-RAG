@@ -118,8 +118,13 @@ def chunk_pages_recursive(
     """
     chunks: List[DocumentChunk] = []
     doc_hash = hashlib.sha1(f"{workspace}||{filename}".encode("utf-8")).hexdigest()[:8]
+    doc_title = re.sub(r"\.[^.]+$", "", filename).replace("_", " ").replace("-", " ").strip() or filename
     current_section = "Overview"
     chunk_idx = 0
+
+    def _with_context_header(sec: str, body: str) -> str:
+        header = f"[Document: {doc_title} | Section: {sec}]"
+        return f"{header}\n{body.strip()}"
 
     for page_num, page_text in pages:
         section_blocks = _split_into_section_blocks(page_text, current_section)
@@ -140,7 +145,7 @@ def chunk_pages_recursive(
                 u_words = len(unit.split())
                 if buf_wc + u_words > chunk_words and buf_units:
                     chunk_idx += 1
-                    chunk_text = "\n".join(buf_units).strip()
+                    chunk_text = _with_context_header(current_section, "\n".join(buf_units))
                     chunks.append(
                         DocumentChunk(
                             chunk_id=f"doc_{doc_hash}_p{page_num}_c{chunk_idx:03d}",
@@ -168,7 +173,7 @@ def chunk_pages_recursive(
 
             if buf_units:
                 chunk_idx += 1
-                chunk_text = "\n".join(buf_units).strip()
+                chunk_text = _with_context_header(current_section, "\n".join(buf_units))
                 chunks.append(
                     DocumentChunk(
                         chunk_id=f"doc_{doc_hash}_p{page_num}_c{chunk_idx:03d}",
