@@ -16,7 +16,10 @@ import {
   ThumbsDown,
   FileText,
   Columns3,
-  X
+  X,
+  HelpCircle,
+  ArrowRight,
+  ArrowLeft
 } from 'lucide-react';
 import {
   compareDocQA,
@@ -164,9 +167,41 @@ const INITIAL_RESULTS = {
   }
 };
 
+const TOUR_STORAGE_KEY = 'raglab_playground_tour_done';
+
+const TOUR_STEPS = [
+  {
+    stepLabel: 'Step 1 of 3',
+    title: 'Pick or Upload a Document',
+    desc: 'Upload any PDF, DOCX, TXT, or MD file (up to 20 MB), paste raw text, or click one of the 3 built-in datasets (Report, HotpotQA, or Legal Contracts).'
+  },
+  {
+    stepLabel: 'Step 2 of 3',
+    title: 'Choose a Relevance Grader',
+    desc: 'Select which grading strategy checks retrieved passages before answering. Cross-Encoder (MiniLM) is recommended — fast and 0 grading LLM calls.'
+  },
+  {
+    stepLabel: 'Step 3 of 3',
+    title: 'Ask & Compare Side by Side',
+    desc: 'Type your own question (or click a sample chip) and click Ask. Then switch between Answer & Sources, Speed Chart, and Side-by-Side to compare all 3 graders.'
+  }
+];
+
 export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
   const fileInputRef = useRef(null);
   const queryInputRef = useRef(null);
+  const step1Ref = useRef(null);
+  const step2Ref = useRef(null);
+  const step3Ref = useRef(null);
+
+  const [tourStep, setTourStep] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      return window.localStorage.getItem(TOUR_STORAGE_KEY) ? null : 0;
+    } catch {
+      return 0;
+    }
+  });
 
   const [docDomain, setDocDomain] = useState('report');
   const [activeDoc, setActiveDoc] = useState(PRESET_SOURCES[0].docName);
@@ -204,6 +239,49 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
       active = false;
     };
   }, []);
+
+  const closeTour = () => {
+    setTourStep(null);
+    try {
+      window.localStorage.setItem(TOUR_STORAGE_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  useEffect(() => {
+    if (tourStep === null) return undefined;
+    const refs = [step1Ref, step2Ref, step3Ref];
+    refs[tourStep]?.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setTourStep(null);
+        try {
+          window.localStorage.setItem(TOUR_STORAGE_KEY, '1');
+        } catch {
+          // ignore
+        }
+      } else if (e.key === 'ArrowRight') {
+        setTourStep((prev) => {
+          if (prev === null) return null;
+          if (prev >= TOUR_STEPS.length - 1) {
+            try {
+              window.localStorage.setItem(TOUR_STORAGE_KEY, '1');
+            } catch {
+              // ignore
+            }
+            return null;
+          }
+          return prev + 1;
+        });
+      } else if (e.key === 'ArrowLeft') {
+        setTourStep((prev) => (prev !== null && prev > 0 ? prev - 1 : prev));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [tourStep]);
 
   const activePreset =
     docDomain === 'custom_doc'
@@ -332,11 +410,33 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
   return (
     <div className="docqa-view">
       {/* Compact Page Intro */}
-      <div className="section-header" style={{ marginBottom: '18px' }}>
-        <h2 className="section-title">Live Playground</h2>
-        <p className="section-subtitle">
-          Follow the 3 simple steps below: pick or upload a document on the left, choose a grader, and ask a question on the right.
-        </p>
+      <div className="section-header" style={{ marginBottom: '18px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+        <div>
+          <h2 className="section-title">Live Playground</h2>
+          <p className="section-subtitle">
+            Follow the 3 simple steps below: pick or upload a document on the left, choose a grader, and ask a question on the right.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTourStep(0)}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            background: '#ffffff',
+            border: '1px solid #cbd5e1',
+            borderRadius: '9px',
+            padding: '7px 12px',
+            fontSize: '12.5px',
+            fontWeight: 600,
+            color: '#334155',
+            cursor: 'pointer'
+          }}
+        >
+          <HelpCircle size={15} color="#2563eb" />
+          <span>Guided Tour</span>
+        </button>
       </div>
 
       {statusBanner && (
@@ -364,7 +464,11 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
         {/* LEFT COLUMN: Steps 1 & 2 */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0 }}>
           {/* STEP 1: Document Source & Inline Upload */}
-          <div className="card-panel" style={{ padding: '18px' }}>
+          <div
+            ref={step1Ref}
+            className={`card-panel ${tourStep === 0 ? 'tour-highlight' : ''}`}
+            style={{ padding: '18px' }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
               <span style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#2563eb' }}>
                 Step 1 • Document Source
@@ -513,7 +617,11 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
           </div>
 
           {/* STEP 2: Relevance Grader Selector */}
-          <div className="card-panel" style={{ padding: '18px' }}>
+          <div
+            ref={step2Ref}
+            className={`card-panel ${tourStep === 1 ? 'tour-highlight' : ''}`}
+            style={{ padding: '18px' }}
+          >
             <div style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#2563eb', marginBottom: '10px' }}>
               Step 2 • Relevance Grader
             </div>
@@ -572,7 +680,11 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
         {/* RIGHT COLUMN: Step 3 (Ask + Tabbed Results) */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0 }}>
           {/* STEP 3: Ask Question Box */}
-          <div className="card-panel" style={{ padding: '18px 20px' }}>
+          <div
+            ref={step3Ref}
+            className={`card-panel ${tourStep === 2 ? 'tour-highlight' : ''}`}
+            style={{ padding: '18px 20px' }}
+          >
             <div style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#2563eb', marginBottom: '10px' }}>
               Step 3 • Ask a Question
             </div>
@@ -1105,6 +1217,134 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
           </div>
         </div>
       </div>
+
+      {/* 3-Step Interactive Spotlight Walkthrough */}
+      {tourStep !== null && (
+        <>
+          <div className="tour-backdrop" onClick={closeTour} aria-hidden="true" />
+          <div className="tour-popover" role="dialog" aria-modal="true" aria-label={TOUR_STEPS[tourStep].title}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: '#2563eb',
+                  background: '#eff6ff',
+                  border: '1px solid #bfdbfe',
+                  padding: '3px 9px',
+                  borderRadius: '9999px'
+                }}
+              >
+                {TOUR_STEPS[tourStep].stepLabel}
+              </span>
+              <button
+                type="button"
+                aria-label="Close guided tour"
+                onClick={closeTour}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#94a3b8',
+                  cursor: 'pointer',
+                  padding: '2px',
+                  display: 'inline-flex'
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', marginBottom: '6px' }}>
+              {TOUR_STEPS[tourStep].title}
+            </h3>
+            <p style={{ fontSize: '13px', color: '#475569', lineHeight: 1.55, marginBottom: '16px' }}>
+              {TOUR_STEPS[tourStep].desc}
+            </p>
+
+            {/* Progress Dots + Navigation */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                {TOUR_STEPS.map((_, idx) => (
+                  <span
+                    key={idx}
+                    style={{
+                      width: idx === tourStep ? '18px' : '7px',
+                      height: '7px',
+                      borderRadius: '9999px',
+                      background: idx === tourStep ? '#2563eb' : '#cbd5e1',
+                      transition: 'all 0.2s ease'
+                    }}
+                  />
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {tourStep === 0 ? (
+                  <button
+                    type="button"
+                    onClick={closeTour}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: '#64748b',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      padding: '6px 8px'
+                    }}
+                  >
+                    Skip
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setTourStep((prev) => Math.max(0, prev - 1))}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      background: '#f1f5f9',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '8px',
+                      color: '#334155',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      padding: '7px 11px'
+                    }}
+                  >
+                    <ArrowLeft size={14} />
+                    <span>Back</span>
+                  </button>
+                )}
+
+                {tourStep < TOUR_STEPS.length - 1 ? (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    style={{ padding: '7px 14px', fontSize: '12.5px', borderRadius: '8px' }}
+                    onClick={() => setTourStep((prev) => prev + 1)}
+                  >
+                    <span>Next</span>
+                    <ArrowRight size={14} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    style={{ padding: '7px 14px', fontSize: '12.5px', borderRadius: '8px' }}
+                    onClick={closeTour}
+                  >
+                    <span>Got it, Start Testing</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

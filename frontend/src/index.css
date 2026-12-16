@@ -1284,6 +1284,49 @@ html, body {
   transform: translateY(-2px);
 }
 
+/* Interactive 3-Step Playground Spotlight Tour */
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+  animation: modalFadeIn 0.18s ease-out;
+}
+
+.tour-highlight {
+  position: relative;
+  z-index: 60 !important;
+  box-shadow: 0 0 0 3px #2563eb, 0 0 0 8px rgba(37, 99, 235, 0.25), 0 20px 35px -10px rgba(15, 23, 42, 0.35) !important;
+  border-color: #2563eb !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tour-popover {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 20px 22px;
+  z-index: 70;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.32);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@media (max-width: 768px) {
+  .tour-popover {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    max-width: none;
+  }
+}
+
 /* =========================================================================
    Breakpoint: Small Mobile (<= 480px)
    ========================================================================= */
