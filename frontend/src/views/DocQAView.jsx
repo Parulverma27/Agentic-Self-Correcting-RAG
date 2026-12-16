@@ -188,7 +188,7 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
   const [copied, setCopied] = useState(false);
   const [feedbackGiven, setFeedbackGiven] = useState(null);
 
-  const [allStrategyResults, setAllStrategyResults] = useState(INITIAL_RESULTS);
+  const [allStrategyResults, setAllStrategyResults] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -219,13 +219,16 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
           ]
         }
       : PRESET_SOURCES.find((p) => p.id === docDomain) || PRESET_SOURCES[0];
-  const currentResult = allStrategyResults[selectedStrategy] || allStrategyResults.cross_encoder;
+  const currentResult = allStrategyResults
+    ? allStrategyResults[selectedStrategy] || allStrategyResults.cross_encoder
+    : null;
 
   const handleSelectPreset = (preset) => {
     setDocDomain(preset.id);
     setActiveDoc(preset.docName);
     setDocChunksCount(preset.chunks);
     setQuery('');
+    setAllStrategyResults(null);
     setStatusBanner(null);
     queryInputRef.current?.focus();
   };
@@ -256,6 +259,7 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
         setActiveDoc(file.name);
         setDocDomain('custom_doc');
         setDocChunksCount(count);
+        setAllStrategyResults(null);
         setStatusBanner({
           type: 'success',
           msg: `Indexed "${file.name}" (${count} chunks). Type a question on the right to test it.`
@@ -288,6 +292,7 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
         setActiveDoc(title);
         setDocDomain('custom_doc');
         setDocChunksCount(count);
+        setAllStrategyResults(null);
         setShowPasteBox(false);
         setPasteTitle('');
         setPasteText('');
@@ -302,13 +307,13 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
   };
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(currentResult.final_answer || '');
+    navigator.clipboard?.writeText(currentResult?.final_answer || '');
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
 
   const metrics = GRADERS.map((g) => {
-    const r = allStrategyResults[g.id] || INITIAL_RESULTS[g.id];
+    const r = allStrategyResults?.[g.id] || INITIAL_RESULTS[g.id];
     return {
       ...g,
       totalLatency: +(r?.total_latency_ms ?? 0).toFixed(1),
@@ -667,6 +672,38 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
 
           {/* TABBED RESULT WORKSPACE */}
           <div className="card-panel" style={{ padding: '18px 20px' }}>
+            {!allStrategyResults || !currentResult ? (
+              <div
+                style={{
+                  textAlign: 'center',
+                  padding: '44px 20px',
+                  color: '#64748b'
+                }}
+              >
+                <div
+                  style={{
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: '12px',
+                    background: '#eff6ff',
+                    color: '#2563eb',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: '12px'
+                  }}
+                >
+                  <Send size={20} />
+                </div>
+                <div style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>
+                  Ready to test {activeDoc}
+                </div>
+                <p style={{ fontSize: '13px', maxWidth: '440px', margin: '0 auto', lineHeight: 1.55 }}>
+                  Type a question above or click any sample prompt to run all 3 relevance graders side by side and inspect cited evidence and latency.
+                </p>
+              </div>
+            ) : (
+              <>
             {/* Result Tabs Header */}
             <div className="toolbar-wrap" style={{ justifyContent: 'space-between', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid #e2e8f0' }}>
               <div style={{ display: 'inline-flex', background: '#f1f5f9', padding: '4px', borderRadius: '9px', gap: '4px', flexWrap: 'wrap' }}>
@@ -1062,6 +1099,8 @@ export default function DocQAView({ initialStrategy = 'cross_encoder' }) {
                   );
                 })}
               </div>
+            )}
+              </>
             )}
           </div>
         </div>
