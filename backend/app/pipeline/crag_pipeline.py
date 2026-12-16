@@ -54,7 +54,8 @@ class CRAGPipeline:
         k = top_k or self.top_k
         grader: BaseGrader = get_grader(strategy)
         if domain == "custom_doc":
-            k = max(k, 6)
+            ws_len = len(vector_store.chunks.get("custom_doc", []))
+            k = max(k, min(ws_len, 10)) if ws_len > 0 else max(k, 8)
 
         # Stage 3d: Smarter sufficiency requirement (2 chunks for multi-hop queries)
         required_chunks = (
@@ -161,8 +162,11 @@ class CRAGPipeline:
                     key=lambda x: x[1].score,
                     reverse=True,
                 )
-                if is_summary_q and scored_pairs[0][1].score >= 0.05:
-                    relevant_chunks = [c for c, _ in scored_pairs[:2]]
+                if is_summary_q:
+                    # Whole-document summary queries ("summarize this document") have no domain
+                    # keywords so MS-MARCO scores them ~0.00; pass the opening/top chunks directly.
+                    doc_chunks = vector_store.chunks.get("custom_doc", [])
+                    relevant_chunks = doc_chunks[:3] if doc_chunks else [c for c, _ in scored_pairs[:3]]
                 elif scored_pairs[0][1].score >= 0.25:
                     relevant_chunks = [c for c, r in scored_pairs if r.score >= 0.25]
 
