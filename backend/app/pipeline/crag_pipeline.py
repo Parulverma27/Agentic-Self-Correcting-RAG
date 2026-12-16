@@ -53,6 +53,8 @@ class CRAGPipeline:
             load_initial_corpora()
         k = top_k or self.top_k
         grader: BaseGrader = get_grader(strategy)
+        if domain == "custom_doc":
+            k = max(k, 6)
 
         # Stage 3d: Smarter sufficiency requirement (2 chunks for multi-hop queries)
         required_chunks = (

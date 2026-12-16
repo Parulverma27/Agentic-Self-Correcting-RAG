@@ -358,12 +358,11 @@ class ResponseGenerator:
 
         synthesized_parts: List[str] = []
         for chunk in relevant_chunks:
-            # Split on newlines, bullet separators, OR sentence boundaries so resumes/lists
-            # don't collapse into one giant unbroken paragraph.
+            # Split on newlines, bullet separators, OR sentence boundaries; ignore [Document: ...] metadata headers
             sentences = [
                 s.strip()
                 for s in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z0-9•\-])", chunk.text)
-                if s.strip()
+                if s.strip() and not s.strip().startswith("[Document:")
             ]
             if not sentences:
                 continue

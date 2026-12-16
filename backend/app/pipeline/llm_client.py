@@ -95,10 +95,16 @@ async def complete_prompt(
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             resp = await client.post(url, headers=headers, json=body)
-            # If a deprecated Groq model ID returns 404 model_not_found, fall back to active Groq model
-            if use_openai and resp.status_code == 404 and "groq.com" in url and body.get("model") != "openai/gpt-oss-120b":
-                body["model"] = "openai/gpt-oss-120b"
-                resp = await client.post(url, headers=headers, json=body)
+            # If a deprecated Groq model ID returns 404 model_not_found, fall back to active non-reasoning Groq model
+            if use_openai and resp.status_code == 404 and "groq.com" in url:
+                for fallback_model in ("llama-3.3-70b-versatile", "openai/gpt-oss-120b"):
+                    if body.get("model") != fallback_model:
+                        body["model"] = fallback_model
+                        if "gpt-oss" in fallback_model:
+                            body["max_tokens"] = max(body.get("max_tokens", 512), 1024)
+                        resp = await client.post(url, headers=headers, json=body)
+                        if resp.status_code == 200:
+                            break
             _last_provider_diag["status"] = resp.status_code
             if resp.status_code != 200:
                 _last_provider_diag["error"] = f"HTTP {resp.status_code}: {resp.text[:160]}"
@@ -109,7 +115,16 @@ async def complete_prompt(
             if use_openai:
                 choices = data.get("choices") or []
                 if choices:
-                    return (choices[0].get("message", {}).get("content") or "").strip()
+                    content = (choices[0].get("message", {}).get("content") or "").strip()
+                    # If a reasoning model exhausted max_tokens on thinking and returned empty content, retry with llama-3.3-70b-versatile
+                    if not content and "groq.com" in url and body.get("model") != "llama-3.3-70b-versatile":
+                        body["model"] = "llama-3.3-70b-versatile"
+                        retry_resp = await client.post(url, headers=headers, json=body)
+                        if retry_resp.status_code == 200:
+                            retry_choices = retry_resp.json().get("choices") or []
+                            if retry_choices:
+                                content = (retry_choices[0].get("message", {}).get("content") or "").strip()
+                    return content or None
                 return None
             return (data.get("response") or "").strip()
     except httpx.HTTPError as exc:
